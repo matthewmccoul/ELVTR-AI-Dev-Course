@@ -28,7 +28,7 @@ You may read any file in the project. You may write only the one report file you
 
 ## 4. Report format
 Write the report to the path your brief names. Begin with `Read check:` and one line saying which entries and evidence files you opened. Then use these headings, in order:
-- `## Summary` (five lines or fewer: how many new entries, how many groups, the one thing the user should look at first)
+- `## Summary` (five lines or fewer: how many new entries, how many groups, the one thing the user should look at first; if your brief says the task's log is unusually high, say so here in plain words)
 - `## Patterns` (each group, with entry numbers and what the evidence shows)
 - `## Insights` (what the patterns suggest about the crew's design or briefs; marked as inference where it is)
 - `## Proposed fixes` (ranked, as in step 4 above)

@@ -382,9 +382,9 @@ check("each send-back and the cap are in the failure log, with the reports as ev
       and any("style_report.md" in " ".join(e["evidence"]) for e in es if e["kind"] == "send-back"), str(es))
 c1 = b.read("pipeline_state/tasks/T001/step_briefs/s005-C1.md")
 check("the C1 brief after a failed review carries the failure log, both reports and the assessment forward",
-      "Earlier findings to carry into every brief" in c1 and "failures.md" in c1 and "review/s004/critic_report.md" in c1 and "review/s004/style_report.md" in c1 and "review/s004/assessment.md" in c1, c1[-900:])
+      "Earlier findings to carry into every brief" in c1 and "failures_recent.md" in c1 and "review/s004/critic_report.md" in c1 and "review/s004/style_report.md" in c1 and "review/s004/assessment.md" in c1, c1[-900:])
 check("the Producer's dispatch in C1 went through the guard (the brief listed the carried paths)",
-      "C1 dispatch development-world-designer -> exit 0" in lg and "failures.md" in b.read("work/T001/briefs/005-development-world-designer.md"), lg)
+      "C1 dispatch development-world-designer -> exit 0" in lg and "failures_recent.md" in b.read("work/T001/briefs/005-development-world-designer.md"), lg)
 check("the analyst ran before the cap question on Haiku at max effort, started by the program, and its report is shown first",
       "ran development-failure-analyst with model haiku cap 1.00 effort max" in lg and "Failure analyst report (covers failure-log entries #1 to" in m
       and m.rstrip().endswith("- End this task here (not an arrow in the diagram: ends this task)"), lg + m[:300])
@@ -444,6 +444,23 @@ check("if the analyst itself fails the user is told, the failure is logged, and 
 b2.plan({**CR_START, "CR": {}, "analyst": {}})
 m = b2.reply("Run this box again")
 check("the next report analyses the earlier failures that were never covered", "Failure analyst report (covers failure-log entries #1 to" in m, m[:300])
+
+
+# ---- the carried failure file holds only the newest 25 entries; a log that reaches 25 makes the analyst say so
+def seed30(b):
+    for i in range(30):
+        subprocess.run([sys.executable, "-I", "orchestration/failure_log.py", "append", "--task", "T001", "--kind", "exit", "--summary", f"seeded failure {i + 1}", "--label", f"T001-s001-x{i}"],
+                       cwd=b.T, env=b.env, check=True)
+b0, _ = at_cr("rv_few", STYLE_REVISE)
+b, m = at_cr("rv_many", STYLE_REVISE, pre=seed30)
+rec = b.read("pipeline_state/tasks/T001/failures_recent.md")
+ab = b.read("work/T001/analysis/brief_01.md")
+check("the file carried into C1 briefs holds only the newest 25 entries (the full log keeps all)",
+      "the newest 25 of" in rec and rec.count("\n## #") == 25 and "seeded failure 1\n" not in rec and "seeded failure 30" in rec
+      and FL(b).count("\n## #") > 25 and "seeded failure 1\n" in FL(b), rec[:400])
+check("with 25 or more entries the analyst's brief says the count is unusually high and asks it to say so in its report", "unusually high" in ab and "at or above 25" in ab, ab)
+check("with fewer than 25 entries the analyst's brief does not say that",
+      "unusually high" not in open(b0.T / "work/T001/analysis/brief_01.md").read(), "")
 
 def guard2(env_extra, text):
     bp = tmp / "guard_brief2.md"; bp.write_text(text)

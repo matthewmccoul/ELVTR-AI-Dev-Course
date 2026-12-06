@@ -163,7 +163,8 @@
     "role": "development-failure-analyst",
     "effort": "max",
     "cap_usd": 1.0,
-    "timeout_s": 900
+    "timeout_s": 900,
+    "high_count": 25
   },
   "failure_arrows": [
     "A review found problems",
@@ -176,5 +177,6 @@
   ],
   "carry_failures_boxes": [
     "C1"
-  ]
+  ],
+  "carry_recent_failures": 25
 }

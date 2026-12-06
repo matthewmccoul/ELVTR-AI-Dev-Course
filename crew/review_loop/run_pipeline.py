@@ -298,7 +298,7 @@ def hash_tree(d):
     out = {}
     if d.exists():
         for p in sorted(d.rglob("*")):
-            if p.is_file() and p != LOCK_FILE and p.parent.name != "step_logs" and p.name not in ("failures.jsonl", "failures.md", "failures.lock"):
+            if p.is_file() and p != LOCK_FILE and p.parent.name != "step_logs" and p.name not in ("failures.jsonl", "failures.md", "failures_recent.md", "failures.lock"):
                 out[rel(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 
@@ -738,11 +738,18 @@ def run_watched(cmd, env, out, c):
                                          f"no agent transcript update) for {limit / 60:.1f} minutes")
 
 
+def recent_failures(c, t):
+    """The file C1 briefs carry: only the newest carry_recent_failures entries (the full log stays in failures.md)."""
+    path = task_dir(t) / "failures_recent.md"
+    failure_log.render(t["id"], last=c.get("carry_recent_failures", 25), out=path)
+    return path
+
+
 def carry_paths(c, t, box):
     """Earlier findings a box in carry_failures_boxes must pass on in every brief it writes."""
     if box not in c.get("carry_failures_boxes", []):
         return []
-    out = [rel(failure_log.paths(t["id"])[1])]
+    out = [rel(recent_failures(c, t))]
     last = t.get("last_review")
     if last:
         out += list((last.get("reports") or {}).values()) + [last["assessment"]]
@@ -1482,6 +1489,7 @@ def maybe_analyze(flow, st):
         return
     att = an["attempts"] = an["attempts"] + 1
     first, last_ = an["last_count"] + 1, n
+    high = fa.get("high_count", 25)
     prefix = f"{tid}-analysis{att:02d}-"
     label = prefix + "failure-analyst"
     ad = ROOT / "work" / tid / "analysis"
@@ -1496,6 +1504,8 @@ def maybe_analyze(flow, st):
          f"- New entries to analyse: **#{first} to #{last_}** ({last_ - first + 1} entries). Earlier entries (#1 to #{an['last_count']}) were covered by earlier reports; read them only for context and say so if you do.",
          "- Every evidence path an entry lists: open it. A missing or unreadable file goes under `## Gaps`.",
          *([f"- Your earlier reports: " + ", ".join(f"`{x}`" for x in an["reports"])] if an["reports"] else []), "",
+         *([f"- **This task's failure log has {n} entries, which is at or above {high}. That is unusually high.** Say so in the report, in `## Summary`, "
+            "and say what that volume suggests (for example one failure repeating, or a loop that is not converging)."] if n >= high else []), "",
          "## Write",
          f"`{rel(report)}`, in the format your role file gives. Write nothing else, anywhere. Never write in `pipeline_state/`.",
          "Add one line near the top: `Covers entries #%d to #%d.`" % (first, last_), "",

@@ -51,16 +51,19 @@ def count(task):
     return len(entries(task))
 
 
-def render(task):
-    _, md = paths(task)
-    L = [f"# Task {task}: failure log", "",
+def render(task, last=None, out=None):
+    """Rebuild failures.md (every entry). With last=N and out=PATH, write only the newest N entries to PATH instead."""
+    md = out or paths(task)[1]
+    es = entries(task)
+    shown = es[-last:] if last else es
+    head = f"# Task {task}: failure log" + (f" (the newest {len(shown)} of {len(es)} entries; the full log is failures.md)" if last else "")
+    L = [head, "",
          "Every error and failure of this task, oldest first. Written only by the program (run_pipeline.py and "
          "orchestration/invoke_agent.sh); agents cannot edit it. `program-detected` means the program saw it happen; "
          "`Producer-reported` means the Producer reported it and the program copied it here unchanged.", ""]
-    es = entries(task)
-    if not es:
+    if not shown:
         L.append("(no failures recorded)")
-    for e in es:
+    for e in shown:
         where = " · ".join(x for x in (f"step {e['step']}" if e.get("step") else "", f"box {e['box']}" if e.get("box") else "",
                                        e.get("agent") or "") if x)
         who = "program-detected" if e.get("source", "program") == "program" else "Producer-reported"
