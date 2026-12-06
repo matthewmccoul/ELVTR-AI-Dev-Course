@@ -89,6 +89,11 @@ Empty at v0.1. After the user approves a candidate, the Producer adds it here wi
 ## 8. Rule changes
 The evaluator and other agents never change this file. They may propose a change in their report's ISSUES; the user decides.
 
+Rule IDs are permanent. A rule's ID is never renumbered, reused or moved to another category, so references to it in other files never break.
+- To retire a rule, the user decides, then the Producer moves the rule's full text to `work/inputs/retired_rules.md` (with the date, the reason, and the ID of any rule that replaces it) and leaves its place here as one line: `**P3 (RETIRED):** see work/inputs/retired_rules.md`.
+- A new rule takes the next unused number in its category. Gaps in the numbering are normal.
+- The Style Guide Agent skips every RETIRED rule: it is not scored and does not count as a rule checked. It reads the retired rules file only when something it is checking cites a retired ID.
+
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
 
