@@ -1,0 +1,108 @@
+# Delve Deeper: Style Guide (v0.1 draft)
+
+Task A6-001. Rules are written so an evaluator can mark each one pass, partial or fail. Rules marked **HARD** fail the whole candidate when broken, whatever the score.
+
+Source of the values: GDD facts (cited as "GDD") and Producer decisions made on the user's instruction of this session ("Producer decision", revisable by the user at any time). Nothing here has been run against content yet. Hex values and font names are first choices, not tested in Unreal. Font and asset licences must be checked by the Asset Curator before use.
+
+## 0. Identity in one paragraph
+Delve Deeper is a dark pulp fantasy dungeon crawl: an old, worn, dwarven mine lit by torches, seen in first person, in the spirit of *Phantasy Star*, *Shining in the Darkness* and *Mordor: The Depths of Dejenol* (GDD). It is gritty and a little wry, never glossy, never gory for its own sake, never modern. "Even in the dark, someone is always watching" (GDD): the game hints at being watched through demeanor and dialogue, not through displays.
+
+Dislikes (anti-references, used to reject candidates): glossy mobile-game UI; neon or sci-fi look; bright cartoon palette; modern slang and quippy humor; splatter-gore grimdark.
+
+## 1. Palette (P)
+| Name | Hex | Use |
+|---|---|---|
+| Pit black | #14110F | Backgrounds, panel fill behind text |
+| Deep umber | #2A211B | Panels, frames |
+| Dungeon stone | #4A4540 | Borders, inactive elements, map fog |
+| Bone | #D8CBB0 | Body text, icons |
+| Torch amber | #E0A040 | Selection, interactive focus, highlights |
+| Ember red | #A8381F | Danger, hostility, damage |
+| Old gold | #C9A24A | Currency and loot |
+| Rot green | #7FA05A | Evil, the Mysterious Figure, poison |
+| Arcane teal | #4F8A78 | Magic and spells |
+
+- **P1 (HARD):** no pure white (#FFFFFF) or pure black (#000000) anywhere in UI or text.
+- P2: each screen uses at most six palette colors besides Bone text.
+- P3: Torch amber is only for selection, focus and highlight, never for decoration.
+- P4: Ember red appears only for danger, hostility or damage.
+- P5: no saturated colors outside the table (no neon, no pastel).
+
+## 2. Typography (T)
+- Display: IM Fell English SC (open licence, to be confirmed). Body and UI: Alegreya Sans (open licence, to be confirmed).
+- **T1 (HARD):** at most two typefaces in the game: the two above.
+- T2: display face only for titles and headers of 24 px or more; body text at least 16 px at 1080p.
+- T3: no all-caps body text; all caps only in short labels (about 3 words or fewer).
+- T4: text is Bone on Pit black or Deep umber, with enough contrast to read at 1080p.
+
+## 3. UI shape and layout (U)
+Elements listed in the GDD: HUD (name, HP, mana, hotbar, inventory, stats), creature names and portraits, general condition and demeanor, minimap with fog of war, message log, dialogue boxes, menus, floating text, selection and targeting.
+- U1: panels are Deep umber with a 2 px Dungeon stone border; corners square or chamfered, corner radius 4 px or less.
+- U2: the selected target or control gets a 2 px Torch amber outline; nothing else uses that outline.
+- U3: no gloss, glow, bevel highlights or gradient fills on controls; flat with subtle grain is allowed.
+- U4: icons are single-color silhouettes in Bone or the relevant palette color, no outlines in black.
+- **U5 (HARD):** enemy HP and mana are never shown (GDD).
+- **U6 (HARD):** no relationship numbers, bars or meters for gods, NPCs or the faction; relationships show through demeanor and dialogue only (GDD rejected explicit displays).
+- U7: message log uses at most four text colors (Bone, Ember red, Old gold, Arcane teal).
+- U8: each panel has the minimum text needed; flagged when a panel shows more than about 40 words outside the dialogue box or manual.
+
+## 4. Materials, textures and environment (M)
+- M1: surfaces read as worn dwarven stonework: cut stone, rust-dark metal, timber, tallow and torch light, moss, bone, dust.
+- M2: lighting is warm torch light against cold, dark stone, with deep shadow.
+- M3: no clean polished metal, glass, plastic, concrete or sci-fi panels.
+- M4: monsters and props are weathered and slightly strange (GDD: "countless strange creatures"), not cute.
+- M5: assets from different packs share one look through a common filter, tint or texture treatment; a candidate that visibly clashes fails this rule.
+
+## 5. Animation and effects (A)
+Combat is real-time and timer-driven (GDD); numeric timings are TBD in the GDD, so these are looks, not rules about timing.
+- A1: movement and attacks look heavy and deliberate, not floaty or springy.
+- A2: floating text ("hit", "miss") rises a short distance and fades in under about one second, in Bone, Ember red or Old gold.
+- A3: effects use palette colors; no rainbow, bloom-heavy or neon particle effects.
+- A4: torch flicker is subtle (low amplitude), never a strobe.
+
+## 6. Narrative tone and voice (N)
+- N1: dark pulp: terse, concrete, a little wry. Describe things with specific physical detail rather than adjectives.
+- N2: no modern slang, no meta jokes, no references to the real world.
+- N3: sentences under about 20 words; an NPC line under about 30 words.
+- N4: exclamation marks only for shouted or threatening lines (the bandit boss, monsters).
+- **N5 (HARD):** lines never state the exact relationship score or stage, and never reveal hidden mechanics (GDD).
+- N6: lines with blanks keep them in the form `{item}`, `{price}`, `{target}`; the game fills them from state (GDD).
+- N7: violence is stated plainly and briefly, not dwelt on.
+
+### Character voices (from the GDD's descriptions; gods are TBD)
+| Character | Voice rules |
+|---|---|
+| Shopkeeper (loosely Neutral) | Practical, transactional, politely oily; talks in prices and condition of goods; warmer when the player sells low, buys high or sells rare items. |
+| Beggar (loosely Good) | Wheedling and folksy; asks for coin; passes rumors as "they say..."; rumors get plainer and more accurate the more he likes the adventurer. |
+| Mysterious Figure (loosely Evil) | Clipped, cryptic; glowing eyes behind a drain, lanky green arms; asks for tasks and never says why; usually gives no reward, "there is still much work to be done". |
+| The bandits (faction) | Blunt, greedy, jovial menace but not murderous; respond to gifts; the boss names a toll when threatening and lets the player pass when allied. |
+| Gods (Good, Neutral, Evil) | TBD: identities go to the Narrative Designer (GDD). The evaluator skips voice checks for gods until a profile exists and says so. |
+| Monsters (three types) | Voice profiles and negotiation lines are written by the Narrative Designer (GDD); style rules N1 to N7 apply in the meantime. |
+
+## 7. Approved references (grows over time)
+Empty at v0.1. After the user approves a candidate, the Producer adds it here with its path, date and what it shows (for example "approved button: `work/<task>/...`"). The evaluator compares new candidates with these. Until entries exist, it scores against the rules above and the identity paragraph only.
+
+| Date | Type | Path | What it demonstrates |
+|---|---|---|---|
+| (none yet) | | | |
+
+## 8. Rule changes
+The evaluator and other agents never change this file. They may propose a change in their report's ISSUES; the user decides.
+
+## 9. Scoring and verdicts
+The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
+
+| Category | Weight | Rules |
+|---|---|---|
+| Palette | 15 | P1 to P5 |
+| Typography | 10 | T1 to T4 |
+| UI shape and layout | 15 | U1 to U8 |
+| Materials and environment | 15 | M1 to M5 |
+| Animation and effects | 10 | A1 to A4 |
+| Narrative tone and voice | 25 | N1 to N7 |
+| Information rules | 10 | none assigned yet |
+
+Verdict rules:
+- `reject` if any HARD rule fails.
+- `accept` if the overall score is 80 or more and no HARD rule fails.
+- `revise` otherwise.

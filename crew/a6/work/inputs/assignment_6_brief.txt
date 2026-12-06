@@ -1,0 +1,17 @@
+MULTI-AGENT AI FOR GAME DEVELOPMENT
+
+ASSIGNMENT #06
+
+STYLE GUIDE AGENT
+
+DUE DATE: 2 March 2027, 11:59 PM ET
+STATUS: Mandatory
+
+CORE OBJECTIVE
+Build an automated, self-correcting AI loop (Generator → Evaluator → Refiner) that rigorously enforces the specific aesthetic and narrative rules of your existing capstone game.
+
+CRITICAL CONSTRAINTS (THE "DO NOTS")
+* DO NOT invent a new universe. The style guide must be pulled directly from your existing Game Design Document (GDD) or prior assignments.
+* DO NOT use generic content. If a stranger can't tell exactly what game the rules are for, you will get a 0 for Specificity.
+* DO NOT use binary pass/fail grading. The Evaluator must output a SCORE and a REASON.
+* DO NOT intervene in the loop. The agent must identify violations and fix them independently.

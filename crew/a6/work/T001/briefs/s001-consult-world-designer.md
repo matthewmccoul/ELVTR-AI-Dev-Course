@@ -1,0 +1,4 @@
+# Consultation (read-only), task T001
+Task: a crew-run fork of a Style Guide Agent for Delve Deeper (Assignment #6: generator, evaluator with SCORE and REASON, refiner; rules from the GDD). A chat-written draft exists in work/inputs/draft_v1/ (a reference, not approved).
+Plan: Asset Curator (palette, fonts, licences), Narrative Designer (voice rules), UI/UX (UI rules), Software Engineer (pipeline integration proposal), Critic, QA and Analyst do the work. Systems Designer, World Designer and AI Integration Engineer are not planned to work.
+Question: do you disagree with not tasking you, and do you see a job (for example environment/material/lighting rules for the town and dungeon floor)? Read only what you need (work/inputs/draft_v1/style_guide.md). Answer in under 120 words and end with CONSULT-REPLY: AGREE or DISAGREE.
