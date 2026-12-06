@@ -12,7 +12,7 @@ A Style Guide Agent for *Delve Deeper* that holds the game's aesthetic rules and
 ## Files in this folder
 | File | What it is |
 |---|---|
-| `style_guide.md` | The aesthetic rules, each with an ID; four rules marked HARD fail a candidate outright |
+| `style_guide.md` | The aesthetic rules, each with an ID; five rules marked HARD fail a candidate outright; section 9 holds the category weights and verdict rules |
 | `development-style-guide.md` | The Style Guide Agent's role file, in the crew's format (the art-director function) |
 | `03_DEVELOPMENT_WORKFLOW.with_style_guide.mmd` | The crew's workflow diagram with a Style Guide box after the critic. The live diagram is unchanged |
 | `producer_first_draft.md` | The Producer's first plan, written before the decisions below |
@@ -70,8 +70,8 @@ Adding the box to the live crew needs these edits, none of which have been made 
 - [x] Style guide with concrete rules: `style_guide.md`
 - [x] Agent that applies the rules: `development-style-guide.md`
 - [x] Scores with reasons, and violations named by rule ID: role file sections 2 to 4
-- [x] Refinement loop and cap: diagram above, role file section 5
-- [x] Approval queue showing scores: loop diagram and role file section 5
+- [x] Refinement loop and cap: diagram above (the loop and the cap are crew-level; the role file has no loop section)
+- [x] Approval queue showing scores: loop diagram above; role file section 3 says an `accept` only sends the candidate to the user's approval queue
 - [x] Stylistic, not only technical, checks: technical checks are separate and do not raise the score
 - [x] Approved work becomes references: `style_guide.md` section 7
 - [x] Same process for dialogue: section 6 of the guide and the dialogue example above
