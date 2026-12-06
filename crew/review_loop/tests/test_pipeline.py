@@ -451,15 +451,15 @@ def seed30(b):
     for i in range(30):
         subprocess.run([sys.executable, "-I", "orchestration/failure_log.py", "append", "--task", "T001", "--kind", "exit", "--summary", f"seeded failure {i + 1}", "--label", f"T001-s001-x{i}"],
                        cwd=b.T, env=b.env, check=True)
-b0, _ = at_cr("rv_few", STYLE_REVISE)
+b0, _ = at_cr("rv_few", STYLE_REVISE, pre=lambda bb: [subprocess.run([sys.executable, "-I", "orchestration/failure_log.py", "append", "--task", "T001", "--kind", "exit", "--summary", "s", "--label", f"T001-s001-y{i}"], cwd=bb.T, env=bb.env, check=True) for i in range(24)])
 b, m = at_cr("rv_many", STYLE_REVISE, pre=seed30)
 rec = b.read("pipeline_state/tasks/T001/failures_recent.md")
 ab = b.read("work/T001/analysis/brief_01.md")
 check("the file carried into C1 briefs holds only the newest 25 entries (the full log keeps all)",
       "the newest 25 of" in rec and rec.count("\n## #") == 25 and "seeded failure 1\n" not in rec and "seeded failure 30" in rec
       and FL(b).count("\n## #") > 25 and "seeded failure 1\n" in FL(b), rec[:400])
-check("with 25 or more entries the analyst's brief says the count is unusually high and asks it to say so in its report", "unusually high" in ab and "at or above 25" in ab, ab)
-check("with fewer than 25 entries the analyst's brief does not say that",
+check("with 25 or more entries the analyst's brief says the count is unusually high and asks it to say so in its report", "unusually high" in ab and "at or above 25" in ab and "new failures since the last report" in ab, ab)
+check("with 24 or more entries in the log but fewer than 25 new since the last report, the analyst's brief does not say that",
       "unusually high" not in open(b0.T / "work/T001/analysis/brief_01.md").read(), "")
 
 def guard2(env_extra, text):

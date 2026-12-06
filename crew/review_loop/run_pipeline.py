@@ -1504,8 +1504,8 @@ def maybe_analyze(flow, st):
          f"- New entries to analyse: **#{first} to #{last_}** ({last_ - first + 1} entries). Earlier entries (#1 to #{an['last_count']}) were covered by earlier reports; read them only for context and say so if you do.",
          "- Every evidence path an entry lists: open it. A missing or unreadable file goes under `## Gaps`.",
          *([f"- Your earlier reports: " + ", ".join(f"`{x}`" for x in an["reports"])] if an["reports"] else []), "",
-         *([f"- **This task's failure log has {n} entries, which is at or above {high}. That is unusually high.** Say so in the report, in `## Summary`, "
-            "and say what that volume suggests (for example one failure repeating, or a loop that is not converging)."] if n >= high else []), "",
+         *([f"- **{last_ - first + 1} new failures since the last report, which is at or above {high}. That is unusually high.** Say so in the report, in `## Summary`, "
+            "and say what that volume suggests (for example one failure repeating, or a loop that is not converging)."] if last_ - first + 1 >= high else []), "",
          "## Write",
          f"`{rel(report)}`, in the format your role file gives. Write nothing else, anywhere. Never write in `pipeline_state/`.",
          "Add one line near the top: `Covers entries #%d to #%d.`" % (first, last_), "",
