@@ -101,6 +101,7 @@ Two kinds of rows, told apart by the Source column:
 | 2026-12-07 | seed | work/inputs/references/earthsea_passages.md | Le Guin, Earthsea trilogy: plain, declarative prose that holds back until a late payoff; freedom and power defined by their cost | seed | 6 |
 | 2026-12-07 | seed | work/inputs/references/eq1_gallery.pdf | The look: TSR-era classic D&D painting, 1982-87 Endless Quest covers; American imaginative-realism fantasy illustration in the Frazetta line (Howard Pyle and N.C. Wyeth before him). Painters: Larry Elmore (#1-5, 11, 15, 30), Jeff Easley (#6, 14, 22, 27, 29, 32, 36), Clyde Caldwell (#13, 16, 21, 23, 33, 34), Keith Parkinson (#10, 28), Ben Otero (#18, 35) | seed | 0, 1, 2, 4 |
 | 2026-12-07 | seed | work/inputs/references/typography_refs.pdf | Typography reference: Players Handbook, Basic Set and Monster Manual covers | seed | 2 |
+| 2026-12-07 | seed | work/inputs/references/gdd_identity_passages.md | GDD passages copied word for word: Player experience, Reference games, High Concept, Premise | seed | 0 |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
