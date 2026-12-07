@@ -126,3 +126,5 @@ From v1.0, rule IDs are permanent. A rule's ID is never renumbered, reused or mo
 - To retire a rule, the user decides, then the Producer moves the rule's full text to `work/inputs/retired_rules.md` (with the date, the reason, and the ID of any rule that replaces it) and leaves its place here as one line: `**P3 (RETIRED):** see work/inputs/retired_rules.md`.
 - A new rule takes the next unused number in its category. Gaps in the numbering are normal.
 - The Style Guide Agent skips every RETIRED rule: it is not scored and does not count as a rule checked. It reads the retired rules file only when something it is checking cites a retired ID.
+
+From v1.0, section numbers are permanent too. A section's number is never changed, reused or given to another section, so references to it, such as the Tags in section 8, never break. A new section takes the next unused number. A retired section keeps its number and heading, marked (RETIRED).
