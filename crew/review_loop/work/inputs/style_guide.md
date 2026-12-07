@@ -93,11 +93,11 @@ Two kinds of rows, told apart by the Source column:
 - `seed`: the user's own picks. The user adds, changes and removes these (put the file in `work/inputs/references/` and add a row). No agent touches a seed row, and seeds never count toward the cap below.
 - `accepted <task>`: added by the Producer at box K, after the user accepts a package. A row is added only for a file the user's own reply named, and only if the package's style review scored 90 or more with the verdict accept. The program checks all of this and refuses the rest. Each type (UI, dialogue, asset, narrative) keeps the newest 10 accepted rows; adding an 11th drops the oldest accepted row of that type (its file stays on disk).
 
-| Date | Type | Path | What it demonstrates | Source |
-|---|---|---|---|---|
-| 2026-12-07 | narrative | work/inputs/references/old_module_blurbs.md | Old sword-and-sorcery module back-cover copy, 1976-1996: terse hooks, named dread, direct address to the adventurer | seed |
-| 2026-12-07 | narrative | work/inputs/references/earthsea_passages.md | Le Guin, Earthsea trilogy: plain, declarative prose that holds back until a late payoff; freedom and power defined by their cost | seed |
-| 2026-12-07 | asset | work/inputs/references/eq1_gallery.pdf | The look: TSR-era classic D&D painting, 1982-87 Endless Quest covers; American imaginative-realism fantasy illustration in the Frazetta line (Howard Pyle and N.C. Wyeth before him). Painters: Larry Elmore (#1-5, 11, 15, 30), Jeff Easley (#6, 14, 22, 27, 29, 32, 36), Clyde Caldwell (#13, 16, 21, 23, 33, 34), Keith Parkinson (#10, 28), Ben Otero (#18, 35) | seed |
+| Date | Type | Path | What it demonstrates | Source | Tags |
+|---|---|---|---|---|---|
+| 2026-12-07 | narrative | work/inputs/references/old_module_blurbs.md | Old sword-and-sorcery module back-cover copy, 1976-1996: terse hooks, named dread, direct address to the adventurer | seed | 6 |
+| 2026-12-07 | narrative | work/inputs/references/earthsea_passages.md | Le Guin, Earthsea trilogy: plain, declarative prose that holds back until a late payoff; freedom and power defined by their cost | seed | 6 |
+| 2026-12-07 | asset | work/inputs/references/eq1_gallery.pdf | The look: TSR-era classic D&D painting, 1982-87 Endless Quest covers; American imaginative-realism fantasy illustration in the Frazetta line (Howard Pyle and N.C. Wyeth before him). Painters: Larry Elmore (#1-5, 11, 15, 30), Jeff Easley (#6, 14, 22, 27, 29, 32, 36), Clyde Caldwell (#13, 16, 21, 23, 33, 34), Keith Parkinson (#10, 28), Ben Otero (#18, 35) | seed | 0, 1, 4 |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
