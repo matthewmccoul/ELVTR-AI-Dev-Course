@@ -903,7 +903,7 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
     if sr and box == sr["box"]:
         L += ["- **Approved style references.** The style guide's approved-references table (`%s`) is what the Style Guide Agent compares new content with. "
               "Read the user's last reply in `decisions.md`, their reply at \"You accept content?\". Add one row for each file from this package that the reply "
-              "names (by its path or file name), and for no other file. A row is: date (YYYY-MM-DD) | type (UI, dialogue or asset) | the file's path | what it shows | "
+              "names (by its path or file name), and for no other file. A row is: date (YYYY-MM-DD) | type (UI, dialogue, asset or narrative) | the file's path | what it shows | "
               "source, exactly `accepted %s`. The program refuses a row if the reply did not name the file, if the file does not exist, or if the package's style "
               "review did not score %s or more with the verdict accept. The table keeps only the newest %s accepted rows per type: when adding would pass that, "
               "remove the oldest accepted row of that type (its file stays on disk). Never remove or change a row whose source is `seed` (the user's own picks), "

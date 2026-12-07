@@ -87,15 +87,15 @@ What the player is allowed to see, read or learn. "Hidden information is the poi
 - I7: the message log records events and outcomes the player has seen, and never hidden values.
 
 ## 8. Approved references (grows over time)
-Real examples that the Style Guide Agent compares new content with, besides the rules above. Until a row exists, it scores against the rules and the identity paragraph only.
+Real examples that the Style Guide Agent compares new content with, besides the rules above. Until a row exists, it scores against the rules and the identity paragraph only. Types: UI, dialogue, asset, and narrative (tone and voice examples).
 
 Two kinds of rows, told apart by the Source column:
 - `seed`: the user's own picks. The user adds, changes and removes these (put the file in `work/inputs/references/` and add a row). No agent touches a seed row, and seeds never count toward the cap below.
-- `accepted <task>`: added by the Producer at box K, after the user accepts a package. A row is added only for a file the user's own reply named, and only if the package's style review scored 90 or more with the verdict accept. The program checks all of this and refuses the rest. Each type (UI, dialogue, asset) keeps the newest 10 accepted rows; adding an 11th drops the oldest accepted row of that type (its file stays on disk).
+- `accepted <task>`: added by the Producer at box K, after the user accepts a package. A row is added only for a file the user's own reply named, and only if the package's style review scored 90 or more with the verdict accept. The program checks all of this and refuses the rest. Each type (UI, dialogue, asset, narrative) keeps the newest 10 accepted rows; adding an 11th drops the oldest accepted row of that type (its file stays on disk).
 
 | Date | Type | Path | What it demonstrates | Source |
 |---|---|---|---|---|
-| (none yet) | | | | |
+| 2026-12-07 | narrative | work/inputs/references/old_module_blurbs.md | Old sword-and-sorcery module back-cover copy, 1976-1996: terse hooks, named dread, direct address to the adventurer | seed |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
