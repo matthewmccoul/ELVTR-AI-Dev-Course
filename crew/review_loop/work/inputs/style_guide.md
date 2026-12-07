@@ -76,7 +76,7 @@ Combat is real-time and timer-driven (GDD); numeric timings are TBD in the GDD, 
 | Gods (Good, Neutral, Evil) | TBD: identities go to the Narrative Designer (GDD). The evaluator skips voice checks for gods until a profile exists and says so. |
 | Monsters (three types) | Voice profiles and negotiation lines are written by the Narrative Designer (GDD); style rules N1 to N6 apply in the meantime. |
 
-## 6A. Information rules (I)
+## 7. Information rules (I)
 What the player is allowed to see, read or learn. "Hidden information is the point" (GDD). These apply to UI, dialogue, descriptions and assets alike. First draft; to be reviewed.
 - **I1 (HARD):** enemy HP and mana are never shown (GDD).
 - **I2 (HARD):** no relationship numbers, bars or meters for gods, NPCs or the faction; relationships show through demeanor and dialogue only (GDD rejected explicit displays).
@@ -86,22 +86,12 @@ What the player is allowed to see, read or learn. "Hidden information is the poi
 - I6: a god's influence appears only as an authored effect (loot, stat or check modifiers, placed enemies or items) or through NPC dialogue; content never shows a god's reasoning or an invented power (GDD: authored options within authored limits).
 - I7: the message log records events and outcomes the player has seen, and never hidden values.
 
-## 7. Approved references (grows over time)
+## 8. Approved references (grows over time)
 Empty at v0.1. After the user approves a candidate, the Producer adds it here with its path, date and what it shows (for example "approved button: `work/<task>/...`"). The evaluator compares new candidates with these. Until entries exist, it scores against the rules above and the identity paragraph only.
 
 | Date | Type | Path | What it demonstrates |
 |---|---|---|---|
 | (none yet) | | | |
-
-## 8. Rule changes
-The evaluator and other agents never change this file. They may propose a change in their report's ISSUES; the user decides.
-
-Until v1.0 this guide is a draft: rules may be added, cut, reworded, moved or renumbered freely, and the user reviews them as we go.
-
-From v1.0, rule IDs are permanent. A rule's ID is never renumbered, reused or moved to another category, so references to it in other files never break.
-- To retire a rule, the user decides, then the Producer moves the rule's full text to `work/inputs/retired_rules.md` (with the date, the reason, and the ID of any rule that replaces it) and leaves its place here as one line: `**P3 (RETIRED):** see work/inputs/retired_rules.md`.
-- A new rule takes the next unused number in its category. Gaps in the numbering are normal.
-- The Style Guide Agent skips every RETIRED rule: it is not scored and does not count as a rule checked. It reads the retired rules file only when something it is checking cites a retired ID.
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
@@ -120,3 +110,13 @@ Verdict rules:
 - `reject` if any HARD rule fails.
 - `accept` if the overall score is 80 or more and no HARD rule fails.
 - `revise` otherwise.
+
+## Changing this guide
+The evaluator and other agents never change this file. They may propose a change in their report's ISSUES; the user decides.
+
+Until v1.0 this guide is a draft: rules may be added, cut, reworded, moved or renumbered freely, and the user reviews them as we go.
+
+From v1.0, rule IDs are permanent. A rule's ID is never renumbered, reused or moved to another category, so references to it in other files never break.
+- To retire a rule, the user decides, then the Producer moves the rule's full text to `work/inputs/retired_rules.md` (with the date, the reason, and the ID of any rule that replaces it) and leaves its place here as one line: `**P3 (RETIRED):** see work/inputs/retired_rules.md`.
+- A new rule takes the next unused number in its category. Gaps in the numbering are normal.
+- The Style Guide Agent skips every RETIRED rule: it is not scored and does not count as a rule checked. It reads the retired rules file only when something it is checking cites a retired ID.

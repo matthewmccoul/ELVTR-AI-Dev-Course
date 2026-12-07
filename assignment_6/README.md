@@ -73,7 +73,7 @@ Adding the box to the live crew needs these edits, none of which have been made 
 - [x] Refinement loop and cap: diagram above (the loop and the cap are crew-level; the role file has no loop section)
 - [x] Approval queue showing scores: loop diagram above; role file section 3 says an `accept` only sends the candidate to the user's approval queue
 - [x] Stylistic, not only technical, checks: technical checks are separate and do not raise the score
-- [x] Approved work becomes references: `style_guide.md` section 7
+- [x] Approved work becomes references: `style_guide.md` section 8
 - [x] Same process for dialogue: section 6 of the guide and the dialogue example above
 - [ ] A real run on content: not done. Evidence so far is STATIC or SIMULATED
 - [ ] Checked against the Classroom assignment text and rubric: not done (the requirements came from the lecture summary)
