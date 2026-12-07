@@ -178,5 +178,13 @@
   "carry_failures_boxes": [
     "C1"
   ],
-  "carry_recent_failures": 25
+  "carry_recent_failures": 25,
+  "style_references": {
+    "box": "K",
+    "guide": "work/inputs/style_guide.md",
+    "min_score": 90,
+    "cap_per_type": 10,
+    "reviewer": "development-style-guide",
+    "packet_decision": "C3"
+  }
 }

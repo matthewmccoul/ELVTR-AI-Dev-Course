@@ -87,11 +87,15 @@ What the player is allowed to see, read or learn. "Hidden information is the poi
 - I7: the message log records events and outcomes the player has seen, and never hidden values.
 
 ## 8. Approved references (grows over time)
-Empty at v0.1. After the user approves a candidate, the Producer adds it here with its path, date and what it shows (for example "approved button: `work/<task>/...`"). The evaluator compares new candidates with these. Until entries exist, it scores against the rules above and the identity paragraph only.
+Real examples that the Style Guide Agent compares new content with, besides the rules above. Until a row exists, it scores against the rules and the identity paragraph only.
 
-| Date | Type | Path | What it demonstrates |
-|---|---|---|---|
-| (none yet) | | | |
+Two kinds of rows, told apart by the Source column:
+- `seed`: the user's own picks. The user adds, changes and removes these (put the file in `work/inputs/references/` and add a row). No agent touches a seed row, and seeds never count toward the cap below.
+- `accepted <task>`: added by the Producer at box K, after the user accepts a package. A row is added only for a file the user's own reply named, and only if the package's style review scored 90 or more with the verdict accept. The program checks all of this and refuses the rest. Each type (UI, dialogue, asset) keeps the newest 10 accepted rows; adding an 11th drops the oldest accepted row of that type (its file stays on disk).
+
+| Date | Type | Path | What it demonstrates | Source |
+|---|---|---|---|---|
+| (none yet) | | | | |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
@@ -112,7 +116,7 @@ Verdict rules:
 - `revise` otherwise.
 
 ## Changing this guide
-The evaluator and other agents never change this file. They may propose a change in their report's ISSUES; the user decides.
+The evaluator and other agents never change this file. They may propose a change in their report's ISSUES; the user decides. The one exception is the `accepted` rows of section 8, which the Producer adds at box K under the rules stated there.
 
 Until v1.0 this guide is a draft: rules may be added, cut, reworded, moved or renumbered freely, and the user reviews them as we go.
 

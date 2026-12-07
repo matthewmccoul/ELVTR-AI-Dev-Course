@@ -681,6 +681,89 @@ def check_packet(flow, t, box, text):
     return R
 
 
+# ---------------------------------------------------------------- approved style references (box K)
+def refs_section(text):
+    """(start, end) of the approved-references section of the style guide, or None."""
+    m = re.search(r"^## \d+\. Approved references[^\n]*\n", text, re.M)
+    if not m:
+        return None
+    n = re.search(r"^## ", text[m.end():], re.M)
+    return m.start(), (m.end() + n.start() if n else len(text))
+
+
+def strip_refs_rows(text):
+    """The guide without the rows of its approved-references table, and without blank lines, for comparing before and after."""
+    sec = refs_section(text)
+    if sec:
+        body = [ln for ln in text[sec[0]:sec[1]].splitlines(True) if not ln.lstrip().startswith("|")]
+        text = text[:sec[0]] + "".join(body) + text[sec[1]:]
+    return "\n".join(ln for ln in text.splitlines() if ln.strip())
+
+
+def parse_refs(text):
+    sec = refs_section(text)
+    rows = []
+    if not sec:
+        return rows
+    for ln in text[sec[0]:sec[1]].splitlines():
+        if not ln.lstrip().startswith("|"):
+            continue
+        cells = [x.strip() for x in ln.strip().strip("|").split("|")]
+        if len(cells) < 5 or cells[0].lower() == "date" or set(cells[0]) <= set("-: ") or cells[0].startswith("(none"):
+            continue
+        rows.append({"date": cells[0], "type": cells[1], "path": cells[2], "demo": cells[3], "source": cells[4]})
+    return rows
+
+
+def check_references(c, t, before, after):
+    """After box K: only the rows of the approved-references table may have changed, and only as the rules allow."""
+    sr = c.get("style_references")
+    R = []
+    if strip_refs_rows(before) != strip_refs_rows(after):
+        R.append("the Producer changed the style guide outside the rows of its approved-references table")
+    old, new = parse_refs(before), parse_refs(after)
+    olds, news = {r["path"]: r for r in old}, {r["path"]: r for r in new}
+    added = [r for r in new if r["path"] not in olds]
+    removed = [r for r in old if r["path"] not in news]
+    for p_, r in olds.items():
+        if p_ in news and news[p_] != r and r["source"].lower().startswith("seed"):
+            R.append(f"the Producer changed the seed reference {p_} (only you change those)")
+    for r in removed:
+        if r["source"].lower().startswith("seed"):
+            R.append(f"the Producer removed the seed reference {r['path']} (only you remove those)")
+    reply = (t["decisions"][-1]["reply"] if t.get("decisions") else "").lower()
+    last = t.get("last_review") or {}
+    score, verdict = None, None
+    rp = (last.get("reports") or {}).get(sr["reviewer"])
+    if rp and (ROOT / rp).is_file():
+        txt = (ROOT / rp).read_text(encoding="utf-8")
+        m = re.findall(r"Overall score:\W*(\d+(?:\.\d+)?)", txt)
+        score = float(m[-1]) if m else None
+        verdict = last_verdict(txt)
+    for r in added:
+        p_ = r["path"]
+        if not r["source"].lower().startswith("accepted"):
+            R.append(f"the new reference {p_} has the source {r['source']!r}; the Producer may add only \"accepted {t['id']}\" rows")
+        if not (ROOT / p_).is_file():
+            R.append(f"the new reference {p_} does not exist")
+        if p_.lower() not in reply and pathlib.PurePosixPath(p_).name.lower() not in reply:
+            R.append(f"the new reference {p_} was not named in your reply at the decision (the reply names none of: its path or file name)")
+        if score is None or score < sr["min_score"] or (verdict or "").lower() != "accept":
+            R.append(f"the new reference {p_} is not allowed: the style review's overall score was {score if score is not None else 'missing'} "
+                     f"with verdict {verdict or 'missing'} (needs {sr['min_score']} or more and accept)")
+    cap = sr["cap_per_type"]
+    for typ in sorted({r["type"] for r in old + new}):
+        old_ns = [r for r in old if r["type"] == typ and not r["source"].lower().startswith("seed")]
+        add_t = [r for r in added if r["type"] == typ]
+        need = max(0, len(old_ns) + len(add_t) - cap)
+        want = sorted(old_ns, key=lambda r: (r["date"], old.index(r)))[:need]
+        got = [r for r in removed if r["type"] == typ and not r["source"].lower().startswith("seed")]
+        if sorted(x["path"] for x in want) != sorted(x["path"] for x in got):
+            R.append(f"type {typ}: the table keeps the newest {cap} accepted references; "
+                     f"the oldest {need} must be dropped (expected: {', '.join(x['path'] for x in want) or 'none'}; dropped: {', '.join(x['path'] for x in got) or 'none'})")
+    return R
+
+
 def check_models(c, prefix, reasons):
     """The model each run was actually served must be the one orchestration/models.json says."""
     for r in ledger_total.rows(prefix):
@@ -776,7 +859,8 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
                   f"{ledger_total.total(tid + '-'):.2f} USD spent so far. invoke_agent.sh refuses new runs once it is reached.")
     else:
         budget = "no task budget is approved yet (each run is capped at %.2f USD)." % c["per_run_cap_usd"]
-    write_where = f"`work/{tid}/`" + (" and `work/catalogue.md`" if box == "K" else "")
+    sr = c.get("style_references") or {}
+    write_where = f"`work/{tid}/`" + (" and `work/catalogue.md`" if box == "K" else "") + (f" and `{sr['guide']}` (only the rows of its approved-references table)" if sr and box == sr["box"] else "")
     L = [f"# Step {t['step']} of task {tid}: box {box} \"{node['label']}\"",
          f"Written by run_pipeline.py (a program, not an agent) at {now()}. You are development-producer.",
          "",
@@ -816,6 +900,15 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
               "consulted-then-tasked / consulted-then-benched in the roster record for the Analyst.",
               "- Packet sections the program checks: the result or plan, `Test evidence and known limits`, `Decisions needed`, `Budget` (prices, tokens, QA on "
               "its own row, both Haiku tiers) and `Roster`. If you write 'see ISSUES', include an ISSUES section."]
+    if sr and box == sr["box"]:
+        L += ["- **Approved style references.** The style guide's approved-references table (`%s`) is what the Style Guide Agent compares new content with. "
+              "Read the user's last reply in `decisions.md`, their reply at \"You accept content?\". Add one row for each file from this package that the reply "
+              "names (by its path or file name), and for no other file. A row is: date (YYYY-MM-DD) | type (UI, dialogue or asset) | the file's path | what it shows | "
+              "source, exactly `accepted %s`. The program refuses a row if the reply did not name the file, if the file does not exist, or if the package's style "
+              "review did not score %s or more with the verdict accept. The table keeps only the newest %s accepted rows per type: when adding would pass that, "
+              "remove the oldest accepted row of that type (its file stays on disk). Never remove or change a row whose source is `seed` (the user's own picks), "
+              "and change nothing else in the guide. If the reply names no files, add nothing."
+              % (sr["guide"], tid, sr["min_score"], sr["cap_per_type"])]
     L += [""]
     L += carry_lines(c, t, box)
     L += team_lines(c)
@@ -849,6 +942,8 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
         a = outs[0]
         dst = flow.nodes[a["dst"]]
         if dst["shape"] == "diamond":
+            L += ([f"- When you write the packet, add a section `## Style reference candidates`: each new content file by its path, one line on what it shows, "
+                   "so the user can name the ones to keep as approved style references when they reply."] if sr and a["dst"] == sr["packet_decision"] else [])
             L += [f"- \"packet\": \"{rel(packet_path)}\"",
                   "",
                   f"The next step is the user's decision {a['dst']}: \"{dst['label']}\". Write the review packet for it at "
@@ -901,6 +996,9 @@ def run_box(flow, st, box):
     write_atomic(brief_path, step_brief(flow, t, box, sid, prefix, result_path, packet_path))
     save_state(st)
     before = snapshot(t)
+    sr = c.get("style_references")
+    guide_p = ROOT / sr["guide"] if sr and box == sr["box"] else None
+    guide_before = guide_p.read_text(encoding="utf-8") if guide_p and guide_p.is_file() else None
 
     env = {k: v for k, v in os.environ.items() if not k.startswith("DD_")}
     open_flags = [f for f in t.get("flags", []) if f["status"] == "open"]
@@ -996,6 +1094,10 @@ def run_box(flow, st, box):
         missing = [o for o in outputs if not (ROOT / str(o)).exists()]
         if missing:
             reasons.append("listed outputs that do not exist: " + ", ".join(map(str, missing)))
+    if guide_before is not None:
+        reasons += check_references(c, t, guide_before, guide_p.read_text(encoding="utf-8"))
+        if reasons:
+            guide_p.write_text(guide_before, encoding="utf-8")   # a refused change is undone
     check_models(c, prefix, reasons)
     detect_flags(c, t, prefix, t["step"], box)
     resolve_flags(c, t, prefix, reasons)

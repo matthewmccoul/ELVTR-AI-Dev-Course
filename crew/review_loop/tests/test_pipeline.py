@@ -462,6 +462,45 @@ check("with 25 or more entries the analyst's brief says the count is unusually h
 check("with fewer than 25 new failures since the last report, the analyst's brief does not say that",
       "unusually high" not in open(b0.T / "work/T001/analysis/brief_01.md").read(), "")
 
+
+# ---- approved style references (box K)
+GUIDE = ("# g\n## 8. Approved references (grows over time)\ntext\n| Date | Type | Path | What it demonstrates | Source |\n|---|---|---|---|---|\n"
+         "| (none yet) | | | | |\n\n## 9. Scoring and verdicts\nx\n")
+def at_k(name, cr, k, reply_text, guide=GUIDE, extra=None):
+    """Through the review box, then the user accepts with reply_text, then box K runs with plan k."""
+    def put(b):
+        g = b.T / "work/inputs/style_guide.md"; g.parent.mkdir(parents=True, exist_ok=True); g.write_text(guide)
+    b, m = at_cr(name, cr, extra=extra, pre=put)
+    b.plan({**CR_START, "CR": cr, "K": {"next": "New goal or changed boundaries", **k}})
+    return b, b.reply(reply_text)
+G = lambda b: (b.T / "work/inputs/style_guide.md").read_text()
+
+b, m = at_k("ref_ok", {}, {"add_refs": [{"path": "work/T001/x.md"}]}, "Accepted package, keep x.md as a reference")
+check("a file the user's reply names, from a package that scored 93 with accept, is added to the approved references as 'accepted T001'",
+      "work/T001/x.md" in G(b) and "accepted T001" in G(b) and "How can I help with development?" in m, G(b) + m)
+b, m = at_k("ref_unnamed", {}, {"add_refs": [{"path": "work/T001/x.md"}]}, "Accepted package")
+check("a file the user's reply did not name is refused, and the guide is left as it was",
+      "did not finish" in m and "was not named in your reply" in m and "work/T001/x.md" not in G(b), m + G(b))
+b, m = at_k("ref_low", {"style": {"report": "Read check: x\nOverall score: 85\nVerdict: accept\n"}}, {"add_refs": [{"path": "work/T001/x.md"}]}, "Accepted package, keep x.md")
+check("a package whose style review scored 85 cannot add a reference", "did not finish" in m and "needs 90 or more and accept" in m and "work/T001/x.md" not in G(b), m)
+b, m = at_k("ref_missing", {}, {"add_refs": [{"path": "work/T001/nothere.md"}]}, "Accepted package, keep nothere.md")
+check("a reference to a file that does not exist is refused", "did not finish" in m and "does not exist" in m, m)
+b, m = at_k("ref_source", {}, {"add_refs": [{"path": "work/T001/x.md", "source": "seed"}]}, "Accepted package, keep x.md")
+check("the Producer cannot add a row with the source 'seed'", "did not finish" in m and "may add only" in m, m)
+b, m = at_k("ref_other", {}, {"edit_guide_other": True}, "Accepted package")
+check("the Producer cannot change anything in the guide except the references rows", "did not finish" in m and "outside the rows" in m and "extra rule" not in G(b), m)
+SEED = GUIDE.replace("| (none yet) | | | | |", "| 2026-11-01 | UI | work/inputs/references/a.png | the user's pick | seed |")
+b, m = at_k("ref_seed", {}, {"drop_refs": ["references/a.png"]}, "Accepted package", guide=SEED)
+check("the Producer cannot remove a seed reference, and the seed is restored", "did not finish" in m and "seed reference" in m and "references/a.png" in G(b), m + G(b))
+OLD = "".join(f"| 2026-10-{i + 1:02d} | UI | work/T001/old{i}.md | shows | accepted T000 |\n" for i in range(10))
+FULL = GUIDE.replace("| (none yet) | | | | |\n", OLD)
+b, m = at_k("ref_cap", {}, {"add_refs": [{"path": "work/T001/x.md"}], "drop_refs": ["old0.md"]}, "Accepted package, keep x.md", guide=FULL)
+check("with 10 accepted UI references already, adding an 11th is allowed only when the oldest is dropped, and then it is",
+      "work/T001/x.md" in G(b) and "old0.md" not in G(b) and "old1.md" in G(b), m + G(b))
+b, m = at_k("ref_cap2", {}, {"add_refs": [{"path": "work/T001/x.md"}]}, "Accepted package, keep x.md", guide=FULL)
+check("adding an 11th without dropping the oldest is refused and says which to drop",
+      "did not finish" in m and "newest 10 accepted references" in m and "old0.md" in m, m)
+
 def guard2(env_extra, text):
     bp = tmp / "guard_brief2.md"; bp.write_text(text)
     gp = tmp / "guard_plan2.json"; gp.write_text("{}")

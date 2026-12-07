@@ -28,7 +28,7 @@ def reviewer_or_analyst():
         q = plan.get("CR", {}).get(REVIEWERS[agent], {})
         if q.get("hang"): time.sleep(q["hang"])
         m = re.search(r"work/\S+?/review/%s/\w+\.md" % sid, txt)
-        default = {"critic": "Read check: x\n\"FINAL GDD\" (08_Final_GDD_Extracted.txt:1)\nVerdict: CONSISTENT\n", "style": "Read check: x\nVerdict: accept\n"}[REVIEWERS[agent]]
+        default = {"critic": "Read check: x\n\"FINAL GDD\" (08_Final_GDD_Extracted.txt:1)\nVerdict: CONSISTENT\n", "style": "Read check: x\nOverall score: 93\nVerdict: accept\n"}[REVIEWERS[agent]]
         if not q.get("no_report") and m:
             rp = pathlib.Path(m.group(0)); rp.parent.mkdir(parents=True, exist_ok=True); rp.write_text(q.get("report", default))
         out(plan.get("costs", {}).get(agent, plan.get("specialist_cost", 0.01)))
@@ -113,6 +113,14 @@ if p.get("bad_label_flag"):   # a flag-mode agent started WITHOUT -flag- in its 
     dispatch("development-development-systems-analyst", "analyst-no-flag-word", "x")
 if p.get("tamper"):
     pathlib.Path("pipeline_state/state.json").write_text("{}")
+if p.get("add_refs") or p.get("drop_refs") or p.get("edit_guide_other"):
+    gp = pathlib.Path("work/inputs/style_guide.md"); g = gp.read_text()
+    for path in p.get("drop_refs", []):
+        g = "\n".join(ln for ln in g.split("\n") if path not in ln)
+    rows = "".join(f"| {r.get('date', '2026-12-01')} | {r.get('type', 'UI')} | {r['path']} | shows something | {r.get('source', 'accepted ' + data['task'])} |\n" for r in p.get("add_refs", []))
+    g = g.replace("\n## 9.", "\n" + rows + "\n## 9.", 1) if rows else g
+    if p.get("edit_guide_other"): g += "\nextra rule\n"
+    gp.write_text(g)
 if p.get("no_result"):
     out(p.get("cost", 0.1)); sys.exit(0)
 outputs = []
