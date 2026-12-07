@@ -97,7 +97,7 @@ Two kinds of rows, told apart by the Source column:
 |---|---|---|---|---|
 | 2026-12-07 | narrative | work/inputs/references/old_module_blurbs.md | Old sword-and-sorcery module back-cover copy, 1976-1996: terse hooks, named dread, direct address to the adventurer | seed |
 | 2026-12-07 | narrative | work/inputs/references/earthsea_passages.md | Le Guin, Earthsea trilogy: plain, declarative prose that holds back until a late payoff; freedom and power defined by their cost | seed |
-| 2026-12-07 | asset | work/inputs/references/eq1_gallery.pdf | Painted 1980s D&D Endless Quest cover art (25 pages): lone hero against a huge, close threat; torch or magic light against dark; weathered stone, bone and metal. Best pages: #1, 3, 13-16, 18, 21, 22, 27, 29, 32-35. Do not match: #6 (bright cartoon palette) | seed |
+| 2026-12-07 | asset | work/inputs/references/eq1_gallery.pdf | The look: TSR-era classic D&D painting, 1982-87 Endless Quest covers; American imaginative-realism fantasy illustration in the Frazetta line (Howard Pyle and N.C. Wyeth before him). Painters: Larry Elmore (#1-5, 11, 15, 30), Jeff Easley (#6, 14, 22, 27, 29, 32, 36), Clyde Caldwell (#13, 16, 21, 23, 33, 34), Keith Parkinson (#10, 28), Ben Otero (#18, 35). Best pages: #1, 3, 13-16, 18, 21, 22, 27, 29, 32-35. Do not match: #6 (bright cartoon palette) | seed |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
