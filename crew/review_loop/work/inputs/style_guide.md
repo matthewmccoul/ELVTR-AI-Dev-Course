@@ -9,6 +9,8 @@ Delve Deeper is a dark pulp fantasy dungeon crawl: an old, worn, dwarven mine li
 
 Dislikes (anti-references, used to reject candidates): glossy mobile-game UI; neon or sci-fi look; bright cartoon palette; modern slang and quippy humor; splatter-gore grimdark.
 
+This identity is drawn from the GDD. Where the paragraph above is silent or unclear, the GDD's own descriptions decide, starting with the Executive Summary (Player experience, Reference games, High Concept, Premise).
+
 ## 1. Palette (P)
 | Name | Hex | Use |
 |---|---|---|
