@@ -96,6 +96,7 @@ Two kinds of rows, told apart by the Source column:
 | Date | Type | Path | What it demonstrates | Source |
 |---|---|---|---|---|
 | 2026-12-07 | narrative | work/inputs/references/old_module_blurbs.md | Old sword-and-sorcery module back-cover copy, 1976-1996: terse hooks, named dread, direct address to the adventurer | seed |
+| 2026-12-07 | narrative | work/inputs/references/earthsea_passages.md | Le Guin, Earthsea trilogy: plain, declarative prose that holds back until a late payoff; freedom and power defined by their cost | seed |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
