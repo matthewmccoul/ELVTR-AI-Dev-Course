@@ -41,10 +41,8 @@ Elements listed in the GDD: HUD (name, HP, mana, hotbar, inventory, stats), crea
 - U2: the selected target or control gets a 2 px Torch amber outline; nothing else uses that outline.
 - U3: no gloss, glow, bevel highlights or gradient fills on controls; flat with subtle grain is allowed.
 - U4: icons are single-color silhouettes in Bone or the relevant palette color, no outlines in black.
-- **U5 (HARD):** enemy HP and mana are never shown (GDD).
-- **U6 (HARD):** no relationship numbers, bars or meters for gods, NPCs or the faction; relationships show through demeanor and dialogue only (GDD rejected explicit displays).
-- U7: message log uses at most four text colors (Bone, Ember red, Old gold, Arcane teal).
-- U8: each panel has the minimum text needed; flagged when a panel shows more than about 40 words outside the dialogue box or manual.
+- U5: message log uses at most four text colors (Bone, Ember red, Old gold, Arcane teal).
+- U6: each panel has the minimum text needed; flagged when a panel shows more than about 40 words outside the dialogue box or manual.
 
 ## 4. Materials, textures and environment (M)
 - M1: surfaces read as worn dwarven stonework: cut stone, rust-dark metal, timber, tallow and torch light, moss, bone, dust.
@@ -65,9 +63,8 @@ Combat is real-time and timer-driven (GDD); numeric timings are TBD in the GDD, 
 - N2: no modern slang, no meta jokes, no references to the real world.
 - N3: sentences under about 20 words; an NPC line under about 30 words.
 - N4: exclamation marks only for shouted or threatening lines (the bandit boss, monsters).
-- **N5 (HARD):** lines never state the exact relationship score or stage, and never reveal hidden mechanics (GDD).
-- N6: lines with blanks keep them in the form `{item}`, `{price}`, `{target}`; the game fills them from state (GDD).
-- N7: violence is stated plainly and briefly, not dwelt on.
+- N5: lines with blanks keep them in the form `{item}`, `{price}`, `{target}`; the game fills them from state (GDD).
+- N6: violence is stated plainly and briefly, not dwelt on.
 
 ### Character voices (from the GDD's descriptions; gods are TBD)
 | Character | Voice rules |
@@ -77,7 +74,17 @@ Combat is real-time and timer-driven (GDD); numeric timings are TBD in the GDD, 
 | Mysterious Figure (loosely Evil) | Clipped, cryptic; glowing eyes behind a drain, lanky green arms; asks for tasks and never says why; usually gives no reward, "there is still much work to be done". |
 | The bandits (faction) | Blunt, greedy, jovial menace but not murderous; respond to gifts; the boss names a toll when threatening and lets the player pass when allied. |
 | Gods (Good, Neutral, Evil) | TBD: identities go to the Narrative Designer (GDD). The evaluator skips voice checks for gods until a profile exists and says so. |
-| Monsters (three types) | Voice profiles and negotiation lines are written by the Narrative Designer (GDD); style rules N1 to N7 apply in the meantime. |
+| Monsters (three types) | Voice profiles and negotiation lines are written by the Narrative Designer (GDD); style rules N1 to N6 apply in the meantime. |
+
+## 6A. Information rules (I)
+What the player is allowed to see, read or learn. "Hidden information is the point" (GDD). These apply to UI, dialogue, descriptions and assets alike. First draft; to be reviewed.
+- **I1 (HARD):** enemy HP and mana are never shown (GDD).
+- **I2 (HARD):** no relationship numbers, bars or meters for gods, NPCs or the faction; relationships show through demeanor and dialogue only (GDD rejected explicit displays).
+- **I3 (HARD):** lines never state the exact relationship score or stage, and never reveal hidden mechanics (GDD).
+- I4: hidden features (traps, secret doors, hidden loot) are concealed until found by searching or magic; nothing in the candidate (art, text, markers) gives them away beforehand (GDD).
+- I5: the seer's information is approximate ("give or take"), never exact coordinates or exact standings (GDD).
+- I6: a god's influence appears only as an authored effect (loot, stat or check modifiers, placed enemies or items) or through NPC dialogue; content never shows a god's reasoning or an invented power (GDD: authored options within authored limits).
+- I7: the message log records events and outcomes the player has seen, and never hidden values.
 
 ## 7. Approved references (grows over time)
 Empty at v0.1. After the user approves a candidate, the Producer adds it here with its path, date and what it shows (for example "approved button: `work/<task>/...`"). The evaluator compares new candidates with these. Until entries exist, it scores against the rules above and the identity paragraph only.
@@ -89,7 +96,9 @@ Empty at v0.1. After the user approves a candidate, the Producer adds it here wi
 ## 8. Rule changes
 The evaluator and other agents never change this file. They may propose a change in their report's ISSUES; the user decides.
 
-Rule IDs are permanent. A rule's ID is never renumbered, reused or moved to another category, so references to it in other files never break.
+Until v1.0 this guide is a draft: rules may be added, cut, reworded, moved or renumbered freely, and the user reviews them as we go.
+
+From v1.0, rule IDs are permanent. A rule's ID is never renumbered, reused or moved to another category, so references to it in other files never break.
 - To retire a rule, the user decides, then the Producer moves the rule's full text to `work/inputs/retired_rules.md` (with the date, the reason, and the ID of any rule that replaces it) and leaves its place here as one line: `**P3 (RETIRED):** see work/inputs/retired_rules.md`.
 - A new rule takes the next unused number in its category. Gaps in the numbering are normal.
 - The Style Guide Agent skips every RETIRED rule: it is not scored and does not count as a rule checked. It reads the retired rules file only when something it is checking cites a retired ID.
@@ -101,11 +110,11 @@ The Style Guide Agent scores with these values; how a score is worked out is in 
 |---|---|---|
 | Palette | 15 | P1 to P5 |
 | Typography | 10 | T1 to T4 |
-| UI shape and layout | 15 | U1 to U8 |
+| UI shape and layout | 15 | U1 to U6 |
 | Materials and environment | 15 | M1 to M5 |
 | Animation and effects | 10 | A1 to A4 |
-| Narrative tone and voice | 25 | N1 to N7 |
-| Information rules | 10 | none assigned yet |
+| Narrative tone and voice | 25 | N1 to N6 |
+| Information rules | 10 | I1 to I7 |
 
 Verdict rules:
 - `reject` if any HARD rule fails.
