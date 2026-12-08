@@ -1,5 +1,7 @@
 # Long-term direction of the agent crew
 
+**RULE, NEVER BREAK: old versions are frozen.** Only `crew/a6_review_loop` may be edited. Never edit anything in `crew/[old]_*` or `assignment_6/` (an old working copy, not a deliverable), for any reason, even when asked a question about them. A question is not a request to edit. Before every edit, check the file is inside `crew/a6_review_loop`; if it is not, stop and do not edit it. Only the user's own words say otherwise.
+
 Status: a direction the user has stated. It is NOT being actualized now. No agent, pipeline or file is to be changed because of this note unless the user's own message says so.
 
 ## Direction (the user's words, summarized)
