@@ -1401,6 +1401,9 @@ def check_brief(flow, t, sid, box, role, bp):
     if prev and prev not in text:
         miss.append(f"the previous round's report for this role, {prev}")
     miss += [f"the path {pth}" for pth in reviewers_of(flow, box)[role].get("brief_must_name", []) if pth not in text]
+    if ph_open(flow.cfg):
+        miss += [f"the path {pth} (placeholders are open, and this reviewer must be pointed to the register)"
+                 for pth in reviewers_of(flow, box)[role].get("brief_must_name_if_placeholders_open", []) if pth not in text]
     return f"{role}: the brief {bp} does not contain: " + "; ".join(miss) if miss else None
 
 
@@ -1495,7 +1498,9 @@ def prepare_brief(flow, t, box, sid, prefix, result_path, req_path, retry=None):
     for r, v in rv.items():
         L += [f"- **{r}** ({v['short']}): {v['what']}. It reads: " + ", ".join(f"`{x}`" for x in v.get("reads", [])) + ". "
               f"Its brief: `work/{tid}/briefs/{sid}-{v['short']}.md`. Its report must go to exactly `{exp[r]}`."
-              + (" Its brief must also name: " + ", ".join(f"`{x}`" for x in v["brief_must_name"]) + "." if v.get("brief_must_name") else "")]
+              + (" Its brief must also name: " + ", ".join(f"`{x}`" for x in v["brief_must_name"]) + "." if v.get("brief_must_name") else "")
+              + (" While any placeholder is open it must also name: " + ", ".join(f"`{x}`" for x in v["brief_must_name_if_placeholders_open"])
+                 + " (the register of assets that stand in for real ones; the reviewer matches the candidate's files against it)." if v.get("brief_must_name_if_placeholders_open") else "")]
     L += [""]
     if last:
         L += [f"## The previous review round (step {last['step']}, round {last['round']}, arrow \"{last['arrow']}\")",

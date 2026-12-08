@@ -588,6 +588,37 @@ check("open placeholders are listed in the Producer's brief and at the end of ev
       and "Open placeholders: 1 (PH-1)" in ph.get("note", "") and ph.get("note_closed") == "", ph.get("note"))
 check("a placeholder cannot be added to the approved style references", "open placeholder" in j("ref"), ph.get("ref"))
 
+code = r"""
+import sys, json, pathlib; sys.argv = ['x']; import run_pipeline as rp
+flow = rp.Flow(); c = flow.cfg
+box = next(b for b, v in c['boxes'].items() if v.get('kind') == 'review')
+role = 'development-style-guide'; sid = 's003'; tk = {'id': 'T001', 'last_review': {}}
+exp = rp.expected_outputs(flow, tk, sid, box)[role]
+bd = pathlib.Path('work/T001/briefs'); bd.mkdir(parents=True, exist_ok=True)
+bp = f'work/T001/briefs/{sid}-style.md'
+base = f'Task T001. Candidate: work/T001/x.md. Style guide: work/inputs/style_guide.md. Write the report to {exp}. Accept only at the bar. Stop after one pass.'
+out = {}
+pathlib.Path('work/placeholders.csv').write_text(',\n'.join([','.join(rp.PH_COLUMNS)]) + '\n' + 'PH-1,work/ph/shopkeeper.glb,generated,no free asset,rigged merchant,T001,2026-12-08,open,\n')
+pathlib.Path(bp).write_text(base)
+out['without'] = rp.check_brief(flow, tk, sid, box, role, bp)
+pathlib.Path(bp).write_text(base + ' Placeholder register: work/placeholders.csv.')
+out['with'] = rp.check_brief(flow, tk, sid, box, role, bp)
+pathlib.Path('work/placeholders.csv').write_text(pathlib.Path('work/placeholders.csv').read_text().replace(',open,', ',kept,'))
+pathlib.Path(bp).write_text(base)
+out['closed'] = rp.check_brief(flow, tk, sid, box, role, bp)
+pathlib.Path('work/placeholders.csv').unlink()
+out['none'] = rp.check_brief(flow, tk, sid, box, role, bp)
+print(json.dumps(out))
+"""
+r = subprocess.run([sys.executable, "-B", "-c", code], cwd=T, capture_output=True, text=True, env=ENV)
+try:
+    pb = json.loads(r.stdout)
+except ValueError:
+    pb = {}
+    print(r.stderr[-1500:])
+check("while a placeholder is open the style reviewer's brief must name the register; with none open, or with it named, the brief is accepted",
+      "work/placeholders.csv" in (pb.get("without") or "") and pb.get("with") is None and pb.get("closed") is None and pb.get("none") is None, pb)
+
 shutil.rmtree(tmp, ignore_errors=True)
 print(f"\n{checks - len(fails)} of {checks} checks passed")
 sys.exit(1 if fails else 0)

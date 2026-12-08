@@ -131,9 +131,13 @@
           "brief_must_name": [
             "work/inputs/style_guide.md"
           ],
-          "what": "scores the new content against work/inputs/style_guide.md with reasons and a verdict",
+          "brief_must_name_if_placeholders_open": [
+            "work/placeholders.csv"
+          ],
+          "what": "scores the new content against work/inputs/style_guide.md with reasons and a verdict; assets that are open rows of the placeholder register work/placeholders.csv get the allowance in section 10 of the guide",
           "reads": [
-            "work/inputs/style_guide.md"
+            "work/inputs/style_guide.md",
+            "work/placeholders.csv (if it exists)"
           ]
         }
       },
