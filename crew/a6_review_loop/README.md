@@ -2,7 +2,7 @@
 
 **Start here.** In a Claude Code session, paste this and send it:
 
-> Read the README.md in the folder "Delve Deeper - Content Pipeline - 2026-11-08" and start the pipeline.
+> Read the README.md in the folder "crew/a6_review_loop" and start the pipeline.
 
 Claude will answer with one question from the Producer. From then on, every decision is yours.
 
@@ -166,7 +166,7 @@ Each agent run is capped at 2.00 USD, and a task stops starting new runs once it
 - `run_pipeline.py`, `pipeline.json`: the start file; and the settings for each box (roles, model, caps).
 - `03_DEVELOPMENT_WORKFLOW.mmd`, `02_GAME_DEVELOPMENT_PROCESS.md`, `08_Final_GDD_Extracted.txt`: the diagram, the process description, and the game design document.
 - `agent_design/development_candidates/`: one role file per agent. The critic, the Style Guide Agent, the failure analyst and the coder are their own files, not part of the bundle below.
-- `agent_design/agents_ten_development_roles_bundle.md`: the ten original role files in one document (Producer, Systems Designer, World Designer, UI/UX Designer, Narrative Designer, Software Engineer, AI Integration Engineer, Asset Curator, QA Tester, Development Systems Analyst). The first time `run_pipeline.py` runs, it unpacks them into `agent_design/development_candidates/`, one file per role.
+- `agent_design/agents_ten_development_roles_bundle.md`: the ten role files in one document (`FORK_CHANGES.md`, last section, says which ones match `development_candidates/`) (Producer, Systems Designer, World Designer, UI/UX Designer, Narrative Designer, Software Engineer, AI Integration Engineer, Asset Curator, QA Tester, Development Systems Analyst). The first time `run_pipeline.py` runs, it unpacks them into `agent_design/development_candidates/`, one file per role.
 - `orchestration/`: `invoke_agent.sh` (starts one agent and applies the guard), `allowlists.json` (tools each role may use), `validate_agents.py`, `staged_agents_json.py`, `log_summary.py`, `ledger_total.py`, `verify_quotes.py` (checks the critic's quotes), `split_bundle.py` (unpacks the role bundle), `run_check.sh` (the build-and-test wrapper), `failure_log.py` (writes the failure log), `dispatch_batch.sh` (how the Software Engineer starts up to four coders), `gap_tools.py` (the Software Engineer's gap check and scoring), `models.json` (each role's model), `cost_history.md` (measured costs), `known_gaps.md` (the two missing files).
 - `tests/`: `test_pipeline.py`, `test_subagents.py` and `test_gap_tools.py` (all free), and the stand-in for Claude Code.
 - `FORK_CHANGES.md`: what the goal-oriented Software Engineer changed (the `crew/a6` half of this folder). `LONG_TERM_DIRECTION.md`: a direction you stated, not in effect now. `class9_lecture_summary.md`: the Class 9 lecture summary. `NEXT.md` is not here until the first question is asked: the program writes it.

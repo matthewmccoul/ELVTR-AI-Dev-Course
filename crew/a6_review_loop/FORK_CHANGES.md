@@ -29,8 +29,8 @@ This fork changes how a software task runs. The Nov 12 crew (unchanged) is in `c
 - `run_pipeline.py --check` passes (21 places, 43 arrows).
 
 ## What is NOT verified
-- **No real run.** The role files' wording, whether Sonnet follows the S0 and S1 procedures, whether Haiku coders stay under 75,000 tokens, and the quality of anything they write are untested.
-- **Environment passing through two levels.** The earlier crew proved live that the Producer's shell passes the guard's settings to its commands. The same has not been proven for the engineer's shell reaching `dispatch_batch.sh` (the stand-in test proves the scripts, not Claude Code's tool shell).
+- **Limited real runs.** The Software Engineer and the Haiku coders have run with real models only in the two Pong trial runs (1 to 4 December, scratch copies of this code that are not in the repo, scrapped by you). Their results were not examined for this file, so the role files' wording, whether Sonnet follows the S0 and S1 procedures, whether Haiku coders stay under 75,000 prompt tokens in one call, and the quality of what they wrote are still untested here.
+- **Environment passing through two levels.** The earlier crew proved live that the Producer's shell passes the guard's settings to its commands. For the engineer's shell reaching `dispatch_batch.sh`, the Pong trials show it working: their ledgers hold coder runs (labels like `T001-s007-coder-b1-1`), and the one coder log opened was served `claude-haiku-5-5`. The stand-in tests prove only the scripts.
 - **The engineer's 25-minute default.** A run started by the Producer is a nested run (default limit 1500 s); the S1 guide tells the Producer to pass `--timeout 3000`. Multi-batch tasks may need more.
 - **Concurrent cost.** Four coders in flight can pass the task budget by what they cost (each is capped at 0.50 USD).
 - **No Unreal.** As before, engine-neutral code can be compiled and tested here; the Unreal layer is NOT RUN.
@@ -43,4 +43,4 @@ This fork changes how a software task runs. The Nov 12 crew (unchanged) is in `c
 The stand-in `claude` must be executable. A zip loses that bit, and then the tests silently call the real `claude` and spend money. Both test files now restore the bit and refuse to run unless the stand-in is the `claude` they would use.
 
 ## One more caveat
-`agent_design/agents_ten_development_roles_bundle.md` still holds the OLD Software Engineer and Producer text. `run_pipeline.py` unpacks it only for role files that are missing, so the fork's edited files are used as they are. If the `development_candidates/` folder is ever deleted, the old text would come back from the bundle.
+`run_pipeline.py` unpacks `agent_design/agents_ten_development_roles_bundle.md` only for role files that are missing, so the edited files in `development_candidates/` are used as they are. In the merged folder the bundle's Software Engineer and Producer now match those files (they used to hold the old text), so deleting `development_candidates/` no longer brings the old text back for those two. The bundle's World Designer still differs from `development_candidates/development-world-designer.md`: the bundle's copy has a "Known gap: two research files are missing" section that the working file lacks. That is the same in `crew/current`, `crew/a6` and `crew/review_loop`, and neither side has been changed.
