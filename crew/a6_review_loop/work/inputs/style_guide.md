@@ -129,7 +129,7 @@ Verdict rules:
 
 ## 10. Placeholder assets (temporary allowance)
 Added on the user's instruction, 2026-12-08. This is not a scored category and has no weight in section 9; it changes how sections 1 to 6 apply to some assets.
-- A placeholder is an asset that is an `open` row of the register `work/placeholders.csv`: a simple model the Asset Curator made itself, a stand-in for a missing asset, or a free asset the user has not approved yet. Only the register decides; an asset that is not an open row gets no allowance.
+- A placeholder is an asset that is an `open` row of the register `work/placeholders.csv`: a simple model the Asset Curator made itself, a stand-in for a missing asset, or a free asset that has not been accepted yet. Only the register decides; an asset that is not an open row gets no allowance.
 - Waived for a placeholder: M1 (worn dwarven stonework surfaces), M2 (warm torch light), M4 (weathered, slightly strange), M5 (one look across packs) and A1 (heavy, deliberate movement). The Style Guide Agent marks them `waived (placeholder)`, leaves them out of the scoring (as with `not checked`), and lists them under `Placeholder allowances:` with what the final asset must meet.
 - Still judged for a placeholder: every HARD rule and every other rule that applies to it (including P1 to P5, M3, A2 and A3 where they apply). A placeholder that breaks a HARD rule is rejected like any other asset.
 - Temporary: the allowance lasts only while the row is `open`. When the row becomes `replaced` (a real asset took its place) or `kept` (the user chose, in their own words, to keep it as final), the asset is scored against all rules.

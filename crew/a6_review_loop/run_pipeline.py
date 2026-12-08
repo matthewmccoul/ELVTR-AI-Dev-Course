@@ -517,7 +517,7 @@ def inputs_lines(c=None):
         reg = c["placeholders"]["register"]
         L += ["", "## Placeholders (assets that stand in for real ones)",
               f"- The register is `{reg}` (columns: {', '.join(PH_COLUMNS)}). The Asset Curator adds a row when it makes a simple model, picks a stand-in or offers a free asset "
-              "the user has not approved; the style guide (section 10) allows such assets only while their row is `open`. The program refuses a register change that removes a row, "
+              "that has not been accepted yet (finding and downloading free-licence assets is its job and needs nothing from the user); the style guide (section 10) allows such assets only while their row is `open`. The program refuses a register change that removes a row, "
               "adds a row that is not open, or closes a row without a real asset's file (`replaced`) or your own words naming it (`kept`).",
               "- Every packet to the user needs an `Open placeholders` section while any row is open: each asset, why it is a placeholder and what the final asset needs. "
               "Under Decisions needed, ask the user whether to approve a real asset, keep a placeholder or leave it open. Never mark a row `kept` without the user's own words."]
@@ -754,7 +754,7 @@ def parse_refs(text):
 
 
 # ---------------------------------------------------------------- placeholder register
-# Assets that stand in for real ones (simple models the Asset Curator made, stand-ins, free assets the user has not approved).
+# Assets that stand in for real ones (simple models the Asset Curator made, stand-ins, free assets that have not been accepted yet).
 # The style guide allows them for a while (section 10); this register is what keeps track so they are revisited.
 PH_COLUMNS = ["asset_id", "file", "kind", "why_placeholder", "needed_for_final", "created_task", "created_date", "status", "resolution"]
 PH_KINDS = ("generated", "stand-in", "unapproved-free")
