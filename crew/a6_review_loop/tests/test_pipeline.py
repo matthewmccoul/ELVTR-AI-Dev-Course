@@ -195,7 +195,7 @@ check("an arrow the Producer invents is rejected", "did not finish" in msg and "
 plan({"K": {"next": "New goal or changed boundaries"}})
 _, msg = reply("Run this box again")
 check("'New goal or changed boundaries' ends the task and asks the opening question again",
-      msg.strip().endswith("Producer: How can I help with development?") and state()["task"]["status"].startswith("completed"), msg)
+      "Producer: How can I help with development?" in msg and state()["task"]["status"].startswith("completed"), msg)
 
 plan({"P0": {"budget_usd": 0.15, "cost": 0.1}, "P": {"next": "Rules unresolved", "cost": 0.1}})
 reply("research existing RPG systems")
@@ -387,7 +387,7 @@ check("each reviewer reads a copy of its brief outside work/<task>/briefs/, and 
 check("both reports, the request and the assessment are kept under work/<task>/review/<step>/, and both reports are named in the assessment",
       all((b.T / f"work/T001/review/s004/{n}").is_file() for n in ("critic_report.md", "style_report.md", "assessment.md", "request.json"))
       and "critic_report.md" in b.read("work/T001/review/s004/assessment.md") and "style_report.md" in b.read("work/T001/review/s004/assessment.md"), "")
-check("with no failures at all the analyst is skipped and the message says so, at the top", m.startswith("Failure analyst: skipped") and "failure-analyst" not in b.log(), m[:200])
+check("with no failures at all the analyst is skipped and the message says so, under the question", m.startswith("Producer:") and "Failure analyst: skipped" in m and "failure-analyst" not in b.log(), m[:200])
 check("one combined round was counted, and nothing about a failed review is in the failure log", st.get("review_rounds") == 1 and not [e for e in flog_entries(b) if e["kind"] in ("reviewer-failed", "send-back")], str(flog_entries(b)))
 
 STYLE_REVISE = {"style": {"report": "Read check: x\nVerdict: revise\n"}}
@@ -404,9 +404,9 @@ check("the C1 brief after a failed review carries the failure log, both reports 
       "Earlier findings to carry into every brief" in c1 and "failures_recent.md" in c1 and "review/s004/critic_report.md" in c1 and "review/s004/style_report.md" in c1 and "review/s004/assessment.md" in c1, c1[-900:])
 check("the Producer's dispatch in C1 went through the guard (the brief listed the carried paths)",
       "C1 dispatch development-world-designer -> exit 0" in lg and "failures_recent.md" in b.read("work/T001/briefs/005-development-world-designer.md"), lg)
-check("the analyst ran before the cap question on Haiku at max effort, started by the program, and its report is shown first",
-      "ran development-failure-analyst with model haiku cap 1.00 effort max" in lg and "Failure analyst report (covers failure-log entries #1 to" in m
-      and m.rstrip().endswith("- End this task here (not an arrow in the diagram: ends this task)"), lg + m[:300])
+check("the analyst ran before the cap question on Haiku at max effort, started by the program, and its report is shown under the question",
+      "ran development-failure-analyst with model haiku cap 1.00 effort max" in lg and "Failure analyst report on failure-log entries #1 to" in m
+      and m.index("- End this task here (not an arrow in the diagram: ends this task)") < m.index("Failure analyst report on"), lg + m[:300])
 check("the failure log is a readable file with program-detected entries, and the analyst's report is a file",
       (b.T / "work/T001/analysis/failure_report_01.md").is_file() and "program-detected" in FL(b), FL(b)[:600])
 m2 = b.reply("Reviews pass")
@@ -420,9 +420,9 @@ def at_cr_bg(name, cr):
     return b, b.reply("Approved brief")
 b, m = at_cr_bg("rv_bg", STYLE_REVISE)
 st = b.state()["task"]
-check("the message is written first and says the analyst is working; it does not carry the report, and the question is still last",
+check("the message is written first and says the analyst is working; it does not carry the report, and the question comes first",
       "Failure analyst: working on the new failure-log entries" in m and "Failure analyst report" not in m
-      and m.rstrip().endswith("- End this task here (not an arrow in the diagram: ends this task)"), m[:500])
+      and m.startswith("Producer:") and m.index("- End this task here (not an arrow in the diagram: ends this task)") < m.index("Failure analyst: working"), m[:500])
 for _ in range(120):   # the run has ended by now; this only guards against a slow file system
     lk = b.T / "pipeline_state" / "run.lock"
     if (b.T / "work/T001/analysis/failure_report_01.md").is_file() and not lk.exists():
@@ -431,8 +431,8 @@ for _ in range(120):   # the run has ended by now; this only guards against a sl
 check("the analyst finished within that same run: its report is a file, and it ran on Haiku at max effort",
       (b.T / "work/T001/analysis/failure_report_01.md").is_file() and "ran development-failure-analyst with model haiku cap 1.00 effort max" in b.log(), b.log()[-300:])
 m2 = b.reply("Reviews pass")
-check("the next message carries the analyst's report at the top, and the next question is still last",
-      m2.startswith("Failure analyst report (covers failure-log entries #1 to") and "You accept content?" in m2, m2[:300])
+check("the next message carries the analyst's report under the question, and the question comes first",
+      m2.startswith("Producer:") and "You accept content?" in m2 and m2.index("You accept content?") < m2.index("Failure analyst report on failure-log entries #1 to"), m2[:300])
 
 b, m = at_cr("rv_noreport", {"style": {"no_report": True}})
 lg = b.log(); es = flog_entries(b)
@@ -444,7 +444,7 @@ es = flog_entries(b); lg = b.log()
 check("a reviewer that exits with an error stops the box; the shell's 'exit' entry and the program's entry are both there, and nothing reached the decide part",
       "did not finish" in m and "ended with exit code 1" in m and any(e["kind"] == "exit" and e["label"].endswith("-critic") for e in es)
       and any(e["kind"] == "reviewer-failed" for e in es) and "producer CR decide" not in lg, m + str(es))
-check("the failure analyst ran for those new failures, and its report is shown before the question", "Failure analyst report" in m and m.rstrip().endswith("- End this task here"), m[:200])
+check("the failure analyst ran for those new failures, and its report is shown under the question", "Failure analyst report" in m and m.index("- End this task here") < m.index("Failure analyst report"), m[:200])
 
 b, m = at_cr("rv_retry", {"req_modes": ["bad_json", "ok"]})
 es = flog_entries(b); rb = b.read("pipeline_state/tasks/T001/step_briefs/s004-CR-prepare2.md")
@@ -483,7 +483,7 @@ check("if the analyst itself fails the user is told, the failure is logged, and 
       "Failure analyst: it was due" in m and "did not finish" in m and any(e["kind"] == "analysis-failed" for e in flog_entries(b2)), m[:400])
 b2.plan({**CR_START, "CR": {}, "analyst": {}})
 m = b2.reply("Run this box again")
-check("the next report analyses the earlier failures that were never covered", "Failure analyst report (covers failure-log entries #1 to" in m, m[:300])
+check("the next report analyses the earlier failures that were never covered", "Failure analyst report on failure-log entries #1 to" in m, m[:300])
 
 
 # ---- the carried failure file holds only the newest 25 entries; a log that reaches 25 makes the analyst say so
