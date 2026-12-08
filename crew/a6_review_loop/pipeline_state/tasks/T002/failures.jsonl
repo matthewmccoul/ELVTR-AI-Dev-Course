@@ -1,0 +1,1 @@
+{"n": 1, "time": "2026-12-08 08:38:54 UTC", "task": "T002", "step": 1, "box": "H0", "agent": "", "label": "", "kind": "send-back", "source": "program", "summary": "you chose \"Revise recommendation\" at \"You approve the starting brief?\", sending the work back to P0", "evidence": ["pipeline_state/tasks/T002/decisions.md"], "action": "the work went to P0"}
