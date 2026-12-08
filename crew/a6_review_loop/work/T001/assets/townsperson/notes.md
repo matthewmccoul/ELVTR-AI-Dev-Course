@@ -1,7 +1,7 @@
 # Townsperson model: asset notes
 
 - Version: 1
-- Task: T001-s004 (brief work/T001/briefs/s004-asset-curator.md)
+- Task: T001
 - Author role: development-asset-curator
 - Status: placeholder (one free model downloaded, not yet accepted by reviewers; not converted)
 - Inputs read: work/T001/briefs/s004-asset-curator.md; pipeline_state/tasks/T001/request.md; work/inputs/style_guide.md (reference only); GDD parts from CLAUDE.md; work/placeholders.csv (did not exist; created)

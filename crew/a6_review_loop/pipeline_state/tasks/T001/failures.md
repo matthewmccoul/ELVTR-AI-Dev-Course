@@ -17,3 +17,38 @@ Every error and failure of this task, oldest first. Written only by the program 
 - Evidence: `pipeline_state/tasks/T001/history.md`
 - What the program did next: the user was asked whether to run the box again or end the task
 
+## #4 · 2026-12-08 09:59:29 UTC · step 6 · box CR · development-style-guide · guard-refusal (program-detected)
+- What: pipeline guard refused: this task has reached its approved budget of 2.00 USD
+- Evidence: `work/T001/review_briefs/s006-style-guide.md`
+- What the program did next: this run was refused or failed; see the evidence
+
+## #5 · 2026-12-08 09:59:29 UTC · step 6 · box CR · development-critic · guard-refusal (program-detected)
+- What: pipeline guard refused: this task has reached its approved budget of 2.00 USD
+- Evidence: `work/T001/review_briefs/s006-critic.md`
+- What the program did next: this run was refused or failed; see the evidence
+
+## #6 · 2026-12-08 09:59:30 UTC · step 6 · box CR · development-critic · reviewer-failed (program-detected)
+- What: reviewer development-critic ended with exit code 6
+- Evidence: `pipeline_state/tasks/T001/step_logs/s006-CR-critic.txt`, `work/T001/review/s006/critic_report.md`, `work/T001/briefs/s006-critic.md`
+- What the program did next: the box was stopped; nothing was sent to the Producer; the user was asked whether to run the box again
+
+## #7 · 2026-12-08 09:59:30 UTC · step 6 · box CR · development-style-guide · reviewer-failed (program-detected)
+- What: reviewer development-style-guide ended with exit code 6
+- Evidence: `pipeline_state/tasks/T001/step_logs/s006-CR-style-guide.txt`, `work/T001/review/s006/style_report.md`, `work/T001/briefs/s006-style-guide.md`
+- What the program did next: the box was stopped; nothing was sent to the Producer; the user was asked whether to run the box again
+
+## #8 · 2026-12-08 09:59:30 UTC · step 6 · box CR · blocked (program-detected)
+- What: box CR did not finish: reviewer development-critic ended with exit code 6; reviewer development-style-guide ended with exit code 6
+- Evidence: `pipeline_state/tasks/T001/history.md`
+- What the program did next: the user was asked whether to run the box again or end the task
+
+## #9 · 2026-12-08 09:59:30 UTC · box analysis · development-failure-analyst · guard-refusal (program-detected)
+- What: pipeline guard refused: this task has reached its approved budget of 2.00 USD
+- Evidence: `work/T001/analysis/brief_02.md`
+- What the program did next: this run was refused or failed; see the evidence
+
+## #10 · 2026-12-08 09:59:30 UTC · box analysis · development-failure-analyst · analysis-failed (program-detected)
+- What: the failure analyst did not finish: ended with exit code 6 (log: pipeline_state/tasks/T001/step_logs/analysis-02.txt)
+- Evidence: `pipeline_state/tasks/T001/step_logs/analysis-02.txt`, `work/T001/analysis/brief_02.md`
+- What the program did next: reported to the user without an analysis; it will try again at the next report
+

@@ -20,3 +20,13 @@
 - Outputs: work/T001/briefs/s004-asset-curator.md, work/T001/assets/townsperson/manifest.csv, work/T001/assets/townsperson/licenses.csv, work/T001/assets/townsperson/notes.md, work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.zip, work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.png, work/T001/assets/townsperson/source_page/low-poly-spaceman.html, work/placeholders.csv
 - Arrow taken: (none)
 
+## Step 5: C1 "World, Systems, Narrative and Assets: create" (done)
+- Summary: Retry of C1. The earlier failure was only the register row's created_task ('T001-s004' instead of 'T001'). The Asset Curator recreated work/placeholders.csv with one open row for T001-townsperson-01 (created_task T001, kind unapproved-free) and fixed the notes header to Task: T001. No redownload; the earlier candidate files are in place. World, Systems and Narrative Designers were not needed. Candidate is an unaccepted free download (OBJ, no rig) for the Critic and Style Guide to review from neutral records.
+- Outputs: work/T001/briefs/s005-asset-curator.md, work/placeholders.csv, work/T001/assets/townsperson/notes.md, work/T001/step_results/s005-C1.json
+- Arrow taken: "Compatible content package" to CR
+
+## Step 6: CR "Critic and Style Guide Agent: check new content" (did not finish)
+- Summary: reviewer development-critic ended with exit code 6; reviewer development-style-guide ended with exit code 6
+- Outputs: (none)
+- Arrow taken: (none)
+

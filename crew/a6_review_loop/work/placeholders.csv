@@ -1,0 +1,2 @@
+asset_id,file,kind,why_placeholder,needed_for_final,created_task,created_date,status,resolution
+T001-townsperson-01,work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.zip,unapproved-free,"Free download not yet accepted by reviewers; OBJ format, no rig, no animation","rigged humanoid townsperson, GLB or FBX, looping idle, CC0 or CC-BY recorded",T001,2026-12-08,open,

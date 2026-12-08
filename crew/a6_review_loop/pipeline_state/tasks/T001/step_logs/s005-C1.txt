@@ -1,0 +1,12 @@
+[T001-s005-producer] agent=development-producer exit=0 error=False turns=15 cost_usd=0.20690220000000004 staged=True permission_denials=0
+s only the register row's `created_task`, which read `T001-s004` instead of `T001`. The earlier step 4 attempt's register change was undone, so `work/placeholders.csv` no longer existed.
+
+I dispatched the Asset Curator once (brief `work/T001/briefs/s005-asset-curator.md`). It recreated `work/placeholders.csv` with one open row for `T001-townsperson-01`, with `created_task` set to `T001` and kind `unapproved-free`. I read the file back and the row is correct. It also changed the Task line in `notes.md` to `T001`. `manifest.csv` and `licenses.csv` needed no change. I did not redownload anything; the earlier candidate files are still in place. I did not dispatch the World, Systems or Narrative Designers, since this box needed no work from them.
+
+I did not open the downloaded model: this environment has no 3D viewer, and converting it needs Blender, which isn't installed. The evidence is STATIC, from the preview image and zip listing only.
+
+STATUS: done
+OUTPUTS: work/T001/briefs/s005-asset-curator.md, work/placeholders.csv, work/T001/assets/townsperson/notes.md, work/T001/step_results/s005-C1.json
+ISSUES:
+- The townsperson candidate is still unaccepted by reviewers. The Critic and Style Guide judge it in the next box (CR), and then the user decides whether to approve a real asset, keep a placeholder or leave it open (owner: user).
+- The model is OBJ/MTL/PNG with no rig or animation. Converting it needs Blender or another DCC tool on the user's computer (NOT RUN, program missing).

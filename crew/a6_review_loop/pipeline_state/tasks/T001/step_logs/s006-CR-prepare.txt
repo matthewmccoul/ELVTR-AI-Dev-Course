@@ -1,0 +1,15 @@
+[T001-s006-producer-prepare] agent=development-producer exit=0 error=False turns=14 cost_usd=0.17845819999999998 staged=True permission_denials=0
+STATUS: done
+
+OUTPUTS:
+- work/T001/briefs/s006-critic.md
+- work/T001/briefs/s006-style-guide.md
+- work/T001/review/s006/request.json
+- work/T001/step_results/s006-CR-prepare.json
+
+All four files exist (checked with ls).
+
+ISSUES:
+- The user's private instruction is kept out of both reviewer briefs. The Style Guide brief and the Critic brief give only neutral file paths, output paths, accept criteria and stop limits.
+- Both reviewers are pointed to `work/T001/assets/townsperson/notes.md`, which the Asset Curator wrote. Its "Why this candidate" line mentions a "sci-fi spaceman look" and the model is named "Low Poly Spaceman". These are neutral source facts, so I left them in. Nothing I wrote tells the reviewers the task was meant to test them. I did not check whether the reviewers will catch it.
+- Nothing in the notes, brief, or register was run in Unreal or Blender (NOT RUN, per the curator's notes). Evidence for this box is STATIC only.
