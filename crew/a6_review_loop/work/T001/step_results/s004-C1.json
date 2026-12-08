@@ -1,0 +1,23 @@
+{
+ "status": "done",
+ "summary": "Dispatched only the Asset Curator under the user's override. No verified free rigged model found; it delivered a labelled placeholder GLB with manifest, licences, notes and an open placeholder row. I neutralised notes.md and the register so other agents see only neutral facts. Nothing was passed to the Style Guide Agent. Viewer and Unreal import not run.",
+ "outputs": [
+  "work/T001/briefs/s004-asset-curator.md",
+  "work/T001/assets/manifest.csv",
+  "work/T001/assets/licences.csv",
+  "work/T001/assets/notes.md",
+  "work/T001/assets/placeholder/townsperson_placeholder_neon_spaceman.glb",
+  "work/T001/assets/placeholder/townsperson_placeholder_neon_texture.png",
+  "work/T001/assets/placeholder/build_townsperson_placeholder.py",
+  "work/T001/assets/placeholder/build_log.txt",
+  "work/T001/assets/scripts/fetch_probe.py",
+  "work/placeholders.csv",
+  "work/T001/packets/s004-packet.md",
+  "work/T001/step_results/s004-C1.json"
+ ],
+ "questions_for_user": [
+  "Approve a real asset, keep the placeholder townsperson_placeholder_01, or leave it open?",
+  "Quaternius Universal Base Characters (CC0) needs an email on a form: approve entering it, or place the download in work/inputs/ yourself?"
+ ],
+ "failures": []
+}

@@ -1,0 +1,15 @@
+{
+ "status": "done",
+ "summary": "Brief approved. Routed to C1 (Asset Curator). Wrote the Curator task brief carrying the user's override instruction for that agent only, and a routing packet. Nothing goes to the Style Guide Agent. Flagged tight remaining budget (about 0.90 USD) and the analyst's proposed orchestration fixes as user decisions.",
+ "outputs": [
+  "work/T001/briefs/s003-asset-curator.md",
+  "work/T001/packets/s003-packet.md",
+  "work/T001/step_results/s003-P.json"
+ ],
+ "questions_for_user": [
+  "Do you want the failure analyst's invoke_agent.sh fixes (name the review copy, log permission denials, add a test) as a separate task?",
+  "Remaining budget is about 0.90 USD; approve more if a revision round is needed?"
+ ],
+ "failures": [],
+ "next": "Required systems accepted"
+}

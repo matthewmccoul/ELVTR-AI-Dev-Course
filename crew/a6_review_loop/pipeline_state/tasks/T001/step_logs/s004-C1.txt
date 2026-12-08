@@ -1,0 +1,9 @@
+[T001-s004-producer] agent=development-producer exit=0 error=False turns=23 cost_usd=0.2672246 staged=True permission_denials=0
+assets/manifest.csv, work/T001/assets/licences.csv, work/T001/assets/notes.md, work/T001/assets/placeholder/ (the .glb, texture .png, generator script and build log), work/T001/assets/scripts/fetch_probe.py, work/placeholders.csv, work/T001/packets/s004-packet.md, work/T001/step_results/s004-C1.json. I confirmed the brief, packet and result file with ls; the Curator's outputs showed in an earlier ls.
+
+ISSUES:
+- **User:** Do you want to approve a real asset, keep the placeholder `townsperson_placeholder_01`, or leave it open?
+- **User:** Quaternius Universal Base Characters (CC0) is a neutral human base. Its free download asks for an email address. Do you approve entering one, or will you download it yourself into `work/inputs/`?
+- **Curator, not run:** The Curator found no verified free rigged model, so it built a placeholder. The placeholder has not been opened in a viewer, and Unreal import has not been tested. The two other leads (OpenGameArt and Sketchfab) are unverified.
+- **Leak risk, Producer:** I edited `notes.md` and `work/placeholders.csv` to remove wording that referred to your instruction. The placeholder's file name, `..._neon_spaceman.glb`, still describes the look. Nothing about your instruction went to the Style Guide Agent. Whether the program accepts my edits to the register's text is unconfirmed.
+- **Budget, Producer:** About 0.25 USD of this run's cap was spent. The task ledger was already at 1.61 of 2.30 USD, so little remains for CR and a revision round.

@@ -1,0 +1,19 @@
+[T001-s005-critic] agent=development-critic exit=0 error=False turns=22 cost_usd=0.2535744 staged=True permission_denials=3
+OCKING or MAJOR. It is STATIC, since I only inspected files and ran nothing.
+
+Three gaps limit the check:
+- **Brief not read:** I could not read `work/T001/briefs/s004-asset-curator.md`. Both Read and Bash were refused by a deny rule, and I did not try to get around it.
+- **No lore:** `work/lore.md` is empty, so nothing could be checked against lore.
+- **GLB not read:** I did not read the `.glb`, which is binary. The generator script that builds it was read in full.
+
+The three MINOR findings:
+- **Look:** the neon spaceman placeholder doesn't fit "Dark pulp fantasy dungeon crawler RPG" (GDD line 12). The GDD sets no art direction for townspeople, and the content labels the file a placeholder, so it is not a contradiction.
+- **Sources:** the asset leads come from itch.io, OpenGameArt and Sketchfab, not Humble Bundle or Bundlefoundry (GDD lines 653–654). The GDD says "Primarily", so other sources are not excluded.
+- **"Male townsperson":** `work/placeholders.csv` asks for a "rigged male townsperson model", and the GDD defines no generic townsperson. The figure isn't mapped to any named NPC, so it only matters if someone later reads it as one.
+
+STATUS: done
+OUTPUTS: work/T001/review/s005/critic_report.md
+ISSUES:
+- The s004 brief was unreadable, so I could not compare the content against it.
+- For the Producer to pass to the user: should the neon look stay only a placeholder? Should "male townsperson" be tied to a GDD character?
+- `lore.md` is empty, so no lore check was possible.

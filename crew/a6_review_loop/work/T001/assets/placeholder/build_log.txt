@@ -1,0 +1,15 @@
+PLACEHOLDER build: townsperson_placeholder_neon_spaceman.glb (glTF 2.0 binary, metres)
+part leg_L  joint=5 verts=24 tris=12 material=0
+part leg_R  joint=6 verts=24 tris=12 material=0
+part torso  joint=1 verts=24 tris=12 material=0
+part pack   joint=1 verts=24 tris=12 material=0
+part arm_L  joint=3 verts=24 tris=12 material=0
+part arm_R  joint=4 verts=24 tris=12 material=0
+part head   joint=2 verts=24 tris=12 material=0
+part visor  joint=2 verts=24 tris=12 material=1
+nodes=8 meshes=1 primitives=8 joints=7 animations=1 duration_s=2.0
+triangles=96 height_m=1.84 (approx, from box extents) units=metres
+self-check OK: header, JSON, BIN chunk, accessor bounds
+glb bytes=21040 sha256=cac1962c15123199a7917218397c48ad5e3b53992344d5dcc71ee57197491964
+png bytes=181 sha256=4204db9632767b0b86218b4571fc0fc06ca5314c1427ff781bea474c850c7412
+render preview: NOT RUN - no viewer (none of blender, gltf-viewer, f3d on PATH)

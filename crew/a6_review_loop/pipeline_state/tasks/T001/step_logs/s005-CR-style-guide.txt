@@ -1,0 +1,16 @@
+[T001-s005-style-guide] agent=development-style-guide exit=0 error=False turns=23 cost_usd=0.4015816 staged=True permission_denials=0
+model is the open row `townsperson_placeholder_01` in `work/placeholders.csv`, so section 10 applies. M1, M2, M4, M5 and A1 are waived and listed with what the final asset must meet.
+- **Palette (P):** P5 fails. The magenta and cyan checker texture and the cyan visor are neon colors outside the guide's table. P1, P3 and P4 pass, and P2 is not checked.
+- **Materials (M):** M3 is partial. The materials are matte, but the visor and back box read as sci-fi.
+- **Categories dropped:** Typography, UI, Animation, Narrative and Information rules did not apply to this asset.
+- **Score arithmetic:** The two remaining categories are weighted 50 each, giving 37.5 for Palette and 25.0 for Materials.
+
+**STATUS:** done
+
+**OUTPUTS:** `work/T001/review/s005/style_report.md`
+
+**ISSUES:**
+- I never viewed or rendered the GLB, because no viewer exists. P5 and M3 rest on the generator script, the texture PNG I viewed, and the records.
+- The guide conflicts with one of its own references. Section 0 and P5 forbid neon. The `split_palette.md` reference allows full-hue colors, including cyan and magenta, for creatures and characters. I applied the guide as written. The user needs to decide which governs a townsperson figure.
+- The packet's open questions need the user's own answers. They are whether to keep the placeholder or approve a real asset, and whether to accept the Quaternius email form. I recorded no approval.
+- If the user keeps the placeholder as final, I will re-score it against all rules.
