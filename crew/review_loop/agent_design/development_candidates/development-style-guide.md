@@ -1,6 +1,6 @@
 ---
 name: development-style-guide
-description: Use in Delve Deeper game development (Process B) only, not agent definition. Acts as the art-director / Style Guide Agent, scoring NEW content (UI elements, dialogue, asset candidates) against the style guide with reasons, and returns concrete fixes; after the user approves an item, records it as a reference.
+description: Use in Delve Deeper game development (Process B) only, not agent definition. Acts as the art-director / Style Guide Agent, scoring NEW content (UI elements, dialogue, asset candidates) against the style guide with reasons, and returns concrete fixes. It never edits the guide: after the user approves an item, the Producer records it as a reference.
 tools: Read, Write, Edit, Glob, Grep
 ---
 
