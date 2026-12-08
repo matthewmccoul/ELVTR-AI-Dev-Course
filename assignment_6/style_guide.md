@@ -108,6 +108,7 @@ Two kinds of rows, told apart by the Source column:
 | 2026-12-07 | seed | work/inputs/references/earthsea_magic_quotes.md | Quotes from A Wizard of Earthsea describing magic being done | seed | 5 |
 | 2026-12-07 | seed | work/inputs/references/mordor_top20_visual_effects.md | Mordor 1.1 shareware help file: top 20 visual spell effect descriptions | seed | 5, 6 |
 | 2026-12-08 | seed | work/inputs/references/dnd35_top20_vivid_spells.md | D&D 3.5 SRD: top 20 vivid spell descriptions | seed | 5, 6 |
+| 2026-12-08 | seed | work/inputs/references/split_palette.md | Split palette: drab dungeon, vivid contents (hex codes and reasoning, measured from the other palette references) | seed | 1 |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
