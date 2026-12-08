@@ -2174,10 +2174,8 @@ def handle_reply(flow, st, reply):
         ba = flow.cfg["budget_approved_by"]
         if p["kind"] == "gate" and p["diamond"] == ba["diamond"] and opt["text"].lower() == ba["arrow"].lower():
             t["budget_usd"] = t.get("proposed_budget_usd")
-        if p["kind"] == "gate" and opt["text"].lower() in [x.lower() for x in flow.cfg.get("failure_arrows", [])]:
-            flog(t, "send-back", f"you chose \"{opt['text']}\" at \"{p['question']}\", sending the work back to {opt['dst']}", box=frm, step=t["step"],
-                 evidence=[rel(task_dir(t) / "decisions.md")] + ([t["last_review"]["assessment"]] if t.get("last_review") else []),
-                 action=f"the work went to {opt['dst']}")
+        # A choice the user makes at a diamond (even a send-back such as "Revise recommendation") is a decision, not a failure: it is recorded
+        # in decisions.md and is not written to the failure log, so the failure analyst does not run on it.
         if p["kind"] == "cap":   # the user chose: the loop cap starts counting again from here
             t.setdefault("loop_counts", {})[f"{frm}|{opt['text']}"] = 0
         move(flow, st, frm, opt["dst"])
