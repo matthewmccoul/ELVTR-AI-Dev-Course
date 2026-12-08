@@ -34,6 +34,7 @@ ENV = dict(os.environ, PATH=str(HERE / "fake_claude") + os.pathsep + os.environ[
            PIPELINE_PRICE_URL_ANTHROPIC=(tmp / "fixtures" / "anthropic.md").as_uri(),
            PIPELINE_PRICE_URL_VERCEL=(tmp / "fixtures" / "vercel.json").as_uri())
 ENV = {k: v for k, v in ENV.items() if not k.startswith("DD_")}
+ENV["DD_ANALYZE_INLINE"] = "1"   # the failure analyst runs inside the run in these tests; the background mode has its own test below
 
 # Safety: these tests must call the stand-in, never the real `claude` (that would spend money). A zip loses the executable bit,
 # so restore it, then refuse to run unless the stand-in is the `claude` that PATH resolves to.
@@ -219,6 +220,7 @@ class Box:
         env = dict(os.environ, PATH=str(HERE / "fake_claude") + os.pathsep + os.environ["PATH"], FAKE_PLAN=str(self.plan_f), FAKE_LOG=str(self.log_f),
                    PIPELINE_PRICE_URL_ANTHROPIC=GOOD_A, PIPELINE_PRICE_URL_VERCEL=GOOD_V)
         self.env = {k: v for k, v in env.items() if not k.startswith("DD_")}
+        self.env["DD_ANALYZE_INLINE"] = "1"
         self.env.update(extra_env or {})
         self.plan({})
     def plan(self, d): self.plan_f.write_text(json.dumps(d))
@@ -410,6 +412,27 @@ check("the failure log is a readable file with program-detected entries, and the
 m2 = b.reply("Reviews pass")
 check("the user can pick 'Reviews pass' at the cap, and the next report analyses only what is new",
       "You accept content?" in m2 and ("Failure analyst: skipped" in m2 or "Failure analyst report" in m2), m2[:300])
+
+# ---- the failure analyst in the background: the message comes first, the report at the top of the next one
+def at_cr_bg(name, cr):
+    b = Box(name, extra_env={"DD_ANALYZE_INLINE": ""}); b.run(); b.reply("a test request")
+    b.plan({**CR_START, "CR": cr})
+    return b, b.reply("Approved brief")
+b, m = at_cr_bg("rv_bg", STYLE_REVISE)
+st = b.state()["task"]
+check("with the analyst in the background, the message comes at once, says the analyst is running and does not carry a report; the question is still last",
+      "Failure analyst: running in the background" in m and "Failure analyst report" not in m
+      and m.rstrip().endswith("- End this task here (not an arrow in the diagram: ends this task)"), m[:500])
+for _ in range(120):   # the detached analyst takes the lock; wait for it to finish
+    lk = b.T / "pipeline_state" / "run.lock"
+    if (b.T / "work/T001/analysis/failure_report_01.md").is_file() and not lk.exists():
+        break
+    _time.sleep(0.5)
+check("the background analyst finished on its own: its report is a file, and it ran on Haiku at max effort",
+      (b.T / "work/T001/analysis/failure_report_01.md").is_file() and "ran development-failure-analyst with model haiku cap 1.00 effort max" in b.log(), b.log()[-300:])
+m2 = b.reply("Reviews pass")
+check("the next message carries the analyst's report at the top, and the next question is still last",
+      m2.startswith("Failure analyst report (covers failure-log entries #1 to") and "You accept content?" in m2, m2[:300])
 
 b, m = at_cr("rv_noreport", {"style": {"no_report": True}})
 lg = b.log(); es = flog_entries(b)
