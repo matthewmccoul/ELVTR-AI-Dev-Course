@@ -526,6 +526,68 @@ rc2, e2 = guard2({"DD_REQUIRE_IN_BRIEF": "a/one.md b/two.md"}, "lists a/one.md a
 check("invoke_agent.sh refuses a brief that leaves out a required path, names the missing one, and accepts a brief that lists them all",
       rc1 == 6 and "b/two.md" in e1.split("does not:")[-1] and "a/one.md" not in e1.split("does not:")[-1] and rc2 == 0, e1)
 
+# ======================================================================= placeholder register
+(T / "work" / "ph").mkdir(parents=True, exist_ok=True)
+(T / "work" / "ph" / "shopkeeper.glb").write_bytes(b"glTF-stand-in")
+(T / "work" / "ph" / "real_shopkeeper.glb").write_bytes(b"glTF-real")
+HEAD = "asset_id,file,kind,why_placeholder,needed_for_final,created_task,created_date,status,resolution\n"
+ROW = "PH-1,work/ph/shopkeeper.glb,generated,no free asset found,rigged worn merchant CC0 or CC-BY,T001,2026-12-08,open,\n"
+code = r"""
+import sys, json; sys.argv = ['x']; import run_pipeline as rp
+c = json.load(open('pipeline.json')); tk = {'id': 'T001', 'decisions': [{'reply': ''}]}
+tk_keep = {'id': 'T001', 'decisions': [{'reply': 'keep PH-1 as it is'}]}
+H = rp.PH_COLUMNS and ",".join(rp.PH_COLUMNS) + "\n"
+ROW = %r
+out = {}
+out['new_ok'] = rp.check_placeholders(c, tk, None, H + ROW)
+out['unchanged'] = rp.check_placeholders(c, tk, H + ROW, H + ROW)
+out['missing_file'] = rp.check_placeholders(c, tk, None, H + ROW.replace('work/ph/shopkeeper.glb', 'work/ph/nope.glb'))
+out['not_open'] = rp.check_placeholders(c, tk, None, H + ROW.replace(',open,', ',kept,'))
+out['wrong_task'] = rp.check_placeholders(c, tk, None, H + ROW.replace('T001', 'T777'))
+out['bad_kind'] = rp.check_placeholders(c, tk, None, H + ROW.replace('generated', 'invented'))
+out['no_why'] = rp.check_placeholders(c, tk, None, H + ROW.replace('no free asset found', ''))
+out['bad_header'] = rp.check_placeholders(c, tk, None, 'a,b\n' + ROW)
+out['removed'] = rp.check_placeholders(c, tk, H + ROW, H)
+out['replaced_ok'] = rp.check_placeholders(c, tk, H + ROW, H + ROW.replace(',open,', ',replaced,work/ph/real_shopkeeper.glb'))
+out['replaced_no_file'] = rp.check_placeholders(c, tk, H + ROW, H + ROW.replace(',open,', ',replaced,work/ph/none.glb'))
+out['kept_no_words'] = rp.check_placeholders(c, tk, H + ROW, H + ROW.replace(',open,', ',kept,'))
+out['kept_ok'] = rp.check_placeholders(c, tk_keep, H + ROW, H + ROW.replace(',open,', ',kept,'))
+out['other_column'] = rp.check_placeholders(c, tk, H + ROW, H + ROW.replace('generated', 'stand-in'))
+closed = H + ROW.replace(',open,', ',replaced,work/ph/real_shopkeeper.glb')
+out['closed_changes'] = rp.check_placeholders(c, tk_keep, closed, closed.replace(',replaced,', ',kept,'))
+open('work/placeholders.csv', 'w').write(H + ROW)
+out['open_ids'] = [r['asset_id'] for r in rp.ph_open(c)]
+out['brief'] = '\n'.join(rp.inputs_lines(c))
+out['note'] = rp.ph_note()
+open('work/placeholders.csv', 'w').write(H + closed.split('\n')[1] + '\n')
+out['note_closed'] = rp.ph_note()
+open('work/placeholders.csv', 'w').write(H + ROW)
+import os; guide = open(os.environ['GUIDE_SRC'], encoding='utf-8').read()
+after = guide.replace('## 9. ', '| 2026-12-08 | asset | work/ph/shopkeeper.glb | 0 | accepted T001 |\n\n## 9. ', 1)
+out['ref'] = rp.check_references(c, {'id': 'T001', 'decisions': [{'reply': 'shopkeeper.glb'}], 'last_review': {}}, guide, after)
+print(json.dumps(out))
+""" % ROW
+r = subprocess.run([sys.executable, "-B", "-c", code], cwd=T, capture_output=True, text=True, env={**ENV, "GUIDE_SRC": str(HERE.parent / "work" / "inputs" / "style_guide.md")})
+try:
+    ph = json.loads(r.stdout)
+except ValueError:
+    ph = {}
+    print(r.stderr[-1500:])
+j = lambda k: " | ".join(ph.get(k, ["<missing>"]))
+check("placeholder register: a well-formed new open row is accepted, and an unchanged register is accepted", ph.get("new_ok") == [] and ph.get("unchanged") == [], ph)
+check("placeholder register: a new row must be open, name an existing file, have a valid kind, a reason, a need, the right task and the right header",
+      "does not exist" in j("missing_file") and "status open" in j("not_open") and "created_task" in j("wrong_task") and "kind" in j("bad_kind")
+      and "why_placeholder" in j("no_why") and "first line" in j("bad_header"), ph)
+check("placeholder register: a row can never be removed", "removed" in j("removed"), ph.get("removed"))
+check("placeholder register: replaced needs the real asset's file; kept needs the user's own words naming the asset and saying keep",
+      ph.get("replaced_ok") == [] and "resolution" in j("replaced_no_file") and "kept" in j("kept_no_words") and ph.get("kept_ok") == [], ph)
+check("placeholder register: other columns cannot change, and a closed row cannot change again",
+      "only status and resolution" in j("other_column") and "already replaced" in j("closed_changes"), ph)
+check("open placeholders are listed in the Producer's brief and at the end of every message to the user, and a closed one is not",
+      ph.get("open_ids") == ["PH-1"] and "## Placeholders" in ph.get("brief", "") and "`PH-1` (generated)" in ph.get("brief", "")
+      and "Open placeholders: 1 (PH-1)" in ph.get("note", "") and ph.get("note_closed") == "", ph.get("note"))
+check("a placeholder cannot be added to the approved style references", "open placeholder" in j("ref"), ph.get("ref"))
+
 shutil.rmtree(tmp, ignore_errors=True)
 print(f"\n{checks - len(fails)} of {checks} checks passed")
 sys.exit(1 if fails else 0)

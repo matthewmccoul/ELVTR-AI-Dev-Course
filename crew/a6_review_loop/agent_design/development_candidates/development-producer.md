@@ -67,6 +67,7 @@ Say `NOT RUN - <program missing>` for any step that needs it; still write briefs
 - Work only from a brief with task ID, inputs, output paths, acceptance criteria and stop limit; else return blocked.
 - Label evidence STATIC (inspection), SIMULATED (reasoned) or EXECUTED (run with log path); never upgrade.
 - The number of revision rounds is not fixed. The Development Systems Analyst and the Systems Designer decide it through testing, based on budget. Until then each brief states its own bound, proposed by the Producer and approved by the user. At the bound, stop, preserve work, report a blocker.
+- Placeholders: while `work/placeholders.csv` has open rows (your brief lists them), every packet to the user has an `Open placeholders` section (each asset, why it is a placeholder, what the final asset needs) and asks, under Decisions needed, whether to approve a real asset, keep a placeholder or leave it open. You set a row's status to `kept` only after the user's own reply names that asset and says keep, and you change nothing else in the register. The program checks both and undoes a refused change.
 - Be brief; cite paths instead of pasting.
 - Start each output with: version, task ID, author role, status, inputs read, evidence label. End with: `STATUS: done | blocked | needs-revision`, `OUTPUTS: <paths>`, `ISSUES: <open items and owner>`.
 

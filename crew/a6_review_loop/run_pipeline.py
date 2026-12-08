@@ -19,7 +19,7 @@ Before the first box (and after a finished task) it asks the user pipeline.json'
 Things that are not arrows in the diagram, and so are offered only to the user: ending a task, running a
 box again after it failed, and raising a task's budget once it is spent.
 """
-import datetime, hashlib, json, os, pathlib, re, shutil, signal, subprocess, sys, time, urllib.request
+import csv, datetime, hashlib, io, json, os, pathlib, re, shutil, signal, subprocess, sys, time, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
@@ -502,7 +502,7 @@ def n_others(c):
     return {9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}.get(n, str(n))
 
 
-def inputs_lines():
+def inputs_lines(c=None):
     d = ROOT / "work" / "inputs"
     L = ["## Data the user has supplied (`work/inputs/`)"]
     files = sorted(p for p in d.rglob("*") if p.is_file()) if d.is_dir() else []
@@ -513,6 +513,16 @@ def inputs_lines():
         L += [f"- `{rel(p)}` ({p.stat().st_size:,} bytes)" for p in files[:60]]
         if len(files) > 60:
             L.append(f"- ... and {len(files) - 60} more files")
+    if c is not None and c.get("placeholders"):
+        reg = c["placeholders"]["register"]
+        L += ["", "## Placeholders (assets that stand in for real ones)",
+              f"- The register is `{reg}` (columns: {', '.join(PH_COLUMNS)}). The Asset Curator adds a row when it makes a simple model, picks a stand-in or offers a free asset "
+              "the user has not approved; the style guide (section 10) allows such assets only while their row is `open`. The program refuses a register change that removes a row, "
+              "adds a row that is not open, or closes a row without a real asset's file (`replaced`) or your own words naming it (`kept`).",
+              "- Every packet to the user needs an `Open placeholders` section while any row is open: each asset, why it is a placeholder and what the final asset needs. "
+              "Under Decisions needed, ask the user whether to approve a real asset, keep a placeholder or leave it open. Never mark a row `kept` without the user's own words."]
+        op = ph_open(c)
+        L += ([f"- Open now ({len(op)}):"] + [f"  - `{r['asset_id']}` ({r['kind']}) `{r['file']}`: needs {r['needed_for_final']}" for r in op]) if op else ["- Open now: none."]
     return L + [""]
 
 
@@ -689,6 +699,8 @@ def check_packet(flow, t, box, text):
         R.append("the packet has no 'Test evidence and known limits' section")
     if "decision" not in heads:
         R.append("the packet has no 'Decisions needed' section")
+    if ph_open(c) and "placeholder" not in heads:
+        R.append("placeholders are open (work/placeholders.csv) but the packet has no 'Open placeholders' section")
     if re.search(r"see issues", text, re.I) and "issues" not in heads:
         R.append("the packet says 'see ISSUES' but has no ISSUES section")
     if box == c["budget_proposed_in_box"]:
@@ -741,6 +753,105 @@ def parse_refs(text):
     return rows
 
 
+# ---------------------------------------------------------------- placeholder register
+# Assets that stand in for real ones (simple models the Asset Curator made, stand-ins, free assets the user has not approved).
+# The style guide allows them for a while (section 10); this register is what keeps track so they are revisited.
+PH_COLUMNS = ["asset_id", "file", "kind", "why_placeholder", "needed_for_final", "created_task", "created_date", "status", "resolution"]
+PH_KINDS = ("generated", "stand-in", "unapproved-free")
+
+
+def ph_path(c):
+    ph = c.get("placeholders")
+    return ROOT / ph["register"] if ph else None
+
+
+def ph_parse(text):
+    """(rows, errors) of the register's text."""
+    try:
+        data = [r for r in csv.reader(io.StringIO(text)) if r]
+    except csv.Error as e:
+        return [], [f"the placeholder register is not valid CSV: {e}"]
+    if not data or [x.strip() for x in data[0]] != PH_COLUMNS:
+        return [], ["the placeholder register's first line must be exactly: " + ",".join(PH_COLUMNS)]
+    rows, errs = [], []
+    for i, r in enumerate(data[1:], 2):
+        if len(r) != len(PH_COLUMNS):
+            errs.append(f"placeholder register line {i} has {len(r)} fields, not {len(PH_COLUMNS)}")
+            continue
+        rows.append(dict(zip(PH_COLUMNS, [x.strip() for x in r])))
+    return rows, errs
+
+
+def ph_open(c):
+    p = ph_path(c)
+    if not p or not p.is_file():
+        return []
+    return [r for r in ph_parse(p.read_text(encoding="utf-8"))[0] if r["status"] == "open"]
+
+
+def check_placeholders(c, t, before, after):
+    """Reasons (or []) why a change to the placeholder register is refused. Rows are added as open, never removed; an open row can
+    only become 'replaced' (naming the real asset's file) or 'kept' (the user's own reply names the asset and says keep)."""
+    if after is None or after == before:
+        return []
+    new, R = ph_parse(after)
+    if R:
+        return R
+    old = ph_parse(before)[0] if before else []
+    olds, news = {r["asset_id"]: r for r in old}, {r["asset_id"]: r for r in new}
+    if len(news) != len(new):
+        R.append("the placeholder register has two rows with the same asset_id")
+    for a in olds:
+        if a not in news:
+            R.append(f"placeholder {a} was removed from the register (rows are never removed)")
+    reply = (t["decisions"][-1]["reply"] if t.get("decisions") else "").lower()
+    for a, r in news.items():
+        if a not in olds:
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+", a):
+                R.append(f"placeholder asset_id {a!r} may use only letters, digits, dot, dash and underscore")
+            if r["status"] != "open" or r["resolution"]:
+                R.append(f"new placeholder {a} must be added with status open and no resolution")
+            if r["kind"] not in PH_KINDS:
+                R.append(f"placeholder {a} has kind {r['kind']!r}; it must be one of: {', '.join(PH_KINDS)}")
+            if not r["file"] or not (ROOT / r["file"]).exists():
+                R.append(f"placeholder {a} names a file that does not exist: {r['file']!r}")
+            if not r["why_placeholder"] or not r["needed_for_final"]:
+                R.append(f"placeholder {a} needs why_placeholder and needed_for_final")
+            if r["created_task"] != t["id"]:
+                R.append(f"placeholder {a} has created_task {r['created_task']!r}; it must be {t['id']}")
+            continue
+        o = olds[a]
+        if r == o:
+            continue
+        changed = {k for k in PH_COLUMNS if r[k] != o[k]}
+        if o["status"] != "open":
+            R.append(f"placeholder {a} is already {o['status']} and cannot change")
+        elif changed - {"status", "resolution"}:
+            R.append(f"placeholder {a}: only status and resolution may change ({', '.join(sorted(changed - {'status', 'resolution'}))} changed)")
+        elif r["status"] == "replaced":
+            if not r["resolution"] or not (ROOT / r["resolution"]).exists():
+                R.append(f"placeholder {a} was marked replaced but its resolution does not name an existing file: {r['resolution']!r}")
+        elif r["status"] == "kept":
+            if a.lower() not in reply or "keep" not in reply:
+                R.append(f"placeholder {a} was marked kept, but your reply at the decision does not name it and say keep")
+        else:
+            R.append(f"placeholder {a} has status {r['status']!r}; an open row can only become replaced or kept")
+    return R
+
+
+def ph_note():
+    """One line for the end of every message to the user, when placeholders are open."""
+    try:
+        c = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        op = ph_open(c)
+    except (OSError, ValueError):
+        return ""
+    if not op:
+        return ""
+    return (f"\n\nOpen placeholders: {len(op)} ({', '.join(r['asset_id'] for r in op)}). They stand in for real assets and still need replacing or your "
+            f"word to keep them. The list is in `{c['placeholders']['register']}`.")
+
+
 def check_references(c, t, before, after):
     """After box K: only the rows of the approved-references table may have changed, and only as the rules allow."""
     sr = c.get("style_references")
@@ -772,6 +883,8 @@ def check_references(c, t, before, after):
             R.append(f"the new reference {p_} has the source {r['source']!r}; the Producer may add only \"accepted {t['id']}\" rows")
         if not (ROOT / p_).is_file():
             R.append(f"the new reference {p_} does not exist")
+        if any(p_ == x["file"] for x in ph_open(c)):
+            R.append(f"the new reference {p_} is an open placeholder; a stand-in cannot be an approved style reference")
         if p_.lower() not in reply and pathlib.PurePosixPath(p_).name.lower() not in reply:
             R.append(f"the new reference {p_} was not named in your reply at the decision (the reply names none of: its path or file name)")
         if score is None or score < sr["min_score"] or (verdict or "").lower() != "accept":
@@ -964,7 +1077,7 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
     L += [""]
     L += carry_lines(c, t, box)
     L += team_lines(c)
-    L += inputs_lines()
+    L += inputs_lines(c)
     L += price_lines(c)
     L += history_lines(t)
     L += flag_lines(t, t["step"])
@@ -1052,6 +1165,8 @@ def run_box(flow, st, box):
     sr = c.get("style_references")
     guide_p = ROOT / sr["guide"] if sr and box == sr["box"] else None
     guide_before = guide_p.read_text(encoding="utf-8") if guide_p and guide_p.is_file() else None
+    ph_p = ph_path(c)
+    ph_before = ph_p.read_text(encoding="utf-8") if ph_p and ph_p.is_file() else None
 
     env = {k: v for k, v in os.environ.items() if not k.startswith("DD_")}
     open_flags = [f for f in t.get("flags", []) if f["status"] == "open"]
@@ -1158,6 +1273,15 @@ def run_box(flow, st, box):
         reasons += check_references(c, t, guide_before, guide_p.read_text(encoding="utf-8"))
         if reasons:
             guide_p.write_text(guide_before, encoding="utf-8")   # a refused change is undone
+    if ph_p is not None:
+        ph_after = ph_p.read_text(encoding="utf-8") if ph_p.is_file() else None
+        ph_reasons = check_placeholders(c, t, ph_before, ph_after)
+        if ph_reasons:
+            reasons += ph_reasons
+            if ph_before is None:
+                ph_p.unlink(missing_ok=True)
+            else:
+                ph_p.write_text(ph_before, encoding="utf-8")   # a refused change is undone
     check_models(c, prefix, reasons)
     detect_flags(c, t, prefix, t["step"], box)
     resolve_flags(c, t, prefix, reasons)
@@ -2091,6 +2215,7 @@ def advance(flow, st):
 
 
 def show(text, code=0):
+    text = text.rstrip("\n") + ph_note()
     write_atomic(MESSAGE_FILE, text.rstrip("\n") + "\n")
     print("=" * 20 + " message for the user (pipeline_state/message_for_user.md) " + "=" * 20)
     print(text)

@@ -252,5 +252,8 @@
     "cap_per_type": 10,
     "reviewer": "development-style-guide",
     "packet_decision": "C3"
+  },
+  "placeholders": {
+    "register": "work/placeholders.csv"
   }
 }
