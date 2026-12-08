@@ -105,6 +105,7 @@ Two kinds of rows, told apart by the Source column:
 | 2026-12-07 | seed | work/inputs/references/ui_refs.pdf | UI reference: seven first-person dungeon crawler screenshots | seed | 3 |
 | 2026-12-07 | seed | work/inputs/references/mordor_monsters_sheet.png | Mordor 1.1 shareware: monster sprite sheet | seed | 0, 1, 4 |
 | 2026-12-07 | seed | work/inputs/references/mordor_dungeon_rooms_sheet.png | Mordor 1.1 shareware: dungeon view sheet | seed | 0, 1, 4 |
+| 2026-12-07 | seed | work/inputs/references/earthsea_magic_quotes.md | Quotes from A Wizard of Earthsea describing magic being done | seed | 5 |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
