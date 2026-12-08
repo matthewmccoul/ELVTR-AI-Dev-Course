@@ -2,7 +2,7 @@
 
 This file holds only the next action, not the whole plan. It is the one file you can change in conversation with the chat session. Nothing runs until you reply `engage` and a choice. Whatever this file says at that moment is frozen and handed to the Producer as your own message.
 
-Task T001, waiting after step 1. Written by run_pipeline.py at 2026-12-08 08:57:28 UTC.
+Task T001, waiting after step 2. Written by run_pipeline.py at 2026-12-08 09:18:52 UTC.
 
 ## The question waiting
 
@@ -16,11 +16,11 @@ You approve the starting brief?
 
 ## Budget
 
-No task budget is approved yet. Spent so far: 1.07 USD.
+No task budget is approved yet. Spent so far: 1.28 USD.
 
 ## Where the details are
 
-- Review packet: work/T001/packets/s001-packet.md
+- Review packet: work/T001/packets/s002-packet.md
 - What you decided so far: pipeline_state/tasks/T001/decisions.md
 - The boxes already run: pipeline_state/tasks/T001/history.md
 

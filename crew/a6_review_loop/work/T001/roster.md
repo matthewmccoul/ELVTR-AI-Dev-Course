@@ -4,11 +4,11 @@ Written by run_pipeline.py from the Producer's packet roster and the run ledger,
 ## Tasked without a consultation
 
 ## In question (consulted), then tasked
-- Critic: Critic: TASKED to review the candidate against the GDD and lore (consulted first).
+- Critic: Critic: TASKED to review the candidate against the GDD and lore (consulted in step 1).
 - World Designer: World Designer: CONSULTED, agrees; no placement in this task.
 - Software Engineer: Software Engineer: CONSULTED, agrees; Unreal import is a later task.
 - Asset Curator: Asset Curator: TASKED (after consultation, partial disagreement above).
-- Style Guide: Style Guide Agent: TASKED to review the candidate against the style guide (consulted first; not told of your instruction).
+- Style Guide: Style Guide Agent: TASKED to review the candidate against the style guide (consulted in step 1; not told of your instruction).
 
 ## In question (consulted), then benched
 
