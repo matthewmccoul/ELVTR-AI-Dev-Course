@@ -1,0 +1,29 @@
+[T002-s001-producer] agent=development-producer exit=0 error=False turns=18 cost_usd=0.2600747 staged=True permission_denials=0
+ The Style Guide Agent scores it against the style guide.
+- The Critic checks its description against the GDD and lore.
+- I package the result for your review.
+
+**Your private instruction:**
+- It stays with the Asset Curator. I kept its details out of the packet, and nothing about it goes to the Style Guide Agent.
+- That agent's brief will say only to score the candidate against the style guide.
+- I'll report its verdict unchanged and won't steer it.
+- The Curator will also be asked to keep the instruction out of any file other agents read.
+
+**Consultations:**
+- I consulted the eight other agents, and seven agreed with the plan and saw no job for themselves.
+- The Narrative Designer disagreed and offered to write a name and description. I benched it because you asked for a model only.
+
+**Budget:** my estimate is about 0.72 USD (about 0.81 if the Asset Curator's prompt passes 100,000 tokens), and the proposed 1.50 USD adds a 25% reserve.
+
+**Test evidence:** STATIC only. The consultation replies are the only evidence, nothing was built or run, and I have no Unreal access.
+
+STATUS: done
+OUTPUTS:
+- work/T002/packets/s001-packet.md
+- work/T002/step_results/s001-P0.json
+- work/T002/briefs/s001-consult-generic.md
+
+ISSUES:
+- User: approve the brief and the 1.50 USD budget (the reply must start with `engage`).
+- User: do you want townsperson text from the Narrative Designer? The default is no.
+- Owner is the user for both: the Asset Curator can't be tasked until the brief is approved.

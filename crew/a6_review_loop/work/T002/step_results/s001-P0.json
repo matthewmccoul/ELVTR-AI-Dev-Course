@@ -1,0 +1,16 @@
+{
+ "status": "done",
+ "summary": "Recommended T002 as a model-only townsperson task: Asset Curator sources one candidate with licence record, Style Guide scores it, Critic checks its description, Producer packages review. Consulted the eight other agents (all agreed except Narrative, who offered optional text; benched pending user). The user's private instruction is held for the Asset Curator brief only and kept out of the packet details and the Style Guide path. Proposed budget 1.50 USD.",
+ "outputs": [
+  "work/T002/packets/s001-packet.md",
+  "work/T002/step_results/s001-P0.json",
+  "work/T002/briefs/s001-consult-generic.md"
+ ],
+ "questions_for_user": [
+  "Approve the brief and the 1.50 USD budget?",
+  "Do you want townsperson text (name/description) from the Narrative Designer? Default: no."
+ ],
+ "failures": [],
+ "packet": "work/T002/packets/s001-packet.md",
+ "budget_usd": 1.5
+}
