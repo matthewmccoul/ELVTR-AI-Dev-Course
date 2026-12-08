@@ -132,6 +132,9 @@ if [[ "$MODE" == "consult" ]]; then
   PROMPT="You are being CONSULTED as agent '${AGENT}', not given a job. Read the consultation brief at ${BRIEF}. You have read-only tools; write no files. The Producer sees no job for you in this task and asks whether you disagree. Answer briefly and end with exactly one line: CONSULT-REPLY: AGREE (no job for me now) or CONSULT-REPLY: DISAGREE (job: <what you would do and why>)."
 fi
 [[ "$MODE" == "consult" ]] && ALLOW="Read Glob Grep"
+# Deny rules for this agent (allowlists.json "_deny"): paths it may not read even though it holds Read.
+DENY="$(python3 -I -c "import json,sys;a=json.load(open('orchestration/allowlists.json')).get('_deny',{});print(a.get(sys.argv[1],''))" "$KEY")"
+[[ -n "$DENY" ]] && EXTRA+=(--disallowedTools "$DENY")
 set +e
 set -C   # noclobber: the redirect itself refuses to overwrite an existing log
 env -u DD_TIMEOUT_S -u DD_STEP_LAUNCH DD_ALLOWED_AGENTS="$CHILD_ALLOWED" DD_CONSULT_AGENTS="$CHILD_CONSULT" DD_FLAG_AGENTS="$CHILD_FLAG" \

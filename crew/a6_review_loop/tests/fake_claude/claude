@@ -23,6 +23,8 @@ def reviewer_or_analyst():
     asked = a[a.index("--model") + 1] if "--model" in a else "none"
     cap = a[a.index("--max-budget-usd") + 1] if "--max-budget-usd" in a else "none"
     open(os.environ["FAKE_LOG"], "a").write(f"ran {agent} with model {asked} cap {cap} effort {os.environ.get('CLAUDE_CODE_EFFORT_LEVEL')} label {label}\n")
+    if "--disallowedTools" in a:
+        open(os.environ["FAKE_LOG"], "a").write(f"denied {agent}: {a[a.index('--disallowedTools') + 1]}\n")
     if agent in REVIEWERS:
         sid = re.search(r"-(s\d+)-", label).group(1)
         q = plan.get("CR", {}).get(REVIEWERS[agent], {})

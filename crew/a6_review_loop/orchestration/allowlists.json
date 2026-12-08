@@ -4,6 +4,11 @@
   "definition-development-systems-analyst": "Read Write Edit Glob Grep WebSearch",
   "definition-software-engineer": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(ls:*) Bash(wc:*) Bash(sha256sum:*) Bash(diff:*) Bash(orchestration/invoke_agent.sh:*) Bash(chmod:*) Bash(mkdir:*) Bash(cp:*) Bash(orchestration/run_check.sh:*)",
   "definition-qa-tester": "Read Write Edit Glob Grep Bash(python3:*) Bash(ls:*) Bash(wc:*) Bash(sha256sum:*) Bash(diff:*) Bash(grep:*) Bash(orchestration/run_check.sh:*)",
+  "_deny": {
+    "_comment": "Per-agent --disallowedTools (deny rules win over grants). The reviewers may not read the folders that hold the user's own words, the other agents' briefs, or the agents' run logs. Added so a private instruction the user gives only the Producer and the Asset Curator cannot reach the Style Guide Agent.",
+    "development-style-guide": "Read(./pipeline_state/**) Edit(./pipeline_state/**) Read(./work/*/briefs/**) Edit(./work/*/briefs/**) Read(./agent_design/tests/logs/**) Read(./agent_design/tests/run_ledger.csv)",
+    "development-critic": "Read(./pipeline_state/**) Edit(./pipeline_state/**) Read(./work/*/briefs/**) Edit(./work/*/briefs/**) Read(./agent_design/tests/logs/**)"
+  },
   "_staged_default": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(ls:*) Bash(wc:*) Bash(orchestration/run_check.sh:*)",
   "_test_default": "Read Write Glob Grep",
   "development-producer": "Read Write Edit Glob Grep WebSearch Bash(orchestration/invoke_agent.sh:*) Bash(ls:*) Bash(wc:*) Bash(sha256sum:*)",

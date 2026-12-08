@@ -1383,6 +1383,24 @@ def request_example(flow, t, sid, box):
                                    for r, v in reviewers_of(flow, box).items()]}, indent=2)
 
 
+def user_words(t):
+    """Everything the user has typed in this task: the request and every free-text choice."""
+    return [t.get("request") or ""] + [x.get("choice") or "" for x in t.get("decisions", [])]
+
+
+def copied_user_words(t, text, n=6):
+    """The first run of n or more words in a row that `text` copies from the user's own words, else None."""
+    norm = lambda s: re.findall(r"[a-z0-9']+", s.lower())
+    body = " " + " ".join(norm(text)) + " "
+    for u in user_words(t):
+        w = norm(u)
+        for i in range(len(w) - n + 1):
+            run = " ".join(w[i:i + n])
+            if " " + run + " " in body:
+                return run
+    return None
+
+
 def check_brief(flow, t, sid, box, role, bp):
     """None if the reviewer's brief is valid, else one line saying what is wrong with it."""
     tid = t["id"]
@@ -1404,7 +1422,15 @@ def check_brief(flow, t, sid, box, role, bp):
     if ph_open(flow.cfg):
         miss += [f"the path {pth} (placeholders are open, and this reviewer must be pointed to the register)"
                  for pth in reviewers_of(flow, box)[role].get("brief_must_name_if_placeholders_open", []) if pth not in text]
-    return f"{role}: the brief {bp} does not contain: " + "; ".join(miss) if miss else None
+    if miss:
+        return f"{role}: the brief {bp} does not contain: " + "; ".join(miss)
+    if reviewers_of(flow, box)[role].get("withhold_user_words"):
+        run = copied_user_words(t, text)
+        if run:
+            return (f'{role}: the brief {bp} copies the user\'s own words ("{run} ..."). This reviewer is not given the user\'s words, '
+                    "because what the user wrote may be private to you and the agents they named. Describe the content to review "
+                    "and the guide to score it against in your own words, leave out anything the user said is not for this reviewer, and write the brief again")
+    return None
 
 
 def check_request(flow, t, sid, box, req_path):
@@ -1489,6 +1515,10 @@ def prepare_brief(flow, t, box, sid, prefix, result_path, req_path, retry=None):
          "New content has been generated. This box checks it with these reviewers. **You do not dispatch them.** Dispatching is refused in "
          "this part. You write each reviewer's brief and one request file; run_pipeline.py then runs every reviewer itself, at the same time, "
          "and brings you both reports in part 2.", "",
+         "**Private instructions.** If the user's words (request.md, decisions.md) say something is only for you and certain agents, it must "
+         "not appear in any other agent's brief, a reviewer's included, in your own words either. A reviewer reads its copy of its brief and the "
+         "files the brief names; it may not read the user's records or the other agents' briefs. run_pipeline.py refuses a brief for a reviewer "
+         "that is not given the user's words if it copies six or more of them in a row.", "",
          "## Read first",
          f"- `{rel(task_dir(t) / 'request.md')}`, `{rel(task_dir(t) / 'decisions.md')}` and `{rel(task_dir(t) / 'history.md')}`: what the user asked, what they decided, the boxes run so far.",
          f"- `{rel(failure_log.paths(tid)[1])}`: the failure log (what has gone wrong so far in this task).",
@@ -1620,7 +1650,13 @@ def run_reviewers(flow, st, box, sid, req):
         logp = task_dir(t) / "step_logs" / f"{sid}-{box}-{short}.txt"
         logp.parent.mkdir(parents=True, exist_ok=True)
         f = logp.open("w", encoding="utf-8")
-        cmd = [str(INVOKE), role, item["brief"], label, "--staged", "--timeout", str(tmo)]
+        # The reviewer reads a copy of its brief kept outside work/<tid>/briefs/, which reviewers may not read (orchestration/allowlists.json "_deny"):
+        # that folder holds the briefs for the other agents.
+        cdir = ROOT / "work" / t["id"] / "review_briefs"
+        cdir.mkdir(parents=True, exist_ok=True)
+        cpath = cdir / pathlib.Path(item["brief"]).name
+        shutil.copyfile(ROOT / item["brief"], cpath)
+        cmd = [str(INVOKE), role, rel(cpath), label, "--staged", "--timeout", str(tmo)]
         procs[role] = (subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=f, stderr=subprocess.STDOUT, start_new_session=True), f, logp, label)
     out = {}
     for role, (proc, f, logp, label) in procs.items():
