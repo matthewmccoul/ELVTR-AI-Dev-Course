@@ -252,22 +252,22 @@ plan({"P0": {"budget_usd": 0.05, "cost": 0.1}})
 run()
 reply("make a pong game")
 nx = (T / "NEXT.md").read_text()
-check("a waiting question writes NEXT.md: the question, what each choice does, the budget and an empty notes section",
-      "# NEXT" in nx and "You approve the starting brief?" in nx and "1. Revise recommendation" in nx and "2. Approved brief" in nx
-      and "## Your notes for this action" in nx and "(none yet)" in nx, nx)
+check("a waiting question writes NEXT.md as an exact copy of the message the user was shown",
+      nx == (T / "pipeline_state/message_for_user.md").read_text() and "You approve the starting brief?" in nx, nx[:300])
 before = len(ledger())
 _, msg = reply("sounds good, go ahead")
 check("a reply without 'engage' starts nothing and says how to authorize", len(ledger()) == before and "Nothing was started" in msg and "engage" in msg, msg)
 _, msg = reply("engage purple")
 check("'engage' with a choice that matches nothing starts nothing", len(ledger()) == before and "Nothing was started" in msg, msg)
-(T / "NEXT.md").write_text(nx.replace("(none yet)", "- Make the title PONG, nothing fancier."))   # the chat session's conversational edit
+(T / "NEXT.md").write_text(nx + "\n- Make the title PONG, nothing fancier.\n")   # the chat session's conversational edit
 _, msg = reply("engage approved")
 dec = (T / "pipeline_state/tasks/T001/decisions.md").read_text()
 frozen = list((T / "pipeline_state/tasks/T001/next_engaged").glob("*.md"))
 check("'engage approved' authorizes 'Approved brief'; NEXT.md is frozen with its notes and the fingerprint goes in the decision record",
       "engaged; NEXT sha256" in dec and len(frozen) == 1 and "Make the title PONG" in frozen[0].read_text(), dec[-400:])
-check("at the budget question NEXT.md says how to raise it, and 'engage budget 5' sets the budget to 5",
-      "Raise the budget" in (T / "NEXT.md").read_text() and "engage budget" in (T / "NEXT.md").read_text(), (T / "NEXT.md").read_text()[:600])
+check("at the budget question NEXT.md is again an exact copy of the new message (the old one is kept in next_history)",
+      (T / "NEXT.md").read_text() == (T / "pipeline_state/message_for_user.md").read_text() and list((T / "pipeline_state/next_history").glob("*.md")),
+      (T / "NEXT.md").read_text()[:600])
 _, msg = reply("engage budget 5")
 check("'engage budget 5' is accepted at the budget question", state()["task"]["budget_usd"] == 5.0, msg)
 brief = (T / "pipeline_state/tasks/T001/step_briefs/s002-P.md")

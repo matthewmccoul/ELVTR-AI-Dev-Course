@@ -2091,29 +2091,9 @@ def next_option_line(flow, o, kind):
 
 
 def next_text(flow, st):
-    p, t = st["pending"], st["task"]
-    L = ["# NEXT", "",
-         "This file holds only the next action, not the whole plan. It is the one file you can change in conversation with the chat session. "
-         "Nothing runs until you reply `engage` and a choice. Whatever this file says at that moment is frozen and handed to the Producer as your own message.", ""]
-    if t:
-        L += [f"Task {t['id']}, waiting after step {t['step']}. Written by run_pipeline.py at {now()}.", ""]
-    L += ["## The question waiting", "", p.get("question", ""), ""]
-    if p.get("options"):
-        L += ["## What each choice does (reply `engage <number or words>`)", ""]
-        L += [f"{i}. {next_option_line(flow, o, p['kind'])}" for i, o in enumerate(p["options"], 1)] + [""]
-    if t:
-        L += ["## Budget", ""]
-        L.append(f"Spent {spent(t):.2f} USD of the approved {t['budget_usd']:.2f} USD." if t.get("budget_usd") is not None
-                 else f"No task budget is approved yet. Spent so far: {spent(t):.2f} USD.")
-        L.append("")
-        L += ["## Where the details are", ""]
-        pk = (p.get("last_result") or {}).get("packet")
-        if pk:
-            L.append(f"- Review packet: {pk}")
-        L += [f"- What you decided so far: {rel(task_dir(t) / 'decisions.md')}",
-              f"- The boxes already run: {rel(task_dir(t) / 'history.md')}", ""]
-    L += ["## Your notes for this action", "", "(none yet)", ""]
-    return "\n".join(L)
+    """NEXT.md starts as an exact copy of the message the user was just shown (pipeline_state/message_for_user.md). The user's edits,
+    made in conversation with the chat session, change this copy; what it says when they reply `engage` is what the Producer is handed."""
+    return (st["pending"]["message"].rstrip("\n") + ph_note()).rstrip("\n") + "\n"
 
 
 def write_next(flow, st):
