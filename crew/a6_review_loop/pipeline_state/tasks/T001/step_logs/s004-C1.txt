@@ -1,0 +1,21 @@
+[T001-s004-producer] agent=development-producer exit=0 error=False turns=14 cost_usd=0.22789960000000004 staged=True permission_denials=0
+tyle Guide Agent will get only the neutral records.
+
+OUTPUTS:
+- `work/T001/briefs/s004-asset-curator.md`
+- `work/T001/assets/townsperson/manifest.csv`
+- `work/T001/assets/townsperson/licenses.csv`
+- `work/T001/assets/townsperson/notes.md`
+- `work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.zip`
+- `work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.png`
+- `work/T001/assets/townsperson/source_page/low-poly-spaceman.html`
+- `work/placeholders.csv`
+- `work/T001/step_results/s004-C1.json`
+
+ISSUES:
+- **Decision (user):** do you accept this unrigged OBJ/MTL spaceman as the townsperson for now, or do you want a rigged GLB/FBX sourced?
+- **No viewer or tools:** the Curator could not view the model, and Blender and Unreal are not available here. Converting OBJ to GLB and importing into Unreal are NOT RUN, so those need the user's machine.
+- **Licence check (Asset Curator):** the CC0 deed was not fetched separately. The Curator can confirm it on request.
+- **Open placeholder:** the placeholder row stays open until the reviewers or the user decide on it. The final asset needs to be rigged, GLB or FBX, with a looping idle animation, and CC0 or CC-BY.
+- **Reviewer access:** the earlier failure, where reviewers could not read `work/T001/briefs/`, still stands. This is good here, because it keeps the private part of the brief away from them.
+- **Spend:** this step cost about 0.07 USD for the Curator run. The total is about 1.5 USD of the 2.00 USD budget.

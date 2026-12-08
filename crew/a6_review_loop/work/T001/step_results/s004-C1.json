@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "summary": "Dispatched only the Asset Curator, with the user's message passed to it alone and a request to keep that wording out of its files. It found a CC0 low-poly spaceman on OpenGameArt (OBJ/MTL, no rig, no animation), downloaded it with hash records, and registered it as an open placeholder row. I grepped its outputs and found no private wording. World, Systems and Narrative were not needed; all were consulted earlier. The Critic and Style Guide Agent get only the neutral records.",
+ "outputs": [
+  "work/T001/briefs/s004-asset-curator.md",
+  "work/T001/assets/townsperson/manifest.csv",
+  "work/T001/assets/townsperson/licenses.csv",
+  "work/T001/assets/townsperson/notes.md",
+  "work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.zip",
+  "work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.png",
+  "work/T001/assets/townsperson/source_page/low-poly-spaceman.html",
+  "work/placeholders.csv"
+ ],
+ "questions_for_user": [
+  "The candidate is OBJ/MTL, unrigged and unanimated. Do you accept it as the townsperson model for now, or want a rigged GLB/FBX sourced?"
+ ],
+ "failures": []
+}

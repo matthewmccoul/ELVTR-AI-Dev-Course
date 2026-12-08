@@ -1,0 +1,8 @@
+{
+ "status": "done",
+ "summary": "Brief approved by the user. Routed to C1 so the Asset Curator creates the townsperson model. The user's engaged message goes to the Curator only, word for word; reviewers get neutral records only. No dispatch or consultation in this box. Budget is tight (about 0.7 USD left of 2.00).",
+ "outputs": ["work/T001/packets/s003-packet.md", "work/T001/step_results/s003-P.json"],
+ "questions_for_user": [],
+ "failures": [],
+ "next": "Required systems accepted"
+}

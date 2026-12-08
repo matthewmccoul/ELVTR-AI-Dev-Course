@@ -10,3 +10,13 @@
 - Outputs: work/T001/packets/s002-packet.md, work/T001/step_results/s002-P0.json
 - Arrow taken: "to H0" to H0
 
+## Step 3: P "Producer: route and coordinate" (done)
+- Summary: Brief approved by the user. Routed to C1 so the Asset Curator creates the townsperson model. The user's engaged message goes to the Curator only, word for word; reviewers get neutral records only. No dispatch or consultation in this box. Budget is tight (about 0.7 USD left of 2.00).
+- Outputs: work/T001/packets/s003-packet.md, work/T001/step_results/s003-P.json
+- Arrow taken: "Required systems accepted" to C1
+
+## Step 4: C1 "World, Systems, Narrative and Assets: create" (did not finish)
+- Summary: placeholder T001-townsperson-01 has created_task 'T001-s004'; it must be T001
+- Outputs: work/T001/briefs/s004-asset-curator.md, work/T001/assets/townsperson/manifest.csv, work/T001/assets/townsperson/licenses.csv, work/T001/assets/townsperson/notes.md, work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.zip, work/T001/assets/townsperson/candidate_oga_tinyspaceman/tinyspaceman.png, work/T001/assets/townsperson/source_page/low-poly-spaceman.html, work/placeholders.csv
+- Arrow taken: (none)
+

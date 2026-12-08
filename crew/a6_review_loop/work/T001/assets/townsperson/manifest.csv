@@ -1,0 +1,2 @@
+asset_id,purpose,type,used_by,format,status
+T001-townsperson-01,townsperson model,3D character model (humanoid; voxel-style; bright saturated colours; sci-fi spaceman with three lightsabers in the preview),World Designer (placement); Software Engineer (integration),"OBJ + MTL + PNG inside tinyspaceman.zip (not converted to GLB or FBX)",placeholder
