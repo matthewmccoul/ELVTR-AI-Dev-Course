@@ -15,3 +15,10 @@ Written only by run_pipeline.py, from the user's own replies. Each entry is the 
 
 > Engage revise
 
+## 2026-12-08 10:28:35 UTC, after step 2: You approve the starting brief?
+- Choices offered: Revise recommendation; Approved brief; End this task here
+- Choice: Approved brief [engaged; NEXT sha256 a3366018ef9f]
+- The user's reply, word for word:
+
+> Engage approved brief
+
