@@ -7,7 +7,7 @@
   "started": "2026-12-08 08:48:19 UTC",
   "status": "open",
   "position": "C1",
-  "step": 4,
+  "step": 5,
   "budget_usd": 2.0,
   "proposed_budget_usd": 2.0,
   "decisions": [
@@ -42,6 +42,17 @@
     ],
     "choice": "Approved brief [engaged; NEXT sha256 c29947f12dbc]",
     "reply": "Engage brief"
+   },
+   {
+    "time": "2026-12-08 09:58:24 UTC",
+    "after_step": 4,
+    "question": "Box C1 did not finish",
+    "options": [
+     "Run this box again",
+     "End this task here"
+    ],
+    "choice": "Run this box again [engaged; NEXT sha256 6d484164d22d]",
+    "reply": "Engage run this box again"
    }
   ],
   "history": [
@@ -107,7 +118,9 @@
    }
   ],
   "flags": [],
-  "engaged_next": [],
+  "engaged_next": [
+   "pipeline_state/tasks/T001/next_engaged/s004-03-NEXT.md"
+  ],
   "send_back": null,
   "last_result": {
    "status": "done",
@@ -129,22 +142,7 @@
   },
   "auto_retries": {}
  },
- "pending": {
-  "kind": "blocked",
-  "box": "C1",
-  "question": "Box C1 did not finish",
-  "options": [
-   {
-    "text": "Run this box again",
-    "dst": "C1"
-   },
-   {
-    "text": "End this task here",
-    "dst": null
-   }
-  ],
-  "message": "Failure analyst: running in the background on the new failure-log entries #2 to #3. Its report will be at the top of your next message, and in work/T001/analysis/ when it is done. The question below does not wait for it.\n\nProducer: Step 4 of task T001 (box C1, \"World, Systems, Narrative and Assets: create\") did not finish.\n\nWhy:\n- placeholder T001-townsperson-01 has created_task 'T001-s004'; it must be T001\n\nReply with the exact words of your choice (neither choice is an arrow in the diagram):\n\n- Run this box again\n- End this task here"
- },
+ "pending": null,
  "past_tasks": [],
  "next_id": "T001|4|blocked|C1"
 }
