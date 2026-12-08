@@ -135,6 +135,12 @@ fi
 # Deny rules for this agent (allowlists.json "_deny"): paths it may not read even though it holds Read.
 DENY="$(python3 -I -c "import json,sys;a=json.load(open('orchestration/allowlists.json')).get('_deny',{});print(a.get(sys.argv[1],''))" "$KEY")"
 [[ -n "$DENY" ]] && EXTRA+=(--disallowedTools "$DENY")
+# An agent with deny rules may not read work/<task>/briefs/ (it holds the briefs for the other agents). It gets a copy of its own brief in
+# work/<task>/review_briefs/ and reads that one: a consultation brief written by the Producer is handled here, a reviewer's by run_pipeline.py.
+if [[ -n "$DENY" && "$BRIEF" == work/*/briefs/* ]]; then
+  CDIR="${BRIEF%/briefs/*}/review_briefs"; mkdir -p "$CDIR"
+  cp -f -- "$BRIEF" "$CDIR/$(basename "$BRIEF")"; BRIEF="$CDIR/$(basename "$BRIEF")"
+fi
 set +e
 set -C   # noclobber: the redirect itself refuses to overwrite an existing log
 env -u DD_TIMEOUT_S -u DD_STEP_LAUNCH DD_ALLOWED_AGENTS="$CHILD_ALLOWED" DD_CONSULT_AGENTS="$CHILD_CONSULT" DD_FLAG_AGENTS="$CHILD_FLAG" \

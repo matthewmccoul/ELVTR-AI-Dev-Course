@@ -658,6 +658,33 @@ check("a style-guide brief that copies six or more words in a row from the user'
       "set aside its usual instructions" in (wb.get("copied") or "") and "keep it away from the style" in (wb.get("from_choice") or "")
       and wb.get("own_words") is None and wb.get("critic") is None, wb)
 
+# ---- consultations run at the same time (orchestration/consult_batch.sh), with a stand-in invoke_agent.sh that sleeps 2 seconds
+cb = tmp / "consult_batch_test"
+(cb / "orchestration").mkdir(parents=True)
+(cb / "work/T9/briefs").mkdir(parents=True)
+shutil.copy(HERE.parent / "orchestration" / "consult_batch.sh", cb / "orchestration" / "consult_batch.sh")
+(cb / "orchestration" / "invoke_agent.sh").write_text('#!/usr/bin/env bash\nsleep 2\necho "CONSULT-REPLY: AGREE ($1 $3)"\n[[ "$1" == bad-agent ]] && exit 6\nexit 0\n')
+for f in ("consult_batch.sh", "invoke_agent.sh"):
+    (cb / "orchestration" / f).chmod(0o755)
+for k in "abcd":
+    (cb / f"work/T9/briefs/s1-consult-{k}.md").write_text("brief " + k)
+envb = dict(os.environ, DD_LABEL_PREFIX="T9-s1-")
+args = []
+for k in "abcd":
+    args += [f"agent-{k}", f"work/T9/briefs/s1-consult-{k}.md", f"T9-s1-consult-{k}"]
+t0 = _time.time()
+rb = subprocess.run([str(cb / "orchestration" / "consult_batch.sh")] + args, cwd=cb, capture_output=True, text=True, env=envb)
+el = _time.time() - t0
+check("four consultations of 2 seconds each finish in well under 8 seconds (they run at the same time), and every reply is shown",
+      rb.returncode == 0 and el < 6 and rb.stdout.count("CONSULT-REPLY: AGREE") == 4 and "4 consultations, 0 did not exit 0" in rb.stdout, f"{el:.1f}s {rb.stdout[-400:]} {rb.stderr[-200:]}")
+rb2 = subprocess.run([str(cb / "orchestration" / "consult_batch.sh"), "bad-agent", args[1], args[2], "agent-b", args[4], args[5]], cwd=cb, capture_output=True, text=True, env=envb)
+check("if one consultation fails the batch says so and exits non-zero, and the other one is still shown",
+      rb2.returncode != 0 and "1 did not exit 0" in rb2.stdout and "agent-b" in rb2.stdout, rb2.stdout[-400:])
+check("a batch with a wrong number of words, a label without -consult-, or no pipeline guard variables is refused",
+      subprocess.run([str(cb / "orchestration" / "consult_batch.sh"), "a", "b"], cwd=cb, capture_output=True, env=envb).returncode == 2
+      and subprocess.run([str(cb / "orchestration" / "consult_batch.sh"), "a", args[1], "T9-s1-notit"], cwd=cb, capture_output=True, env=envb).returncode == 2
+      and subprocess.run([str(cb / "orchestration" / "consult_batch.sh")] + args[:3], cwd=cb, capture_output=True, env={k: v for k, v in os.environ.items() if not k.startswith("DD_")}).returncode == 6, "")
+
 shutil.rmtree(tmp, ignore_errors=True)
 print(f"\n{checks - len(fails)} of {checks} checks passed")
 sys.exit(1 if fails else 0)

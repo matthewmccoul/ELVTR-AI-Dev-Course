@@ -1053,7 +1053,10 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
         L += [f"- Consultations: you may dispatch any of the other {n_others(c)} agents read-only to ask whether it sees a job (label `{prefix}consult-<short name>`, "
               f"for example `{prefix}consult-world-designer`). Form: `orchestration/invoke_agent.sh <agent-name> work/{tid}/briefs/{sid}-consult-<short name>.md "
               f"{prefix}consult-<short name> --staged`. It has read-only tools and a cost cap of {c.get('consult_cap_usd', 0.3):.2f} USD. Its reply ends with "
-              "CONSULT-REPLY: AGREE or DISAGREE and is printed in the command output."]
+              "CONSULT-REPLY: AGREE or DISAGREE and is printed in the command output. **Ask them all in one command so they run at the same time** "
+              f"(each alone takes seconds, so one at a time wastes minutes): `orchestration/consult_batch.sh <agent-name> work/{tid}/briefs/{sid}-consult-<short name>.md "
+              f"{prefix}consult-<short name> <next agent-name> <its brief> <its label> ...`, three words per consultation, up to 12 at once, the same guards as above. "
+              "Write every consultation brief first, then run that one command."]
     if box == c.get("analyst_box", "A"):
         L += [f"- This is the Analyst's box. Give the Analyst: the open high-cost flags below (the raw files, not pasted text), the roster record "
               f"`work/{tid}/roster.md` if it exists, this task's ledger (`agent_design/tests/run_ledger.csv`, rows whose label starts `{tid}-`), and the "
