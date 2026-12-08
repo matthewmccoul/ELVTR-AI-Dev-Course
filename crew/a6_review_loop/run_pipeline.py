@@ -1062,6 +1062,9 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
         L += [f"- This is the Analyst's box. Give the Analyst: the open high-cost flags below (the raw files, not pasted text), the roster record "
               f"`work/{tid}/roster.md` if it exists, this task's ledger (`agent_design/tests/run_ledger.csv`, rows whose label starts `{tid}-`), and the "
               "measured cost history and current prices in this brief."]
+    if box in (c["budget_proposed_in_box"], c.get("analyst_box", "A")):
+        L += ["- Writing for a person: put the decision and the reason first, then the detail. Do not state how much has been spent so far: "
+              "run_pipeline.py adds the exact figure from the ledger to the message, and two figures confuse the reader."]
     if box == c["budget_proposed_in_box"]:
         L += ["- Roster rule (the program checks your packet against the run ledger; contacting every agent is REQUIRED, not optional: if you skip it, or claim a consultation the ledger does not show, the packet is sent back automatically up to 3 times, and you need consult only the agents still missed): never drop an agent. The packet needs a `## Roster` section with one line for each of the "
               f"other {n_others(c)} agents: its name (for example 'Systems Designer'), then TASKED, CONSULTED or BENCHED, and a reason. If you see no job for an agent, consult it first (see "
@@ -1746,7 +1749,7 @@ def run_review_box(flow, st, box):
         ev = [rel(logp), exp[role], next(i["brief"] for i in req["reviews"] if i["role"] == role)]
         bad = None
         if rc != 0:
-            bad = ("timed out" if rc in (124, 137) else f"ended with exit code {rc}")
+            bad = ("timed out" if rc in (124, 137) else f"ended with exit code {rc} (log: {rel(logp)})")
         elif not rep.is_file() or not rep.read_text(encoding="utf-8").strip():
             bad = f"did not write its report {exp[role]}"
         elif rep.stat().st_mtime < started - 1:
@@ -1811,8 +1814,8 @@ def maybe_analyze(flow, st):
     effort, started by this program) and put its report with the message. With no new failures, skip it and say so."""
     c, t, p = flow.cfg, st["task"], st["pending"]
 
-    def note(x):   # at the top, so the question the user must answer stays last
-        p["message"] = x + "\n\n" + p["message"]
+    def note(x):   # under the question: the decision the user must make is the first thing they read
+        p["message"] = p["message"].rstrip("\n") + "\n\n" + x
     fa = c.get("failure_analyst")
     if not fa or not t or not p:
         return
@@ -1826,8 +1829,8 @@ def maybe_analyze(flow, st):
         analyze_core(flow, st, note, n, an, fa, tid)
         return
     ANALYZE_SPAWN.append(True)   # main() runs it right after this message is out
-    note(f"Failure analyst: working on the new failure-log entries #{an['last_count'] + 1} to #{n} while you read this. Its report will be at the top of your "
-         f"next message, and in work/{tid}/analysis/ when it is done. The question below does not wait for it.")
+    note(f"Failure analyst: working on the new failure-log entries #{an['last_count'] + 1} to #{n} while you read this. Its report will be under the question in your "
+         f"next message, and in work/{tid}/analysis/ when it is done. The question above does not wait for it.")
 
 
 def analyze_core(flow, st, note, n, an, fa, tid):
@@ -1889,10 +1892,10 @@ def analyze_core(flow, st, note, n, an, fa, tid):
     an["last_count"] = last_
     an["reports"].append(rel(report))
     text = report.read_text(encoding="utf-8")
-    note(f"Failure analyst report (covers failure-log entries #{first} to #{last_}): {rel(report)}\n"
-         + "----- failure analyst report -----\n" + text[:PACKET_SHOWN_CHARS // 3]
-         + (f"\n[... the report continues; open {rel(report)} for the rest]" if len(text) > PACKET_SHOWN_CHARS // 3 else "")
-         + "\n----- end of failure analyst report -----")
+    m = re.search(r"^## Summary\n(.*?)(?=^## |\Z)", text, re.S | re.M)   # the user reads the summary; the whole report is in the file
+    brief_text = (m.group(1).strip() if m else text[:1500].strip())
+    note(f"Failure analyst report on failure-log entries #{first} to #{last_}. Summary:\n{brief_text}\n"
+         f"Full report: {rel(report)}")
 
 
 # ---------------------------------------------------------------- questions for the user
@@ -1932,17 +1935,17 @@ def gate(flow, st, diamond, last_result):
         n_open = sum(1 for f in fl if f["status"] == "open")
         L.append(f"High-cost flags in this task: {n_open} open, {len(fl) - n_open} assessed" +
                  ("".join(f"; open: {f['label']} ({f['cost_usd']:.2f} USD)" for f in fl if f["status"] == "open")) + ".")
-    pk = (last_result or {}).get("packet")
-    if pk and (ROOT / pk).is_file():
-        text = (ROOT / pk).read_text(encoding="utf-8")
-        L += [f"Review packet: {pk}", "", "----- review packet -----", text[:PACKET_SHOWN_CHARS]]
-        if len(text) > PACKET_SHOWN_CHARS:
-            L.append(f"[... the packet continues; open {pk} for the rest]")
-        L += ["----- end of review packet -----"]
     L += ["", "Reply with the exact words of your choice (any capitals). You can add notes.", ""]
     for o in options:
         extra = " (not an arrow in the diagram: ends this task)" if o["dst"] is None else ""
         L.append(f"- {o['text']}{extra}")
+    pk = (last_result or {}).get("packet")
+    if pk and (ROOT / pk).is_file():   # the decision and its reason come first; the full packet is the detail underneath
+        text = (ROOT / pk).read_text(encoding="utf-8")
+        L += ["", f"The Producer's full review packet is below and in {pk}.", "", "----- review packet -----", text[:PACKET_SHOWN_CHARS]]
+        if len(text) > PACKET_SHOWN_CHARS:
+            L.append(f"[... the packet continues; open {pk} for the rest]")
+        L += ["----- end of review packet -----"]
     return {"kind": "gate", "diamond": diamond, "question": node["label"], "options": options,
             "message": "\n".join(L), "last_result": last_result}
 
@@ -1976,10 +1979,21 @@ def send_back_lines(flow, t, box):
     return L
 
 
+def plain_reason(r):
+    """A failure reason as a person reads it: a run refused by the program's own guard says why in words, not as an exit code."""
+    m = re.search(r"ended with exit code 6 \(log: ([^)]+)\)", r)
+    if m and (ROOT / m.group(1)).is_file():
+        first = (ROOT / m.group(1)).read_text(encoding="utf-8", errors="replace").strip().splitlines()[:1]
+        if first and first[0].startswith("pipeline guard: refused:"):
+            why = first[0].split("refused:", 1)[1].strip()
+            return r.replace(m.group(0), f"was refused by the program's own guard before it started: {why} (log: {m.group(1)})")
+    return r
+
+
 def blocked(flow, st, box, reasons):
     t = st["task"]
     L = [f"Producer: Step {t['step']} of task {t['id']} (box {box}, \"{flow.nodes[box]['label']}\") did not finish.", "",
-         "Why:"] + [f"- {r}" for r in reasons] + ([f"(This box was already sent back to the Producer automatically {t['auto_retries'][box]} times for the same reason.)"]
+         "Why:"] + [f"- {plain_reason(r)}" for r in reasons] + ([f"(This box was already sent back to the Producer automatically {t['auto_retries'][box]} times for the same reason.)"]
                                                     if (t.get("auto_retries") or {}).get(box) else []) + ["",
          "Reply with the exact words of your choice (neither choice is an arrow in the diagram):", "",
          "- Run this box again", f"- {END_TASK}"]
@@ -2285,8 +2299,8 @@ def main(argv):
             if st["pending"] is None:
                 advance(flow, st)
             an = ((st.get("task") or {}).get("analysis") or {})
-            if an.get("pending_note"):   # a background analysis finished since the last message: it goes at the top of this one
-                st["pending"]["message"] = an.pop("pending_note") + "\n\n" + st["pending"]["message"]
+            if an.get("pending_note"):   # an analysis finished since the last message: it goes under the question in this one
+                st["pending"]["message"] = st["pending"]["message"] + "\n\n" + an.pop("pending_note")
             write_next(flow, st)
             save_state(st)
             code = show(st["pending"]["message"])
