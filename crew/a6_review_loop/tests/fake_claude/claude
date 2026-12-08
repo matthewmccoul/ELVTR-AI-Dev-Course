@@ -5,6 +5,9 @@ a = sys.argv[1:]
 agent = a[a.index("--agent") + 1]
 prompt = a[-1]
 plan = json.load(open(os.environ["FAKE_PLAN"]))
+if "--disallowedTools" in a:   # an agent with deny rules: record which brief path its prompt tells it to read
+    _m = re.search(r"brief at (\S+\.md)", prompt)
+    open(os.environ["FAKE_LOG"], "a").write(f"prompt for {agent} names brief {_m.group(1) if _m else None}\n")
 MODEL_IDS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5"}
 ROLES = ["Systems Designer", "World Designer", "Narrative Designer", "UI/UX Designer", "Software Engineer", "AI Integration Engineer",
          "Asset Curator", "QA Tester", "Critic", "Style Guide Agent", "Development Systems Analyst"]

@@ -127,20 +127,21 @@ MODEL="$(python3 -I -c "import json,sys;m=json.load(open('orchestration/models.j
 TS="$(date -u +%Y%m%dT%H%M%SZ)"
 LOG="agent_design/tests/logs/${LABEL}__${TS}.json"
 [[ -e "$LOG" ]] && { echo "log exists, refusing overwrite: $LOG" >&2; flog guard-refusal "log exists, refusing overwrite: $LOG" "$LOG"; exit 3; }
+# Deny rules for this agent (allowlists.json "_deny"): paths it may not read even though it holds Read.
+DENY="$(python3 -I -c "import json,sys;a=json.load(open('orchestration/allowlists.json')).get('_deny',{});print(a.get(sys.argv[1],''))" "$KEY")"
+[[ -n "$DENY" ]] && EXTRA+=(--disallowedTools "$DENY")
+# An agent with deny rules may not read work/<task>/briefs/ (it holds the briefs for the other agents). It gets a copy of its own brief in
+# work/<task>/review_briefs/ and reads that one (the prompt below names the copy, never the original): a consultation brief written by the Producer is handled here, a reviewer's by run_pipeline.py.
+[[ -n "$DENY" && "$BRIEF" == "$PWD"/* ]] && BRIEF="${BRIEF#"$PWD"/}"   # an absolute path to a brief in this folder is the same brief
+if [[ -n "$DENY" && "$BRIEF" == work/*/briefs/* ]]; then
+  CDIR="${BRIEF%/briefs/*}/review_briefs"; mkdir -p "$CDIR"
+  cp -f -- "$BRIEF" "$CDIR/$(basename "$BRIEF")"; BRIEF="$CDIR/$(basename "$BRIEF")"
+fi
 PROMPT="You are running as agent '${AGENT}'. Task label: ${LABEL}. Read and execute the task brief at ${BRIEF}. Write outputs only to the paths the brief names, using each path exactly as written (relative to the current folder, never turned into an absolute path), then confirm every file exists with ls. You cannot ask the user anything and you cannot record user approvals. End with: STATUS (done|blocked|needs-revision), OUTPUTS (paths), ISSUES."
 if [[ "$MODE" == "consult" ]]; then
   PROMPT="You are being CONSULTED as agent '${AGENT}', not given a job. Read the consultation brief at ${BRIEF}. You have read-only tools; write no files. The Producer sees no job for you in this task and asks whether you disagree. Answer briefly and end with exactly one line: CONSULT-REPLY: AGREE (no job for me now) or CONSULT-REPLY: DISAGREE (job: <what you would do and why>)."
 fi
 [[ "$MODE" == "consult" ]] && ALLOW="Read Glob Grep"
-# Deny rules for this agent (allowlists.json "_deny"): paths it may not read even though it holds Read.
-DENY="$(python3 -I -c "import json,sys;a=json.load(open('orchestration/allowlists.json')).get('_deny',{});print(a.get(sys.argv[1],''))" "$KEY")"
-[[ -n "$DENY" ]] && EXTRA+=(--disallowedTools "$DENY")
-# An agent with deny rules may not read work/<task>/briefs/ (it holds the briefs for the other agents). It gets a copy of its own brief in
-# work/<task>/review_briefs/ and reads that one: a consultation brief written by the Producer is handled here, a reviewer's by run_pipeline.py.
-if [[ -n "$DENY" && "$BRIEF" == work/*/briefs/* ]]; then
-  CDIR="${BRIEF%/briefs/*}/review_briefs"; mkdir -p "$CDIR"
-  cp -f -- "$BRIEF" "$CDIR/$(basename "$BRIEF")"; BRIEF="$CDIR/$(basename "$BRIEF")"
-fi
 set +e
 set -C   # noclobber: the redirect itself refuses to overwrite an existing log
 env -u DD_TIMEOUT_S -u DD_STEP_LAUNCH DD_ALLOWED_AGENTS="$CHILD_ALLOWED" DD_CONSULT_AGENTS="$CHILD_CONSULT" DD_FLAG_AGENTS="$CHILD_FLAG" \

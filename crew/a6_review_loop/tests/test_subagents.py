@@ -93,6 +93,15 @@ SE, CODER, QA = "development-software-engineer", "development-coder", "developme
 batch3 = [{"make_briefs": [f"work/T9/briefs/piece-{i}.md" for i in (1, 2, 3)]},
           {"argv": ["orchestration/dispatch_batch.sh", "b1"] + [f"work/T9/briefs/piece-{i}.md" for i in (1, 2, 3)]}]
 
+# ---------------------------------------------------------------- reviewers read a copy of a consultation brief
+reset()
+plan({})
+STYLE = "development-style-guide"
+r = invoke(STYLE, "consult-style-guide", f"{STYLE}", DD_CONSULT_AGENTS=STYLE)
+_l = log()
+check("a consultation brief for an agent with deny rules is read from the copy in review_briefs/, which the prompt names (never the original in briefs/)",
+      r.returncode == 0 and f"prompt for {STYLE} names brief work/T9/review_briefs/" in _l and f"names brief work/T9/briefs/" not in _l, r.stderr + _l)
+
 # ---------------------------------------------------------------- the sub-agent rule
 plan({"specialist_runs": {SE: batch3}, "specialist_sleep": {CODER: 1.0}})
 r = invoke("development-software-engineer", "software-engineer", f"{SE} {CODER}")
