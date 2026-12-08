@@ -1,1 +1,13 @@
 # ELVTR-AI-Dev-Course
+
+## Crew folders (`crew/`)
+Each folder is a complete copy of the Delve Deeper content-pipeline crew. Old copies are kept as they were and are not updated.
+
+| Folder | What it is |
+|---|---|
+| `crew/a6_review_loop` | **The current crew.** `crew/a6` with the review-loop work merged in: the goal-oriented Software Engineer with Haiku coders, plus the review box (Critic and Style Guide Agent), the failure log and the failure analyst. Its tests have not been run since the merge. |
+| `crew/a6` | The goal-oriented Software Engineer with Haiku coders, without the review-loop work. Holds the paused Assignment 6 run data. |
+| `crew/review_loop` | The review-loop work (review box, failure log, failure analyst, Style Guide Agent) on the older Nov 12 crew: no goal-oriented Software Engineer, no coders. |
+| `crew/current` | The Nov 12 crew, with the earlier Assignment 5 and 6 drafts and the cost ledger. |
+
+`assignment_6/` holds the Assignment 6 (Style Guide Agent) files: the style guide, its references and the agent's role file. `crew/a6_review_loop/work/inputs/` and `crew/review_loop/work/inputs/` hold copies of the same guide and references.

@@ -235,7 +235,11 @@
     "Mechanics problem or new design needed",
     "Content revision",
     "Revise",
-    "Revise recommendation"
+    "Revise recommendation",
+    "Proposal denied",
+    "Rework within the approved proposal",
+    "New proposal needed",
+    "Rework through the Software Engineer"
   ],
   "carry_failures_boxes": [
     "C1"
