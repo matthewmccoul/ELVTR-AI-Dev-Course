@@ -1,6 +1,8 @@
 # Fork: the goal-oriented Software Engineer with Haiku coders
 
-This fork changes how a software task runs. The Nov 12 crew (unchanged) is in `delve_deeper_crew_current/`. Nothing here has been run with real models; see "What is verified".
+> **Merged crew.** This folder is `crew/a6` with the review-loop work from `crew/review_loop` merged in (the review box with the Critic and the Style Guide Agent, the failure log, the failure analyst, carried-forward findings, the style references). This file describes the `crew/a6` half as it was written; `README.md` describes the review-loop half. The test results below are for `crew/a6` before the merge. The merged folder's tests have not been run. The statement below that nothing had run with real models was true when it was written; the Software Engineer and the Haiku coders later ran with real models in two Pong trial runs (1 to 4 December, scratch copies, scrapped by you), and nothing in this file rests on those runs.
+
+This fork changes how a software task runs. The Nov 12 crew (unchanged) is in `crew/current/` (it was `delve_deeper_crew_current/` when this was written). As written, nothing here had been run with real models; see the note above and "What is verified".
 
 ## The workflow, as requested, and where each part lives
 | Step you described | What happens in the fork |
