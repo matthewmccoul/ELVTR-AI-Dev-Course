@@ -79,14 +79,9 @@ Combat is real-time and timer-driven (GDD); numeric timings are TBD in the GDD, 
 | Monsters (three types) | Voice profiles and negotiation lines are written by the Narrative Designer (GDD); style rules N1 to N6 apply in the meantime. |
 
 ## 7. Information rules (I)
-What the player is allowed to see, read or learn. "Hidden information is the point" (GDD). These apply to UI, dialogue, descriptions and assets alike. First draft; to be reviewed.
-- **I1 (HARD):** enemy HP and mana are never shown (GDD).
-- **I2 (HARD):** no relationship numbers, bars or meters for gods, NPCs or the faction; relationships show through demeanor and dialogue only (GDD rejected explicit displays).
-- **I3 (HARD):** lines never state the exact relationship score or stage, and never reveal hidden mechanics (GDD).
-- I4: hidden features (traps, secret doors, hidden loot) are concealed until found by searching or magic; nothing in the candidate (art, text, markers) gives them away beforehand (GDD).
-- I5: the seer's information is approximate ("give or take"), never exact coordinates or exact standings (GDD).
-- I6: a god's influence appears only as an authored effect (loot, stat or check modifiers, placed enemies or items) or through NPC dialogue; content never shows a god's reasoning or an invented power (GDD: authored options within authored limits).
-- I7: the message log records events and outcomes the player has seen, and never hidden values.
+What the player is allowed to see, read or learn. "Hidden information is the point" (GDD). These apply to UI, dialogue, descriptions and assets alike.
+
+The rules themselves are in the reference file `work/inputs/references/information_rules.md` (tagged 7 in section 8). That file is part of this guide: its rule IDs (I1 to I7), its HARD marks and the permanence of its IDs work exactly as if the rules were written here, and every one of them is checked and scored. Read it whenever you check this section.
 
 ## 8. Approved references (grows over time)
 Real examples that the Style Guide Agent compares new content with, besides the rules above. Until a row exists, it scores against the rules and the identity paragraph only. Types: UI, dialogue, asset, and narrative (tone and voice examples).
@@ -112,6 +107,7 @@ Two kinds of rows, told apart by the Source column:
 | 2026-12-08 | seed | work/inputs/references/typography_description.md | Typography description: what the type references show, in words | seed | 2 |
 | 2026-12-08 | seed | work/inputs/references/ui_description.md | UI description: what the UI screenshots show, in words | seed | 3 |
 | 2026-12-08 | seed | work/inputs/references/materials_description.md | Materials, textures and environment description: what the image references show, in words | seed | 4 |
+| 2026-12-08 | seed | work/inputs/references/information_rules.md | Information rules I1 to I7: what the player may see, read or learn (rules text, moved out of section 7) | seed | 7 |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
