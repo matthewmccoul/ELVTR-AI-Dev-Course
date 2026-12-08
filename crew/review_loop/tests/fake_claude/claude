@@ -73,6 +73,8 @@ def review_phase():
             bp = pathlib.Path(v["brief"]); bp.parent.mkdir(parents=True, exist_ok=True)
             if attempt == 0 or mode == "bad_brief":
                 body = f"brief for {role} task {data['task']} output {v['output']} accept criteria, stop limit " + " ".join(prev)
+                if role == "development-style-guide":
+                    body += " work/inputs/style_guide.md"
                 if mode == "bad_brief" and role == "development-style-guide":
                     body = "brief with nothing needed"
                 bp.write_text(body)

@@ -125,6 +125,9 @@
             "reject"
           ],
           "verify_quotes": false,
+          "brief_must_name": [
+            "work/inputs/style_guide.md"
+          ],
           "what": "scores the new content against work/inputs/style_guide.md with reasons and a verdict",
           "reads": [
             "work/inputs/style_guide.md"
