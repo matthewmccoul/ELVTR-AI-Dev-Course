@@ -26,4 +26,4 @@ No task budget is approved yet. Spent so far: 0.53 USD.
 
 ## Your notes for this action
 
-(none yet)
+- Packet decision 3 (townsperson text from the Narrative Designer): yes.
