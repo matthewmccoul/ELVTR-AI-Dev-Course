@@ -1,0 +1,10 @@
+[T001-analysis01-failure-analyst] agent=development-failure-analyst exit=0 error=False turns=38 cost_usd=0.30404186000000005 staged=True permission_denials=0
+STATUS: done
+OUTPUTS: work/T001/analysis/failure_report_01.md
+ISSUES:
+- Entry #1 is confirmed by the run logs. The Critic and Style Guide consultations were each refused a read of their brief, and both replied "AGREE (no job for me now)" without seeing the plan.
+- Cause, from code: `orchestration/invoke_agent.sh` builds the prompt with the original `work/T001/briefs/` path (lines 130–133), and only afterwards (lines 138–143) makes the `review_briefs/` copy that the reviewers are allowed to read. The prompt never names the copy. The refusals cost $0.21, about 24% of step 1's recorded spend.
+- The program did not flag it: refusals are counted in a log line but never become failure entries.
+- The report gives five fixes, ranked. Fix 1 is the invoke_agent.sh reorder. Fix 4 changes a privacy control, so it is the user's decision.
+- Every fix's effect is marked untested. I did not run the real harness or the tests, and the prompt text is inferred from code order.
+- I had no shell, so I could not run `ls`. I confirmed the report with Glob. The Write call accepted the relative path.
