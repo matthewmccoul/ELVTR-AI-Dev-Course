@@ -123,6 +123,7 @@ CAP="${DD_MAX_BUDGET_USD:-}"
 [[ "$MODE" == "consult" ]] && CAP="${DD_CONSULT_BUDGET_USD:-0.30}"   # a consultation is a few questions, not a job
 [[ -n "$CAP" ]] && EXTRA+=(--max-budget-usd "$CAP")
 MODEL="$(python3 -I -c "import json,sys;m=json.load(open('orchestration/models.json'));print(m.get(sys.argv[1], m['_default']))" "$AGENT")"
+[[ "$MODE" == "consult" ]] && MODEL="haiku"   # a consultation is one short, read-only question: always the cheap model, whatever the agent normally runs on
 
 TS="$(date -u +%Y%m%dT%H%M%SZ)"
 LOG="agent_design/tests/logs/${LABEL}__${TS}.json"

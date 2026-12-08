@@ -915,7 +915,7 @@ def check_models(c, prefix, reasons):
             continue
         if not isinstance(mu, dict) or not mu:
             continue
-        want = model_alias(r["agent"])
+        want = "haiku" if "-consult-" in r["label"] else model_alias(r["agent"])   # consultations always run on haiku (invoke_agent.sh)
         if not any(want in k.lower() for k in mu):
             reasons.append(f"run {r['label']} ({r['agent']}) is set to {want} in orchestration/models.json but ran on {', '.join(mu)}")
 

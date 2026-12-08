@@ -102,6 +102,15 @@ _l = log()
 check("a consultation brief for an agent with deny rules is read from the copy in review_briefs/, which the prompt names (never the original in briefs/)",
       r.returncode == 0 and f"prompt for {STYLE} names brief work/T9/review_briefs/" in _l and f"names brief work/T9/briefs/" not in _l, r.stderr + _l)
 
+# ---------------------------------------------------------------- consultations always run on Haiku
+reset()
+plan({})
+r = invoke(QA, "consult-qa", SE, DD_CONSULT_AGENTS=QA)
+r2 = invoke(SE, "work-se", SE)
+_l = log()
+check("a consultation runs on haiku even for an agent that normally runs on sonnet; the same agent's normal job still runs on sonnet",
+      f"ran {QA} with model haiku as a consultation" in _l and f"ran {SE} with model sonnet" in _l, r.stderr + _l)
+
 # ---------------------------------------------------------------- the sub-agent rule
 plan({"specialist_runs": {SE: batch3}, "specialist_sleep": {CODER: 1.0}})
 r = invoke("development-software-engineer", "software-engineer", f"{SE} {CODER}")
