@@ -109,6 +109,9 @@ Two kinds of rows, told apart by the Source column:
 | 2026-12-07 | seed | work/inputs/references/mordor_top20_visual_effects.md | Mordor 1.1 shareware help file: top 20 visual spell effect descriptions | seed | 5, 6 |
 | 2026-12-08 | seed | work/inputs/references/dnd35_top20_vivid_spells.md | D&D 3.5 SRD: top 20 vivid spell descriptions | seed | 5, 6 |
 | 2026-12-08 | seed | work/inputs/references/split_palette.md | Split palette: drab dungeon, vivid contents (hex codes and reasoning, measured from the other palette references) | seed | 1 |
+| 2026-12-08 | seed | work/inputs/references/typography_description.md | Typography description: what the type references show, in words | seed | 2 |
+| 2026-12-08 | seed | work/inputs/references/ui_description.md | UI description: what the UI screenshots show, in words | seed | 3 |
+| 2026-12-08 | seed | work/inputs/references/materials_description.md | Materials, textures and environment description: what the image references show, in words | seed | 4 |
 
 ## 9. Scoring and verdicts
 The Style Guide Agent scores with these values; how a score is worked out is in its role file. The weights and the threshold are Producer decisions, revisable by the user at any time.
