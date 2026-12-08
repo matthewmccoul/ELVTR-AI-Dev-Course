@@ -1,0 +1,9 @@
+{
+ "status": "done",
+ "summary": "Proposed starting task T001: one townsperson model sourced by the Asset Curator, then Critic and Style Guide review, then packet. Your instruction for the Asset Curator will go only into its brief. Eight consultations (all AGREE) benched eight roles; Asset Curator, Critic and Style Guide Agent are tasked. Budget 1.25 USD, one revision round.",
+ "outputs": ["work/T001/packets/s001-packet.md", "work/T001/step_results/s001-P0.json", "work/T001/briefs/s001-consult-generic.md"],
+ "questions_for_user": ["Approve the brief, the 1.25 USD budget and the one-round revision bound?", "May the Asset Curator download a free-licence model file into work/, or present a link only?"],
+ "failures": [],
+ "packet": "work/T001/packets/s001-packet.md",
+ "budget_usd": 1.25
+}
