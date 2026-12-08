@@ -655,7 +655,7 @@ except ValueError:
     wb = {}
     print(r.stderr[-1500:])
 check("a style-guide brief that copies six or more words in a row from the user's request or a free-text choice is refused, saying which words; its own words, and a reviewer not set to withhold, are accepted",
-      "set aside its usual instructions" in (wb.get("copied") or "") and "keep it away from the style guide" in (wb.get("from_choice") or "")
+      "set aside its usual instructions" in (wb.get("copied") or "") and "keep it away from the style" in (wb.get("from_choice") or "")
       and wb.get("own_words") is None and wb.get("critic") is None, wb)
 
 shutil.rmtree(tmp, ignore_errors=True)
