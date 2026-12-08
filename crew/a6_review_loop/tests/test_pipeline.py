@@ -350,7 +350,7 @@ check("the Producer's brief carries the team, tools, build-tool advice, inputs, 
       "## The team you coordinate" in br and "Build tools: the Software Engineer and QA may run g++" in br and "engine-neutral C++ core" in br
       and "run_check.sh <program>" in br and "## Data the user has supplied" in br and "Source: Anthropic pricing page" in br
       and "## Measured cost history" in br and "Consultations: you may dispatch any of the other eleven agents read-only" in br and "Roster rule" in br
-      and "QA on its own row" in br and "Mordor-Original-Manual.pdf" in br and "Mordor-Recovered-Community-Archive.zip" in br, br[-3000:])
+      and "QA on its own row" in br and "Mordor-Original-Manual.pdf" not in br and "Mordor-Recovered-Community-Archive.zip" not in br, br[-3000:])
 
 
 # ======================================================================= review box, failure log, failure analyst, carry-forward

@@ -455,8 +455,6 @@ def team_lines(c):
                  "user's machine can build and play. Label core results EXECUTED here and the Unreal layer NOT RUN until the user's machine runs it.")
     if "run_check.sh" in tools_seen:
         L.append("- `orchestration/run_check.sh <program> [args]` runs one check and prints EXIT=<code>. Agents may not chain commands with ; && | or redirects.")
-    if not shutil.which("dotnet"):
-        L.append("- .NET is not installed here, so a runnable reference that needs .NET (the mordor research's headless reference needs .NET 8) cannot be run unless it is installed.")
     subs = c.get("subagent_roles", [])
     if subs:
         L.append("- Sub-agent role(s) " + ", ".join(subs) + " are not on the roster: only the Software Engineer starts them, up to "
@@ -509,15 +507,12 @@ def inputs_lines():
     L = ["## Data the user has supplied (`work/inputs/`)"]
     files = sorted(p for p in d.rglob("*") if p.is_file()) if d.is_dir() else []
     if not files:
-        L.append("- Nothing yet. If the task needs the user's data (for example the mordor combat research in their Google Drive), no agent can "
+        L.append("- Nothing yet. If the task needs the user's data (for example files in their Google Drive), no agent can "
                  "fetch it: say so in your packet. The chat session copies named data into `work/inputs/` once the user approves the copy.")
     else:
         L += [f"- `{rel(p)}` ({p.stat().st_size:,} bytes)" for p in files[:60]]
         if len(files) > 60:
             L.append(f"- ... and {len(files) - 60} more files")
-    g = ROOT / "orchestration" / "known_gaps.md"
-    if g.is_file():
-        L += ["", g.read_text(encoding="utf-8").rstrip("\n")]
     return L + [""]
 
 

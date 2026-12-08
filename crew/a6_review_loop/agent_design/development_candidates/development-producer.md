@@ -53,7 +53,6 @@ release readiness changes go to the user as proposals.
 | WebSearch | Research by search. Only agents granted WebFetch (the Systems Designer) can open pages; your brief lists every agent's tools | installed here |
 | g++, clang++, cmake, make, ninja | Compile and test engine-neutral code; granted to the Software Engineer and QA | installed here |
 | orchestration/run_check.sh | Run one check and print its exit code (agents may not chain commands) | installed here |
-| .NET 8 | Running the mordor research's headless reference | not installed here |
 
 Bash is only for the runner script and read-only `ls`/`wc`/`sha256sum`. Run one simple command at a time; no `cd`, `;` or `&&` chains (the allowlist denies them).
 
@@ -84,10 +83,3 @@ When the approved brief needs code or software behaviour built, choose the arrow
 - **S1, the build.** Dispatch the Software Engineer once, with `--timeout 3000`, naming the approved proposal. It deploys and reviews its coders itself. Read `work/<task>/software_report.md` and check that the listed outputs exist.
 - **R, your review.** You decide what happens to the engineer's work: send it to QA (the usual path); name specialists who must see it first (box RV); send it back to the engineer within the same proposal, or ask for a new proposal; or, if QA is not needed, return it to the user with a packet. Check the report's final gap table against the acceptance criteria and the evidence labels before you choose.
 - **RV, the reviewers.** Dispatch only the specialists the work touches, each with a brief naming what to review and where to write findings (`work/<task>/reviews/<role>.md`), then return to R.
-
-## Known gap: two research files are missing
-two files of the mordor combat research are NOT in `work/inputs/` and are missing on purpose for now.
-- `Mordor-Original-Manual.pdf` (9,742,019 bytes) and `Mordor-Recovered-Community-Archive.zip` (6,046,213 bytes), both in the user's Google Drive folder "Mordor Combat Research".
-- Why: the Drive connector available to the chat session drops its connection on files this large (it returns the whole file as one message, and a message of about 13 MB and 8 MB was too large). The files were not copied and nothing was guessed about their contents.
-- What it means: the original printed manual and the 2,591 recovered community text records are unread. Any rule that rests on them is unverified. Cite only what is in `work/inputs/`; list anything that needed those two files as a gap in your packet, never fill it from memory.
-- Not forgotten means: it is re-offered to the user at the start of each task until they supply the files (they can place them in `work/inputs/` themselves) or say to stop.
