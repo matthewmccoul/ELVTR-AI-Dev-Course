@@ -413,22 +413,22 @@ m2 = b.reply("Reviews pass")
 check("the user can pick 'Reviews pass' at the cap, and the next report analyses only what is new",
       "You accept content?" in m2 and ("Failure analyst: skipped" in m2 or "Failure analyst report" in m2), m2[:300])
 
-# ---- the failure analyst in the background: the message comes first, the report at the top of the next one
+# ---- the failure analyst works after the message is out, in the same run: the message comes first, the report at the top of the next one
 def at_cr_bg(name, cr):
     b = Box(name, extra_env={"DD_ANALYZE_INLINE": ""}); b.run(); b.reply("a test request")
     b.plan({**CR_START, "CR": cr})
     return b, b.reply("Approved brief")
 b, m = at_cr_bg("rv_bg", STYLE_REVISE)
 st = b.state()["task"]
-check("with the analyst in the background, the message comes at once, says the analyst is running and does not carry a report; the question is still last",
-      "Failure analyst: running in the background" in m and "Failure analyst report" not in m
+check("the message is written first and says the analyst is working; it does not carry the report, and the question is still last",
+      "Failure analyst: working on the new failure-log entries" in m and "Failure analyst report" not in m
       and m.rstrip().endswith("- End this task here (not an arrow in the diagram: ends this task)"), m[:500])
-for _ in range(120):   # the detached analyst takes the lock; wait for it to finish
+for _ in range(120):   # the run has ended by now; this only guards against a slow file system
     lk = b.T / "pipeline_state" / "run.lock"
     if (b.T / "work/T001/analysis/failure_report_01.md").is_file() and not lk.exists():
         break
     _time.sleep(0.5)
-check("the background analyst finished on its own: its report is a file, and it ran on Haiku at max effort",
+check("the analyst finished within that same run: its report is a file, and it ran on Haiku at max effort",
       (b.T / "work/T001/analysis/failure_report_01.md").is_file() and "ran development-failure-analyst with model haiku cap 1.00 effort max" in b.log(), b.log()[-300:])
 m2 = b.reply("Reviews pass")
 check("the next message carries the analyst's report at the top, and the next question is still last",

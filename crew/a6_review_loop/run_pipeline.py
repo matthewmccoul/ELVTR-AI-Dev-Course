@@ -38,7 +38,7 @@ INVOKE = ROOT / "orchestration" / "invoke_agent.sh"
 ROLES_DIR = ROOT / "agent_design" / "development_candidates"
 END_TASK = "End this task here"
 NEXT_FILE = ROOT / "NEXT.md"   # the one file that holds the next action; editable in conversation, binding only when the user replies "engage"
-ANALYZE_SPAWN = []   # set when a failure analysis is due: main() starts it in the background once this run has reported
+ANALYZE_SPAWN = []   # set when a failure analysis is due: main() runs it right after the message is out, in the same run
 PACKET_SHOWN_CHARS = 20000
 
 
@@ -251,29 +251,16 @@ def save_state(st):
 
 
 class Lock:
-    """One run_pipeline.py at a time. The background failure analyst (mode "analyze") holds it while it works; a run that starts
-    meanwhile waits for it (up to the analyst's time limit) instead of refusing."""
-    def __init__(self, mode=""):
-        self.mode = mode
-
     def __enter__(self):
         STATE_DIR.mkdir(parents=True, exist_ok=True)
-        waited = 0
-        while LOCK_FILE.exists():
+        if LOCK_FILE.exists():
             try:
-                parts = LOCK_FILE.read_text().split()
-                pid = int(parts[0])
+                pid = int(LOCK_FILE.read_text().strip())
                 os.kill(pid, 0)
-            except (ValueError, IndexError, ProcessLookupError, PermissionError):
-                break
-            if len(parts) > 1 and parts[1] == "analyze" and not self.mode and waited < 1100:
-                if waited == 0:
-                    print(f"[{now()}] the failure analyst is still working in the background; waiting for it to finish", flush=True)
-                time.sleep(2)
-                waited += 2
-                continue
-            raise Stop(f"run_pipeline.py is already running (process {pid}). Wait for it to finish.")
-        LOCK_FILE.write_text(f"{os.getpid()} {self.mode}".strip())
+                raise Stop(f"run_pipeline.py is already running (process {pid}). Wait for it to finish.")
+            except (ValueError, ProcessLookupError, PermissionError):
+                pass
+        LOCK_FILE.write_text(str(os.getpid()))
         return self
 
     def __exit__(self, *exc):
@@ -831,8 +818,8 @@ def check_placeholders(c, t, before, after):
                 R.append(f"placeholder {a} names a file that does not exist: {r['file']!r}")
             if not r["why_placeholder"] or not r["needed_for_final"]:
                 R.append(f"placeholder {a} needs why_placeholder and needed_for_final")
-            if r["created_task"] != t["id"]:
-                R.append(f"placeholder {a} has created_task {r['created_task']!r}; it must be {t['id']}")
+            if r["created_task"] != t["id"] and not re.fullmatch(re.escape(t["id"]) + r"-s\d+", r["created_task"]):   # the task ID, or a step label that starts with it
+                R.append(f"placeholder {a} has created_task {r['created_task']!r}; it must be {t['id']} (or a step label such as {t['id']}-s004)")
             continue
         o = olds[a]
         if r == o:
@@ -1838,8 +1825,8 @@ def maybe_analyze(flow, st):
     if os.environ.get("DD_ANALYZE_INLINE"):   # the tests: run it here, as it always did
         analyze_core(flow, st, note, n, an, fa, tid)
         return
-    ANALYZE_SPAWN.append(True)   # main() starts it in the background after this run has reported
-    note(f"Failure analyst: running in the background on the new failure-log entries #{an['last_count'] + 1} to #{n}. Its report will be at the top of your "
+    ANALYZE_SPAWN.append(True)   # main() runs it right after this message is out
+    note(f"Failure analyst: working on the new failure-log entries #{an['last_count'] + 1} to #{n} while you read this. Its report will be at the top of your "
          f"next message, and in work/{tid}/analysis/ when it is done. The question below does not wait for it.")
 
 
@@ -2265,7 +2252,7 @@ def show(text, code=0):
     text = text.rstrip("\n") + ph_note()
     write_atomic(MESSAGE_FILE, text.rstrip("\n") + "\n")
     print("=" * 20 + " message for the user (pipeline_state/message_for_user.md) " + "=" * 20)
-    print(text)
+    print(text, flush=True)
     return code
 
 
@@ -2278,24 +2265,6 @@ def main(argv):
         if argv[1:2] == ["--check"]:
             print(f"OK: {len(flow.nodes)} places and {len(flow.arrows)} arrows read from {flow.cfg['diagram']}; "
                   "pipeline.json matches; Python, PyYAML, claude and timeout found.")
-            return 0
-        if argv[1:2] == ["--analyze"]:   # the background failure analyst, started by an earlier run after it had reported
-            with Lock("analyze"):
-                st = load_state()
-                t = st.get("task")
-                fa = flow.cfg.get("failure_analyst")
-                if not t or not fa:
-                    return 0
-                tid = t["id"]
-                n = failure_log.count(tid)
-                an = t.setdefault("analysis", {"last_count": 0, "attempts": 0, "reports": []})
-                if n <= an["last_count"]:
-                    return 0
-
-                def later(x):   # shown at the top of the user's next message
-                    an["pending_note"] = (an.get("pending_note", "") + "\n\n" if an.get("pending_note") else "") + x
-                analyze_core(flow, st, later, n, an, fa, tid)
-                save_state(st)
             return 0
         code = 0
         with Lock():
@@ -2321,12 +2290,15 @@ def main(argv):
             write_next(flow, st)
             save_state(st)
             code = show(st["pending"]["message"])
-        if ANALYZE_SPAWN:   # after the lock is released: the analyst takes it, and the next run waits for it if the user answers sooner
-            logp = STATE_DIR / "tasks" / st["task"]["id"] / "step_logs" / "analysis-background.txt"
-            logp.parent.mkdir(parents=True, exist_ok=True)
-            with logp.open("a", encoding="utf-8") as lf:
-                subprocess.Popen([sys.executable, str(ROOT / "run_pipeline.py"), "--analyze"], cwd=ROOT, stdout=lf, stderr=subprocess.STDOUT,
-                                 stdin=subprocess.DEVNULL, start_new_session=True)
+            if ANALYZE_SPAWN:   # the message is already out (written and printed). The failure analyst works now, in this same run, so nothing is detached
+                t = st["task"]                                          # and the chat session can show the message while the analyst works.
+                fa, tid = flow.cfg["failure_analyst"], t["id"]
+                an = t["analysis"]
+
+                def later(x):   # shown at the top of the user's next message
+                    an["pending_note"] = (an["pending_note"] + "\n\n" if an.get("pending_note") else "") + x
+                analyze_core(flow, st, later, failure_log.count(tid), an, fa, tid)
+                save_state(st)
         return code
     except Stop as e:
         return show(f"Producer: The pipeline stopped before doing anything more, because of a problem with its setup:\n\n{e}", 2)
