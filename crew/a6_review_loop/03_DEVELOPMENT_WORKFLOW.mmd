@@ -1,0 +1,69 @@
+flowchart TD
+    G["GDD and current project state"] --> P0["Producer: recommend starting task, scope and budget"]
+    P0 --> H0{"You approve the starting brief?"}
+    H0 -->|Revise recommendation| P0
+    H0 -->|Approved brief| P["Producer: route and coordinate"]
+
+    subgraph D["1. Mechanics design and tweaking"]
+        D1["Systems Designer: research, propose and revise"]
+        D2["Relevant specialists and QA: review"]
+        D3{"You approve design or experiment?"}
+        D1 -->|Sources, rules and alternatives| D2
+        D2 -->|Recommendation and test criteria| D3
+        D3 -->|Revise| D1
+    end
+
+    subgraph I["2. Implementation"]
+        I1["Software and AI Integration: implement as needed"]
+        I2["QA tests and your playtest"]
+        I3{"Feature accepted?"}
+        I1 -->|Working candidate| I2
+        I2 -->|Evidence and behavior| I3
+        I3 -->|Bug or implementation revision| I1
+        S0["Software Engineer: scan the GDD against the code, score the gaps, propose"]
+        S1["Software Engineer: split the work, deploy up to 4 Haiku coders at a time, review, finish"]
+        R["Producer: review the Software Engineer's work and decide what happens next"]
+        RV["Reviewers the Producer picks: review the software work"]
+        S0 -->|Proposal approved| S1
+        S0 -->|Proposal denied| S0
+        S1 -->|Work ready for Producer review| R
+        R -->|Rework within the approved proposal| S1
+        R -->|New proposal needed| S0
+        R -->|Reviewers needed first| RV
+        RV -->|Reviews done| R
+        R -->|Send to QA| I2
+        R -->|Return to the user| I3
+    end
+
+    subgraph C["3. Content generation"]
+        C1["World, Systems, Narrative and Assets: create"]
+        C2["World and Software: assemble; QA: test"]
+        C3{"You accept content?"}
+        CR["Critic and Style Guide Agent: check new content"]
+        C1 -->|Compatible content package| CR
+        CR -->|Reviews pass| C2
+        CR -->|A review found problems| C1
+        C2 -->|Playable result and evidence| C3
+        C3 -->|Content revision| C1
+    end
+
+    P -->|Rules unresolved| D1
+    P -->|Approved capability needs building| I1
+    P -->|Required systems accepted| C1
+    P -->|Interface work needed| U["UI/UX Designer: controls and feedback"]
+    P -->|Software task for the Software Engineer| S0
+    I1 -->|Software task for the Software Engineer| S0
+    I3 -->|Rework through the Software Engineer| S0
+    U -->|Requirements and review| D2
+    U -->|Interface specifications| S0
+    U -->|Content presentation| C2
+    D3 -->|Approved specification| S0
+    I3 -->|Rule problem or experimental findings| D1
+    I3 -->|Accepted capabilities and formats| C1
+    C3 -->|Implementation defect| I1
+    C3 -->|Mechanics problem or new design needed| D1
+    C3 -->|Accepted package| K["Versioned game and content catalogue"]
+    K -->|Next task within approved scope| P
+    K -->|New goal or changed boundaries| P0
+    P -. Results, costs and recurring failures .-> A["Development Systems Analyst"]
+    A -. Process recommendations .-> P
