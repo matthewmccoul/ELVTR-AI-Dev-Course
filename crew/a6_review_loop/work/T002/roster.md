@@ -2,21 +2,21 @@
 Written by run_pipeline.py from the Producer's packet roster and the run ledger, for the Development Systems Analyst.
 
 ## Tasked without a consultation
-- Critic: Critic: TASKED. Checks the candidate's description against GDD and lore.
+- Critic: Critic: TASKED. Checks the candidate's record and the text against the GDD and lore.
 - Asset Curator: Asset Curator: TASKED. Sources and records the model.
 - Style Guide: Style Guide Agent: TASKED. Scores the candidate against the style guide (neutral brief).
 
 ## In question (consulted), then tasked
+- Narrative Designer: Narrative Designer: CONSULTED (then tasked). Your note asks for townsperson text.
 
 ## In question (consulted), then benched
 - QA Tester: QA Tester: CONSULTED (then benched). No gameplay or runtime AI to test; optional static record check only.
 - Development Systems Analyst: Development Systems Analyst: CONSULTED (then benched). Called only on a cost flag or repeated failure.
-- Systems Designer: Systems Designer: CONSULTED (then benched). No rules or numbers in a model-only task.
+- Systems Designer: Systems Designer: CONSULTED (then benched). No rules or numbers in this task.
 - World Designer: World Designer: CONSULTED (then benched). No placement of the townsperson is in scope.
-- Narrative Designer: Narrative Designer: CONSULTED (then benched). It disagreed and offered a name/description/idle line; I bench it because the request is for a model only. Say if you want text.
 - UI/UX Designer: UI/UX Designer: CONSULTED (then benched). No interface in scope.
 - Software Engineer: Software Engineer: CONSULTED (then benched). Unreal import is a later task; its record-field suggestion is adopted.
-- AI Integration Engineer: AI Integration Engineer: CONSULTED (then benched). Townsperson is not one of the seven assessors.
+- AI Integration Engineer: AI Integration Engineer: CONSULTED (then benched). A townsperson is not one of the seven assessors.
 
 ## Consulted, no decision recorded
 

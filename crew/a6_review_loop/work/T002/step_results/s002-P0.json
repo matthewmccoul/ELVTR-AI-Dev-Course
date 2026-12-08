@@ -1,0 +1,9 @@
+{
+ "status": "done",
+ "summary": "Revised the starting brief for T002 (townsperson). Per the user's note, townsperson text from the Narrative Designer is now included (TASKED). Private instruction stays with the Asset Curator only. Budget table updated with both Haiku tiers and QA on its own row; proposed task budget 1.50 USD. Roster has all eleven agents.",
+ "outputs": ["work/T002/packets/s002-packet.md", "work/T002/step_results/s002-P0.json"],
+ "questions_for_user": ["Approve the 1.50 USD task budget, or name another?"],
+ "failures": [],
+ "packet": "work/T002/packets/s002-packet.md",
+ "budget_usd": 1.5
+}

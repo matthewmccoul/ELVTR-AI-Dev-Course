@@ -1,0 +1,19 @@
+[T002-s002-producer] agent=development-producer exit=0 error=False turns=9 cost_usd=0.2000827 staged=True permission_denials=0
+STATUS: done
+
+OUTPUTS:
+- work/T002/packets/s002-packet.md
+- work/T002/step_results/s002-P0.json
+
+I wrote the revised starting-brief packet and the result file, and `ls` confirms both exist. Nothing was built or run, so the evidence is STATIC.
+
+What changed from version 1:
+- **Townsperson text:** your note on packet decision 3 said yes, so the Narrative Designer is now TASKED. It writes the name, description and idle line from the GDD and lore only.
+- **Private instruction:** it stays with the Asset Curator alone. The packet does not repeat its details.
+- **Budget:** I proposed 1.50 USD for the task. The table now has the spent figure from the ledger (0.53 USD, up from my earlier 0.28 estimate), a Narrative Designer row, QA on its own row, and both Haiku price tiers.
+- **Roster:** all eleven agents are listed.
+
+ISSUES:
+- **Budget approval (user):** approve the 1.50 USD task budget, or name another.
+- **Text and model mismatch (Producer):** the Narrative Designer writes without seeing the Curator's model, so the text may not match it. I will report any mismatch in the result packet without changing either piece.
+- **Licence check:** I cannot verify a licence myself. The Curator is Haiku with WebFetch, and its source record is the only evidence.
