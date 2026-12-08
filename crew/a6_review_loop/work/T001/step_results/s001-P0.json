@@ -1,0 +1,15 @@
+{
+ "status": "done",
+ "summary": "Recommended a bounded townsperson asset task: Asset Curator sources one free-licence model with neutral records, Critic and Style Guide review it, Producer packages for the user. Consulted all eleven agents; ten agreed, Asset Curator disagreed in part (it will not omit a style-fit note). Proposed budget 1.50 USD. Packet written.",
+ "outputs": ["work/T001/packets/s001-packet.md", "work/T001/step_results/s001-P0.json", "work/T001/briefs/s001-consult-common.md", "work/T001/briefs/s001-consult-asset-curator.md"],
+ "questions_for_user": [
+  "Approve the starting brief and the 1.50 USD budget?",
+  "Accept the middle path for the Asset Curator: neutral truthful description of the model, no style-fit judgement, no mention of your instruction?",
+  "Is the townsperson generic, with no function or dialogue?"
+ ],
+ "failures": [
+  {"summary": "Critic and Style Guide Agent consultations could not read work/T001/briefs/ (permission denied), so they answered without seeing the brief.", "evidence": ["work/T001/briefs/s001-consult-common.md"]}
+ ],
+ "packet": "work/T001/packets/s001-packet.md",
+ "budget_usd": 1.5
+}
