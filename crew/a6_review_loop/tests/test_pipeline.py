@@ -336,10 +336,10 @@ check("run_check.sh prints the program's output and its exit code, and refuses p
 # ---- allowlists
 al = json.loads((SRC / "orchestration" / "allowlists.json").read_text())
 comp = ["g++", "clang++", "cmake", "make", "ninja"]
-check("compilers are granted to the Software Engineer and QA only; WebFetch to the Systems Designer only; the Critic has its own entry without WebSearch",
+check("compilers are granted to the Software Engineer and QA only; WebFetch to the Systems Designer and the Asset Curator only; the Critic has its own entry without WebSearch",
       all(f"Bash({c}:*)" in al["development-software-engineer"] and f"Bash({c}:*)" in al["development-qa-tester"] for c in comp)
       and not any("Bash(g++:*)" in v for k, v in al.items() if k not in ("development-software-engineer", "development-qa-tester") and isinstance(v, str))
-      and "WebFetch" in al["development-systems-designer"] and not any("WebFetch" in v for k, v in al.items() if k != "development-systems-designer" and k != "_comment" and isinstance(v, str))
+      and "WebFetch" in al["development-systems-designer"] and "WebFetch" in al["development-asset-curator"] and not any("WebFetch" in v for k, v in al.items() if k not in ("development-systems-designer", "development-asset-curator") and k != "_comment" and isinstance(v, str))
       and "development-critic" in al and "WebSearch" not in al["development-critic"], str(al.get("development-critic")))
 check("every role that can run python also has run_check.sh",
       all("run_check.sh" in v for k, v in al.items() if not k.startswith("_comment") and "Bash(python3:*)" in v and isinstance(v, str)))

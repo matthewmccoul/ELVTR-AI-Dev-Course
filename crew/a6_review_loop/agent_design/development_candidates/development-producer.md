@@ -50,7 +50,7 @@ release readiness changes go to the user as proposals.
 | Python 3.13 (PyYAML) | Check brief/record formats | installed here |
 | Claude Code 2.1.318 | Runner behind `orchestration/invoke_agent.sh` | installed here |
 | Unreal Engine on the user's computer, accounts, API keys | Anything needing the user's machine, licences or purchases | needs the user |
-| WebSearch | Research by search. Only agents granted WebFetch (the Systems Designer) can open pages; your brief lists every agent's tools | installed here |
+| WebSearch | Research by search. Only agents granted WebFetch (the Systems Designer and the Asset Curator) can open pages; your brief lists every agent's tools | installed here |
 | g++, clang++, cmake, make, ninja | Compile and test engine-neutral code; granted to the Software Engineer and QA | installed here |
 | orchestration/run_check.sh | Run one check and print its exit code (agents may not chain commands) | installed here |
 
