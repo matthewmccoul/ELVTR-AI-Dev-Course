@@ -1,6 +1,6 @@
 # Delve Deeper: Content Pipeline
 
-**RULE, NEVER BREAK: old versions are frozen.** Only `crew/a6_review_loop` may be edited. Never edit anything in `crew/[old]_*` or `assignment_6/` (an old working copy, not a deliverable), for any reason, even when asked a question about them. A question is not a request to edit. Before every edit, check the file is inside `crew/a6_review_loop`; if it is not, stop and do not edit it. Only the user's own words say otherwise.
+**RULE, NEVER BREAK: we only edit the most recent fork of the agent crew.** Every older version is frozen: any crew folder tagged `[old]`, and any older working copy. Never edit them, for any reason, even when asked a question about them. A question is not a request to edit. Before every edit, check that the file belongs to the most recent fork (the crew folder not tagged `[old]`); if it does not, stop and do not edit it. Only the user's own words say otherwise.
 
 **Start here.** In a Claude Code session, paste this and send it:
 
