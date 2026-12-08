@@ -1,0 +1,9 @@
+{
+ "status": "done",
+ "summary": "Revised the starting brief after 'Engage revise'. Packet answers your note: the Asset Curator will get your instruction word for word as your override demand and is to find a bright/neon/sci-fi space man as the townsperson; nothing goes to the Style Guide Agent. Fixed the Critic/Style Guide brief-readability problem in the plan. Corrected the budget to 2.30 USD total including 0.87 USD already spent. Roster unchanged (all eleven consulted in step 1).",
+ "outputs": ["work/T001/packets/s002-packet.md", "work/T001/step_results/s002-P0.json"],
+ "questions_for_user": ["Approve the revised brief (2.30 USD total including 0.87 spent, one revision round)?", "Any art direction for the townsperson beyond work/inputs/style_guide.md?"],
+ "failures": [],
+ "packet": "work/T001/packets/s002-packet.md",
+ "budget_usd": 2.30
+}

@@ -10,7 +10,7 @@ Written by run_pipeline.py from the Producer's packet roster and the run ledger,
 - Style Guide: Style Guide Agent: TASKED: scores the content against the style guide at box CR.
 
 ## In question (consulted), then benched
-- Development Systems Analyst: Development Systems Analyst: CONSULTED, then BENCHED: no failure or flag yet; it asks for a cost-per-accepted-result record, which I will keep.
+- Development Systems Analyst: Development Systems Analyst: CONSULTED, then BENCHED: no failure or flag yet; I keep a cost-per-accepted-result record for it.
 - Systems Designer: Systems Designer: CONSULTED, then BENCHED: no rules job; asked that the townsperson get no watcher or gameplay role.
 - World Designer: World Designer: CONSULTED, then BENCHED: placement only after the model is accepted and a layout brief exists.
 - Narrative Designer: Narrative Designer: CONSULTED, then BENCHED: no name, dialogue or profile requested.
