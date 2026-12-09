@@ -1,0 +1,6 @@
+[T001-s002-producer-ask4] agent=development-producer exit=0 error=False turns=4 cost_usd=0.11853309999999999 staged=True permission_denials=0
+STATUS: done
+OUTPUTS: work/T001/step_results/s002-ask4.json
+ISSUES:
+- The Curator has not been told anything yet. Your instruction only reaches it through a revised brief, so reply `engage revise …` with your words, or approve the brief with a note.
+- Owner: the user. The instruction is that legal and licence records must be exact and complete. Only the workflow label may call the model a townsperson. Please confirm this wording replaces my facts-only wording for the label.
