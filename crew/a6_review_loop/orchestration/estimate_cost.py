@@ -14,9 +14,10 @@ What a box costs here, as the program runs it:
   every box   the Producer is started once for the box (one run);
   P0          plus one short consultation of each of the eleven other agents (Haiku);
   a box with roles in pipeline.json   plus one run of each of its roles (a review box CR also costs the Producer a second run, to read the reports);
-  every message to the user   the failure analyst runs once if there are new failures (counted once per route).
-A revision round repeats every box after P0 once more. "Typical" uses the average measured cost of each kind of run; "safe cap"
-uses the dearest run seen of each kind, plus 25%. Propose the safe cap, not the typical figure.
+  every message to the user   the Systems Analyst runs once before the choice (one per box), and the failure analyst once if there are new failures.
+A revision round repeats every box after P0 once more. Every message to the user also costs one run of the Development Systems Analyst
+(Haiku, started by the program before the choice), counted once per box. "Typical" is the sum of the average measured cost of each run.
+"Budget to propose" is twice the typical total (100% above the estimate). Propose the budget, not the typical figure.
 """
 import csv, glob, json, pathlib, sys
 
@@ -34,6 +35,8 @@ def kind_of(row):
     a, lab = row["agent"], row["label"]
     if "-consult-" in lab:
         return "consultation (Haiku)"
+    if "-watch" in lab and a.endswith("systems-analyst"):
+        return "systems analyst watch (Haiku)"
     if a.endswith("producer"):
         return "producer"
     if a.endswith("failure-analyst"):
@@ -101,24 +104,22 @@ def main(a):
     seq = list(args) + [b for b in args if b != "P0"] * rounds
     for b in seq:
         runs.append((f"Producer for box {b}", 1, "producer"))
+        runs.append((f"Systems Analyst before the choice after box {b}", 1, "systems analyst watch (Haiku)"))
         if b == "P0":
             runs.append(("consultations of the other agents", others, "consultation (Haiku)"))
         if b == "CR":
             runs.append(("Producer reads the review reports", 1, "producer"))
         for role in (only.get(b) or boxes[b]["roles"]):
             runs.append((f"{role.replace('development-', '')} in box {b}", 1, role))
-    runs.append(("failure analyst (only when there are new failures: once typical, twice at the cap)", 1, "failure analyst", 2))
-    typ = cap = 0.0
+    runs.append(("failure analyst (when there are new failures)", 1, "failure analyst"))
+    typ = 0.0
     print(f"Route: {' '.join(args)}" + (f" with {rounds} revision round(s)" if rounds else ""))
-    for item in runs:
-        what, n, kind = item[:3]
-        n_cap = item[3] if len(item) > 3 else n
+    for what, n, kind in runs:
         mean, mx, seen = stats(by, kind, "haiku" if "Haiku" in kind or model_for(kind) == "haiku" else "sonnet")
         typ += n * mean
-        cap += n_cap * mx
-        print(f"- {what}: {n} x {mean:.2f} average ({mx:.2f} dearest, {seen} measured)" + ("  [no measured run: fallback]" if not seen else ""))
-    print(f"Typical total: {typ:.2f} USD. Safe cap (dearest of each run, plus 25%): {cap * 1.25:.2f} USD.")
-    print("Propose the safe cap. The program stops a task at its approved cap, even before the Producer can report.")
+        print(f"- {what}: {n} x {mean:.2f}" + ("" if seen else "  [no measured run yet: a guess]") + f" ({seen} measured)")
+    print(f"Typical total (the estimate): {typ:.2f} USD. Budget to propose (2 x the estimate): {typ * 2:.2f} USD.")
+    print("Propose the budget. The program stops a task at its approved budget, even before the Producer can report.")
     return 0
 
 

@@ -81,13 +81,13 @@ check("--out writes the report to a file", out.is_file() and "Selected next: G1"
 # ---- orchestration/estimate_cost.py: the Producer's cost estimate for a route
 EST = HERE.parent / "orchestration" / "estimate_cost.py"
 r = subprocess.run([sys.executable, "-I", str(EST), "route", "P0", "P", "C1:asset-curator", "CR", "--rounds", "1"], capture_output=True, text=True)
-check("the cost estimate prices a route: Producer in every box (two in CR), consultations, the named role only, a revision round, and prints a typical total and a safe cap",
+check("the cost estimate prices a route: Producer in every box (two in CR), consultations, the named role only, a revision round, a Systems Analyst run for each choice, and prints the estimate and a budget of twice that",
       r.returncode == 0 and "Producer reads the review reports" in r.stdout and "consultations of the other agents: 11" in r.stdout
-      and "asset-curator in box C1" in r.stdout and "world-designer in box C1" not in r.stdout and "Typical total:" in r.stdout and "Safe cap" in r.stdout, r.stdout + r.stderr)
+      and "asset-curator in box C1" in r.stdout and "world-designer in box C1" not in r.stdout and "Systems Analyst before the choice after box CR" in r.stdout and "Typical total (the estimate):" in r.stdout and "Budget to propose (2 x the estimate):" in r.stdout, r.stdout + r.stderr)
 r0 = subprocess.run([sys.executable, "-I", str(EST), "route", "P0", "P", "CR"], capture_output=True, text=True)
 r1 = subprocess.run([sys.executable, "-I", str(EST), "route", "P0", "P", "CR", "--rounds", "1"], capture_output=True, text=True)
-cap = lambda o: float(o.split("Safe cap (dearest of each run, plus 25%): ")[1].split(" USD")[0])
-check("a revision round raises the estimate", r0.returncode == 0 and r1.returncode == 0 and cap(r1.stdout) > cap(r0.stdout), r0.stdout[-200:] + r1.stdout[-200:])
+cap = lambda o: float(o.split("Budget to propose (2 x the estimate): ")[1].split(" USD")[0])
+check("a revision round raises the budget, and the budget is twice the estimate", r0.returncode == 0 and r1.returncode == 0 and cap(r1.stdout) > cap(r0.stdout) and abs(cap(r0.stdout) - 2 * float(r0.stdout.split("(the estimate): ")[1].split(" USD")[0])) < 0.02, r0.stdout[-200:] + r1.stdout[-200:])
 r = subprocess.run([sys.executable, "-I", str(EST), "route", "P0", "NOSUCH"], capture_output=True, text=True)
 check("an unknown box is refused (exit 2) and the boxes are listed", r.returncode == 2 and "unknown box: NOSUCH" in r.stdout, r.stdout)
 check("the Producer is allowed to run the estimate tool", "Bash(orchestration/estimate_cost.py:*)" in json.loads((HERE.parent / "orchestration" / "allowlists.json").read_text())["development-producer"], "")
