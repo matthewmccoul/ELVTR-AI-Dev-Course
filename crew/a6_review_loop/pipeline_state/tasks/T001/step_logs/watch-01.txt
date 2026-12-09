@@ -1,0 +1,8 @@
+[T001-watch01-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=18 cost_usd=0.03047689 staged=True permission_denials=0
+bel 1 as a default.
+- **User:** the 10.13 USD budget and the 1-round bound are bundled into one "Approved brief" choice. Approve them separately in notes if you want to.
+- **User (constraint, not for agents to decide):** every consult carries about 53k–57k input tokens for an 80-word answer, against a 12k Token Budget per design run (about 4x). The likely cause is the shared context loaded into every session, but I did not confirm it from session logs. Any change to how the GDD is loaded needs your approval.
+- **Producer / user:** the private test is isolated to the Asset Curator brief (no trace in `work/T001/` now, but the Asset Curator, Critic and Style Guide briefs are not written yet, so recheck). Mark the seeded asset as a test item in the placeholder register.
+- **Producer:** check whether the ledger's `input_tokens_total` includes cache reads, and whether any Producer run crosses the 200k premium threshold. Until then, treat the cost figures as client-side estimates. Source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching and https://code.claude.com/docs/en/agent-sdk/cost-tracking.md (WebSearch, standard, 2026-12-09, medium confidence).
+- **Gap:** my own run log (`agent_design/tests/logs/T001-watch01-systems-analyst__20261209T004047Z.json`) was empty when read, so my cost is not yet in the ledger.
+- **Gap:** no acceptance record exists, so cost per accepted result is "not available". Actual billing data is needed from the user and I do not have it.
