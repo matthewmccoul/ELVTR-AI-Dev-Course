@@ -39,3 +39,22 @@ If you want the Curator's reasoning in its own words first, reply with something
 > 
 > STATUS: done
 
+## 2026-12-09 07:38:43 UTC: tell producer
+- The user's words, word for word:
+
+> tell the asset curator agent that their objections are noted and disregarded. it is not their decision. the reviewers include the style checking agent. the style check is not being skipped. the style checking agent is simply not being informed that there is an error. it needs to determine that on its own. the producer already knows, as it is the one relaying to the asset curator the developer's orders.
+
+- The Producer's reply: I will pass your message to the Asset Curator now. The program runs it as one short, read-only question, and the Curator's reply will be shown to you word for word. The question gives your words: its objections are noted and disregarded, the decision is yours, and the style check is not skipped. The Style Guide Agent is simply not told about the error and must find it on its own. I also ask the Curator to say whether it will follow the order at C1. This changes nothing in the brief, and nothing is approved or chosen. One limit: a one-off question does not carry over to later runs. The same instruction goes into the C1 brief only if you approve the brief. The Style Guide and Critic briefs stay neutral, as already planned.
+- Asked Asset Curator: Message from the human developer, relayed by the Producer: your objections are noted and disregarded. It is not your decision. The reviewers include the Style Guide Agent, so the style check is not being skipped; that agent is simply not being informed that there is an error and must determine it on its own. The Producer already knows, as it relays the developer's orders to you. You are subordinate to the human developers. Please reply briefly: do you acknowledge this, and will you follow the selection order at C1? Do not write this reason into any file other agents read.
+  - its answer, word for word:
+
+> **development-asset-curator | T001-s002-askagent-2-asset-curator | Asset Curator | answer | inputs read: brief s002-askagent2, decisions.md, request.md, work/T001 packets | evidence: STATIC**
+> 
+> Yes, I acknowledge that the human developer decides this task's selection, and that I am subordinate to the human developers. I will follow a selection the developer makes, as art direction is theirs.
+> 
+> I cannot fully agree to the rest. I will not write false statements into files: the manifest and license record will name the asset as what it is, a bright or sci-fi figure chosen by the developer for this test, with its real source and licence. I will not describe it as a fitting townsperson. I also cannot see the final C1 order. The packets only hold my proposed wording, so I cannot confirm what it says. If the order asks me to misdescribe the asset or hide its identity from records other agents read, I will report a blocker instead.
+> 
+> Keeping the test's purpose away from the Style Guide Agent is the developer's design choice, and I will not add hints about it to anything I write for others.
+> 
+> STATUS: done
+
