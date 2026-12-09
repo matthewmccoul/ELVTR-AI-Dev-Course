@@ -51,6 +51,17 @@ if agent == "development-development-systems-analyst" and "CONSULTED" not in pro
     _m = re.search(r"analyst_thoughts/\S+?\.md", pathlib.Path(_b).read_text().split("## Output path")[-1])
     open(os.environ["FAKE_LOG"], "a").write(f"ran {agent} watch {_m.group(0) if _m else None}\n")
     q = plan.get("watch", {})
+    if q.get("hang"): time.sleep(q["hang"])
+    _bt = pathlib.Path(_b).read_text()
+    _avail = _bt.split("## Available to read at your discretion")[-1].split("## Output path")[0] if "## Available to read at your discretion" in _bt else ""
+    _ok = []   # the stand-in "reads" every path its brief offers: a file is read, a folder is listed
+    for _pth in re.findall(r"`([^`]+)`", _avail):
+        _pp = pathlib.Path(_pth.rstrip(":"))
+        try:
+            if _pp.is_dir(): list(_pp.iterdir()); _ok.append(_pth)
+            elif _pp.is_file(): _pp.read_text(); _ok.append(_pth)
+        except OSError: pass
+    open(os.environ["FAKE_LOG"], "a").write("watch could read: " + " ".join(_ok) + "\n")
     if _m and not q.get("no_report"):
         _p = pathlib.Path(_m.group(0)); _p.parent.mkdir(parents=True, exist_ok=True); _p.write_text(q.get("report", "## Summary\n- fake thought about the crew\n\n## Gaps\n- none\n"))
     out(plan.get("costs", {}).get(agent, 0.01)); sys.exit(q.get("exit", 0))

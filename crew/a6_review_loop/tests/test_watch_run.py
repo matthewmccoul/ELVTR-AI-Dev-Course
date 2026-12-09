@@ -92,6 +92,17 @@ analyst.kill(); analyst.wait()
 if rc is None:
     w.kill()
 
+# 3b. the same for the detached Systems Analyst (--watch-worker)
+out = tmp / "out3b.txt"
+out.write_text("[2026-01-01 00:00:00 UTC] step one\n")
+analyst = start_fake("--watch-worker", "x.json")
+w = start_watch(out, WATCH_NO_PROCESS_SECONDS=1)
+rc = wait(w, 4)
+check("the detached Systems Analyst is not waited for either (no pipeline process: exits after the grace period)", rc == 0, rc)
+analyst.kill(); analyst.wait()
+if rc is None:
+    w.kill()
+
 # 4. no process ever (fallback) and a missing file: exits after the grace period without hanging
 w = start_watch(tmp / "missing.txt", WATCH_NO_PROCESS_SECONDS=1)
 check("fallback: no run process for N seconds ends the watcher, even if the file does not exist", wait(w, 4) == 0)

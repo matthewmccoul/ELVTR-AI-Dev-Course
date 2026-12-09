@@ -590,6 +590,92 @@ check("a Systems Analyst run that writes no file is reported, logged as a failur
       "Systems Analyst: it did not finish this time" in m2 and "Approved brief" in m2 and any(e["kind"] == "watch-failed" for e in flog_entries(b)), m2[-400:])
 
 
+# ---- the brief points the Systems Analyst at the failure log and the other records, and its tools let it read them
+_al = json.loads((SRC / "orchestration" / "allowlists.json").read_text())
+_sa_tools = _al["development-development-systems-analyst"].split()
+check("the Systems Analyst may Read, Grep and Glob, and no deny rule keeps it out of pipeline_state/, work/ or the logs",
+      all(x in _sa_tools for x in ("Read", "Grep", "Glob")) and "development-development-systems-analyst" not in _al.get("_deny", {}), str(_sa_tools))
+_rolef = (SRC / "agent_design/development_candidates/development-development-systems-analyst.md").read_text()
+check("its role file points to the failure log and the failure analyst's reports", "failures.md" in _rolef and "failures.jsonl" in _rolef and "failure_report_NN.md" in _rolef, "")
+
+# ---- the Systems Analyst runs after the message is out, as its own process (DD_ANALYZE_INLINE unset)
+import glob as _glob2, re as _re2
+b = Box("watch_bg", extra_env={"DD_WATCH": "1", "DD_ANALYZE_INLINE": ""}); b.run()
+subprocess.run([sys.executable, "-I", "orchestration/failure_log.py", "append", "--task", "T001", "--kind", "exit", "--summary", "seeded for the watch", "--label", "T001-s001-x"],
+               cwd=b.T, env=b.env, check=True)
+b.plan({"watch": {"hang": 12}})
+m = b.reply("a test request")
+_pm = _re2.search(r"will appear at (analyst_thoughts/\S+?\.md)", m)
+_p1 = _pm.group(1) if _pm else "none"
+check("the message is shown at once: it says the Systems Analyst is working and gives the exact path of its thoughts file, which does not exist yet",
+      _pm is not None and "_T001_watch01" in _p1 and "Systems Analyst: working on this choice's thoughts" in m and "Approved brief" in m
+      and not (b.T / _p1).exists() and "Systems Analyst's thoughts (a .md file)" not in m, m[-500:])
+check("the run is over, holds no lock, and the analyst is its own live process with a marker; state.json has no thoughts file yet",
+      not (b.T / "pipeline_state" / "run.lock").exists() and (b.T / "work/T001/analyst/running.json").is_file()
+      and not b.state()["task"].get("analyst_files") and b.state()["task"]["analyst_runs"] == 1, str(b.state()["task"].get("analyst_files")))
+brief1 = b.read("work/T001/analyst/brief_01.md")
+check("its brief lists the failure log (failures.md, failures.jsonl), the failure analyst's reports, the step logs, the run logs and the ledger as available at its discretion",
+      "## Available to read at your discretion" in brief1 and all(x in brief1 for x in ("pipeline_state/tasks/T001/failures.md", "pipeline_state/tasks/T001/failures.jsonl",
+      "work/T001/analysis/", "failure_report_NN.md", "pipeline_state/tasks/T001/step_logs/", "agent_design/tests/logs/", "agent_design/tests/run_ledger.csv"))
+      and f"`{_p1}`" in brief1, brief1[:2500])
+m2 = b.reply("Revise recommendation")   # a second question while the first analyst is still working
+check("two questions in a row never run two analysts at once: the second message says the first is still working and names its file",
+      f"Systems Analyst: still working on its thoughts for an earlier choice (they will appear at {_p1})" in m2
+      and b.log().count("ran development-development-systems-analyst watch") == 1 and b.state()["task"]["analyst_runs"] == 1, m2[-400:])
+for _ in range(120):
+    if (b.T / "work/T001/analyst/result_01.json").is_file():
+        break
+    _time.sleep(0.5)
+check("the thoughts file appears later at that exact path, with a unique name, and the stand-in could read the failure log, its json, the step logs, the ledger and the run logs",
+      (b.T / _p1).is_file() and "watch could read:" in b.log() and all(x in b.log().split("watch could read:")[1].split("\n")[0] for x in
+      ("pipeline_state/tasks/T001/failures.md", "pipeline_state/tasks/T001/failures.jsonl", "pipeline_state/tasks/T001/step_logs/", "agent_design/tests/run_ledger.csv")), b.log()[-600:])
+check("the detached analyst did not write state.json: the file is not in the state until the next run takes it in", not b.state()["task"].get("analyst_files"))
+b.plan({})
+m3 = b.reply("Revise recommendation")
+_pm3 = _re2.search(r"will appear at (analyst_thoughts/\S+?\.md)", m3)
+check("the NEXT message carries the thoughts file's path and summary under the question, and a new watch (new unique path) starts without a lock",
+      f"Systems Analyst's thoughts (a .md file): {_p1}\nSummary:\n- fake thought about the crew" in m3 and m3.startswith("Producer:")
+      and m3.index("Approved brief") < m3.index("Systems Analyst's thoughts") and _pm3 is not None and _pm3.group(1) != _p1 and "_T001_watch02" in _pm3.group(1), m3[-700:])
+check("ingest: analyst_files lists the file, the result is taken in", b.state()["task"]["analyst_files"] == [_p1] and (b.T / "work/T001/analyst/result_01.ingested").is_file(),
+      str(b.state()["task"].get("analyst_files")))
+for _ in range(120):
+    if (b.T / "work/T001/analyst/result_02.json").is_file():
+        break
+    _time.sleep(0.5)
+b.plan({"watch": {"no_report": True}})
+m4 = b.reply("Revise recommendation")   # takes in watch 02, starts watch 03, which fails
+check("the second watch's brief lists the first file as an earlier file", _p1 in b.read("work/T001/analyst/brief_02.md"), "")
+for _ in range(120):
+    if (b.T / "work/T001/analyst/result_03.json").is_file():
+        break
+    _time.sleep(0.5)
+_code = r"""
+import sys, json, os, subprocess; sys.argv = ['x']; import run_pipeline as rp
+out = {}
+d = rp.ANALYST_DIR('T001')
+st = rp.load_state()
+rp.ingest_watch(st)   # the failed watch's result
+out['fail_note'] = st['task'].get('watch_pending_note', '')
+out['files'] = st['task'].get('analyst_files')
+st['task']['watch_pending_note'] = ''
+p = subprocess.Popen(['true']); p.wait()   # a dead process, a stale marker, no result
+(d / 'running.json').write_text(json.dumps({'pid': p.pid, 'n': 9, 'file': 'analyst_thoughts/x_T001_watch09.md'}))
+rp.ingest_watch(st)
+out['dead_note'] = st['task'].get('watch_pending_note', ''); out['marker_left'] = (d / 'running.json').exists()
+out['lock'] = (rp.ROOT / 'pipeline_state' / 'run.lock').exists()
+print(json.dumps(out))
+"""
+_r = subprocess.run([sys.executable, "-c", _code], cwd=b.T, env=b.env, capture_output=True, text=True)
+try: _o = json.loads(_r.stdout.strip().splitlines()[-1])
+except Exception: _o = {}
+check("a watch that wrote no file: the next message says so plainly (with the path it was due at), the failure is logged as watch-failed, nothing blocked",
+      "Systems Analyst: it did not finish this time" in _o.get("fail_note", "") and "_T001_watch03" in _o.get("fail_note", "") and "did not write" in _o.get("fail_note", "")
+      and any(e["kind"] == "watch-failed" for e in flog_entries(b)) and len(_o.get("files") or []) == 2, _r.stdout + _r.stderr)
+check("a dead analyst process with a stale marker and no result gives a plain note, clears the marker, logs it, and leaves no lock",
+      "its process ended without a result" in _o.get("dead_note", "") and "watch09" in _o.get("dead_note", "") and _o.get("marker_left") is False and _o.get("lock") is False
+      and "Systems Analyst process ended without writing a result" in (b.T / "pipeline_state/tasks/T001/failures.md").read_text(), _r.stdout + _r.stderr)
+
+
 # ---- the failure analyst works after the message is out, in the same run: the message comes first, the report at the top of the next one
 def at_cr_bg(name, cr):
     b = Box(name, extra_env={"DD_ANALYZE_INLINE": ""}); b.run(); b.reply("a test request")

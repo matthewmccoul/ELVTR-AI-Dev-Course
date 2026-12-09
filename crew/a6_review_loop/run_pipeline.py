@@ -1977,9 +1977,9 @@ def pid_alive(pid):
         return True
 
 
-def analysis_marker(tid):
-    """The running marker of a failure analyst that is alive, or None."""
-    f = ANALYSIS_DIR(tid) / "running.json"
+def analysis_marker(tid, d=None):
+    """The running marker of a detached analyst (the failure analyst's folder by default, the Systems Analyst's with d) that is alive, or None."""
+    f = (d or ANALYSIS_DIR(tid)) / "running.json"
     if not f.is_file():
         return None
     try:
@@ -1987,6 +1987,13 @@ def analysis_marker(tid):
     except ValueError:
         return None
     return mk if pid_alive(mk.get("pid")) else None
+
+
+def start_detached(flag, pf, log):
+    """Start `run_pipeline.py <flag> <job file>` as its own process (new session, no stdin): it outlives this run and holds no lock."""
+    with log.open("w", encoding="utf-8") as lf:
+        return subprocess.Popen([sys.executable, str(ROOT / "run_pipeline.py"), flag, str(pf)], cwd=ROOT, stdin=subprocess.DEVNULL,
+                                stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, env=os.environ.copy())
 
 
 def spawn_analyst(flow, st):
@@ -1999,10 +2006,7 @@ def spawn_analyst(flow, st):
     params = {"task": tid, "n": n, "att": att, "last_count": an["last_count"], "reports": list(an["reports"])}
     pf = d / f"job_{att:02d}.json"
     write_atomic(pf, json.dumps(params))
-    log = d / f"worker_{att:02d}.log"
-    with log.open("w", encoding="utf-8") as lf:
-        pr = subprocess.Popen([sys.executable, str(ROOT / "run_pipeline.py"), "--analyze-worker", str(pf)], cwd=ROOT, stdin=subprocess.DEVNULL,
-                              stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, env=os.environ.copy())
+    pr = start_detached("--analyze-worker", pf, d / f"worker_{att:02d}.log")
     if not (d / f"result_{att:02d}.json").exists():   # a very fast worker may already be done
         write_atomic(d / "running.json", json.dumps({"pid": pr.pid, "att": att, "first": an["last_count"] + 1, "last": n, "started": now()}))
 
@@ -2066,10 +2070,16 @@ def ingest_analysis(st):
         mf.unlink()
 
 
+WATCH_SPAWN = []   # job files of Systems Analyst watches due: main() starts each as its own process right after the message is out
+ANALYST_DIR = lambda tid: ROOT / "work" / tid / "analyst"
+
+
 def maybe_watch(flow, st):
-    """Before every message that asks the user for a choice: the program starts the Development Systems Analyst (not the Producer) on the work so far.
-    It watches how the crew and the arrangement of agents are working, and writes its thoughts as a .md file that goes with the message.
-    The run is blocking, so the thoughts are with the choice they are about. Its cost counts toward the task budget."""
+    """Before every message that asks the user for a choice: the Development Systems Analyst (not the Producer) is due on the work so far. It watches how the
+    crew and the arrangement of agents are working and writes its thoughts as a .md file. It does NOT hold the message back: the message is written with a note
+    that says where the file will appear, main() starts the analyst as its own detached process once the message is out (no lock, no state.json), and the
+    next run puts its summary and the path under the next question. One Systems Analyst at a time. Its cost counts toward the task budget.
+    With DD_ANALYZE_INLINE (the tests) it runs here and the thoughts are in this message, as it always did."""
     c, t, p = flow.cfg, st["task"], st["pending"]
     sa = c.get("systems_analyst")
     if not sa or not sa.get("enabled", True) or os.environ.get("DD_WATCH") == "0" or not t or not p or p.get("kind") == "opening":
@@ -2081,10 +2091,17 @@ def maybe_watch(flow, st):
     if t.get("budget_usd") is not None and spent(t) >= t["budget_usd"]:
         note("Systems Analyst: not run for this choice, because the task is at its approved budget and the program refuses new runs.")
         return
+    inline = bool(os.environ.get("DD_ANALYZE_INLINE"))
+    ad = ANALYST_DIR(tid)
+    if not inline:
+        mk = analysis_marker(tid, ad)
+        if mk is not None:   # an earlier watch is still working: no second Systems Analyst at the same time
+            note(f"Systems Analyst: still working on its thoughts for an earlier choice (they will appear at {mk.get('file', '?')}). It is not started again for this choice; "
+                 "the next one after it finishes.")
+            return
     n = t["analyst_runs"] = t.get("analyst_runs", 0) + 1
     prefix = f"{tid}-watch{n:02d}-"
     label = prefix + "systems-analyst"
-    ad = ROOT / "work" / tid / "analyst"
     ad.mkdir(parents=True, exist_ok=True)
     # Every thoughts file is a new file in a folder that resets never move, named with the time, the task and the watch number, so no name is ever
     # reused and no earlier record is overwritten or archived away.
@@ -2098,6 +2115,7 @@ def maybe_watch(flow, st):
     brief = ad / f"brief_{n:02d}.md"
     j, md = failure_log.paths(tid)
     earlier = [x for x in (t.get("analyst_files") or []) if (ROOT / x).is_file()]
+    shown = ("The program shows its summary and this path to the user under the question in their next message" if not inline else "The program shows it to the user with their choice")
     L = [f"# Systems Analyst watch {n:02d} for task {tid}",
          f"Task ID: {tid}. Written by run_pipeline.py (a program) at {now()} for {sa['role']}. This brief is logistics only, because your role file requires a brief with a task ID, "
          "inputs, an output path and a stop limit. It is not an instruction about what to think, say, ask or leave out: your role file and your own judgment decide that, "
@@ -2107,12 +2125,39 @@ def maybe_watch(flow, st):
          f"`{rel(md)}` (the failure log), `pipeline_state/tasks/{tid}/` (history, decisions, request), `work/{tid}/` (packets, briefs, roster, reports, assets), "
          "and the program's cost tool `orchestration/estimate_cost.py`.",
          *([f"- Your earlier files: " + ", ".join(f"`{x}`" for x in earlier)] if earlier else []), "",
+         "## Available to read at your discretion",
+         "Read them (Read, Grep, Glob) if and when you think they help; nothing here is required reading.",
+         f"- `{rel(md)}` and `{rel(j)}`: the task's failure log, the same entries readable and as JSON lines (each entry has its evidence paths).",
+         f"- `work/{tid}/analysis/` (`failure_report_NN.md`): the failure analyst's reports on those entries, when it has written any.",
+         f"- `pipeline_state/tasks/{tid}/step_logs/`: the output of each step the program ran (the failure analyst's and your own logs are here too).",
+         "- `agent_design/tests/logs/`: the run logs, one JSON file per agent run (label and time in the name).",
+         "- `agent_design/tests/run_ledger.csv`: the run ledger, one row per run with model and cost.", "",
          "## Output path",
-         f"`{rel(report)}`. The program shows it to the user with their choice. The Producer does not read it. The program writes nothing else for you and does not allow writes in `pipeline_state/`.", "",
+         f"`{rel(report)}`. {shown}. The Producer does not read it. The program writes nothing else for you and does not allow writes in `pipeline_state/`.", "",
          f"## Stop limit\nOne run: at most {sa.get('timeout_s', 900)} seconds and {sa.get('cap_usd', 0.6):.2f} USD.", "",
          "## The question the user is about to be asked (verbatim)", "```", p["message"][:6000], "```", ""]
     write_atomic(brief, "\n".join(L))
-    log_path = task_dir(t) / "step_logs" / f"watch-{n:02d}.txt"
+    job = {"task": tid, "n": n, "prefix": prefix, "label": label, "report": rel(report), "brief": rel(brief),
+           "log": rel(task_dir(t) / "step_logs" / f"watch-{n:02d}.txt")}
+    if inline:
+        _, text = watch_core(flow, st, job, detached=False)
+        note(text)
+        return
+    pf = ad / f"job_{n:02d}.json"
+    write_atomic(pf, json.dumps(job))
+    WATCH_SPAWN.append(pf)   # main() starts it, as its own process, right after this message is out
+    note(f"Systems Analyst: working on this choice's thoughts while you read this. The file will appear at {job['report']} when it is done; "
+         f"its summary and that path will be under the question in your next message. The question above does not wait for it.")
+
+
+def watch_core(flow, st, job, detached):
+    """Run the Systems Analyst (blocking, in whatever process this is). Returns (thoughts file or None, the note for the user).
+    Detached: the pipeline keeps running (and changing pipeline_state/), so only the failure log's growth-only rule can be checked and the caller
+    does not touch `st`; otherwise the full tamper check applies and `analyst_files` is kept here."""
+    c, t = flow.cfg, st["task"]
+    sa = c["systems_analyst"]
+    tid, n, prefix, label = job["task"], job["n"], job["prefix"], job["label"]
+    report, brief, log_path = ROOT / job["report"], ROOT / job["brief"], ROOT / job["log"]
     log_path.parent.mkdir(parents=True, exist_ok=True)
     before = snapshot(t)
     env = {k: v for k, v in os.environ.items() if not k.startswith("DD_")}
@@ -2122,7 +2167,7 @@ def maybe_watch(flow, st):
         env["DD_TASK_BUDGET_USD"] = f"{t['budget_usd']:.2f}"
     tmo = int(sa.get("timeout_s", 900))
     cmd = [str(INVOKE), sa["role"], rel(brief), label, "--staged", "--timeout", str(tmo)]
-    print(f"[{now()}] task {tid}: the Systems Analyst is watching the work before your choice (log: {rel(log_path)})", flush=True)
+    print(f"[{now()}] task {tid}: the Systems Analyst is watching the work (log: {rel(log_path)})", flush=True)
     with log_path.open("w", encoding="utf-8") as f:
         try:
             rc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=f, stderr=subprocess.STDOUT, timeout=tmo + 120).returncode
@@ -2134,18 +2179,85 @@ def maybe_watch(flow, st):
     elif not report.is_file() or not report.read_text(encoding="utf-8").strip():
         reasons.append(f"it did not write {rel(report)}")
     check_models(c, prefix, reasons)
-    reasons += tamper_reasons(t, before)
+    if detached:
+        if not failure_text(t).startswith(before[1]):
+            reasons.append("the failure log was edited; it may only grow, and only the program writes to it")
+    else:
+        reasons += tamper_reasons(t, before)
     if reasons:
         reasons = [plain_reason(r) for r in reasons]
         flog(t, "watch-failed", "the Systems Analyst did not finish: " + "; ".join(reasons), label=label, box="watch", agent=sa["role"],
              evidence=[rel(log_path), rel(brief)], action="the user was asked without its thoughts")
-        note("Systems Analyst: it did not finish this time: " + "; ".join(reasons))
-        return
-    t.setdefault("analyst_files", []).append(rel(report))
+        return None, "Systems Analyst: it did not finish this time (its thoughts were due at " + rel(report) + "): " + "; ".join(reasons)
+    if not detached:
+        t.setdefault("analyst_files", []).append(rel(report))
     text = report.read_text(encoding="utf-8")
     m = re.search(r"^## Summary\n(.*?)(?=^## |\Z)", text, re.S | re.M)
-    note(f"Systems Analyst's thoughts (a .md file): {rel(report)}\nSummary:\n{(m.group(1).strip() if m else text[:1500].strip())}")
+    return rel(report), f"Systems Analyst's thoughts (a .md file): {rel(report)}\nSummary:\n{(m.group(1).strip() if m else text[:1500].strip())}"
 
+
+def watch_worker(pf):
+    """Runs in the detached process: read-only on state.json, no lock. Writes result_NN.json when done, then removes the running marker."""
+    job = json.loads(pathlib.Path(pf).read_text(encoding="utf-8"))
+    flow = Flow(); st = load_state(); t = st["task"]; tid = job["task"]
+    d = ANALYST_DIR(tid)
+    if not t or t["id"] != tid:
+        (d / "running.json").unlink(missing_ok=True)
+        return 0
+    try:
+        file, text = watch_core(flow, st, job, detached=True)
+    except Exception as e:   # never leave the marker behind with no result
+        file, text = None, f"Systems Analyst: it did not finish this time (the watch process failed: {type(e).__name__}: {e})"
+    write_atomic(d / f"result_{job['n']:02d}.json", json.dumps({"n": job["n"], "ok": file is not None, "file": file, "note": text}))
+    (d / "running.json").unlink(missing_ok=True)
+    return 0
+
+
+def spawn_watch(pf):
+    """Start a due Systems Analyst as its own process (after the message is out)."""
+    job = json.loads(pf.read_text(encoding="utf-8"))
+    d = pf.parent
+    pr = start_detached("--watch-worker", pf, d / f"worker_{job['n']:02d}.log")
+    if not (d / f"result_{job['n']:02d}.json").exists():   # a very fast worker may already be done
+        write_atomic(d / "running.json", json.dumps({"pid": pr.pid, "n": job["n"], "file": job["report"], "started": now()}))
+    print(f"[{now()}] task {job['task']}: the Systems Analyst now works on its own, after your message; its thoughts file will appear at {job['report']} "
+          f"(its summary comes under the question in the next message)", flush=True)
+
+
+def ingest_watch(st):
+    """At the start of a run: take in what a detached Systems Analyst finished (or the news that it died). Its note goes under the next question."""
+    t = st.get("task")
+    if not t:
+        return
+    tid = t["id"]
+    d = ANALYST_DIR(tid)
+    if not d.is_dir():
+        return
+
+    def add_note(x):
+        t["watch_pending_note"] = (t["watch_pending_note"] + "\n\n" if t.get("watch_pending_note") else "") + x
+    for rf in sorted(d.glob("result_*.json")):
+        try:
+            r = json.loads(rf.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if r.get("ok") and r.get("file") and r["file"] not in (t.get("analyst_files") or []):
+            t.setdefault("analyst_files", []).append(r["file"])
+        if r.get("note"):
+            add_note(r["note"])
+        rf.rename(rf.with_suffix(".ingested"))
+        (d / "running.json").unlink(missing_ok=True)
+    mf = d / "running.json"
+    if mf.is_file() and analysis_marker(tid, d) is None and not list(d.glob("result_*.json")):   # the process is gone and left no result
+        try:
+            mk = json.loads(mf.read_text(encoding="utf-8"))
+        except ValueError:
+            mk = {}
+        flog(t, "watch-failed", "the Systems Analyst process ended without writing a result", box="watch",
+             evidence=[x for x in [f"work/{tid}/analyst/worker_{mk.get('n', 0):02d}.log"] if (ROOT / x).is_file()],
+             action="the user was asked without its thoughts")
+        add_note(f"Systems Analyst: it did not finish this time (its thoughts were due at {mk.get('file', '?')}, but its process ended without a result).")
+        mf.unlink()
 
 
 # ---------------------------------------------------------------- questions for the user
@@ -2895,8 +3007,8 @@ def show(text, code=0):
 
 def main(argv):
     """A normal run prints a last line `[<time>] run finished` when it ends, however it ends: orchestration/watch_run.py
-    stops the chat's progress watcher on it. Not printed for --check or --analyze-worker (the failure analyst is its own process)."""
-    if argv[1:2] in (["--check"], ["--analyze-worker"]):
+    stops the chat's progress watcher on it. Not printed for --check, --analyze-worker or --watch-worker (the analysts are their own processes)."""
+    if argv[1:2] in (["--check"], ["--analyze-worker"], ["--watch-worker"]):
         return run_once(argv)
     try:
         return run_once(argv)
@@ -2916,10 +3028,13 @@ def run_once(argv):
             return 0
         if argv[1:2] == ["--analyze-worker"]:
             return analyst_worker(argv[2])
+        if argv[1:2] == ["--watch-worker"]:
+            return watch_worker(argv[2])
         code = 0
         with Lock():
             st = load_state()
             ingest_analysis(st)
+            ingest_watch(st)
             if REPLY_FILE.exists():
                 reply = REPLY_FILE.read_text(encoding="utf-8")
                 arch = STATE_DIR / "replies" / f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%S%fZ}.txt"
@@ -2938,12 +3053,17 @@ def run_once(argv):
             an = ((st.get("task") or {}).get("analysis") or {})
             if an.get("pending_note"):   # an analysis finished since the last message: it goes under the question in this one
                 st["pending"]["message"] = st["pending"]["message"] + "\n\n" + an.pop("pending_note")
+            wt = st.get("task") or {}
+            if wt.get("watch_pending_note"):   # a Systems Analyst finished (or died) since the last message: its note goes under the question in this one
+                st["pending"]["message"] = st["pending"]["message"] + "\n\n" + wt.pop("watch_pending_note")
             write_next(flow, st)
             save_state(st)
             code = show(st["pending"]["message"])
             if ANALYZE_SPAWN:   # the message is already out. The failure analyst starts as its own process: it holds no lock, so the next reply is never blocked by it
                 spawn_analyst(flow, st)
                 save_state(st)
+            for pf in WATCH_SPAWN:   # likewise the Systems Analyst: its own process, started after the message is out; no lock, no state.json
+                spawn_watch(pf)
         return code
     except Stop as e:
         return show(f"Producer: The pipeline stopped before doing anything more, because of a problem with its setup:\n\n{e}", 2)

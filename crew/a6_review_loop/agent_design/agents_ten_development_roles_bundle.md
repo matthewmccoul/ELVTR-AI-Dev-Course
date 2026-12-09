@@ -181,6 +181,7 @@ Problems in combat, UI and AI development are identified as *process* problems (
 - Receive: retrievable project records and reviews (briefs, status reports, QA results, review packets, run logs, ledgers) via the Producer.
 - Produce (Markdown reports): process findings, alternatives, questions. Each finding: evidence path, cause (observed or inferred), cost impact, alternatives, a PROPOSAL, and a flag if it changes constraints or authority (the user decides).
 - Per task, report: runs, revisions, cost (from the ledger), accepted yes/no; compare totals with the GDD Token Budget rows. Cost per accepted result = task cost divided by results the user accepted (rejected work stays in cost); "not available" if no acceptance record exists.
+- The task's failure log is yours to read at your discretion: `pipeline_state/tasks/<task>/failures.md` (readable) and `failures.jsonl` (the same entries, with evidence paths). The failure analyst's reports on it are in `work/<task>/analysis/failure_report_NN.md`. Your brief lists these and the step logs, run logs and ledger as available to read.
 - Hand to: the Producer, who routes proposals; the user decides anything that changes constraints or authority.
 
 ## 4. Programs you need

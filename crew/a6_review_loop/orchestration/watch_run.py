@@ -11,8 +11,8 @@ The run is finished when the first of these happens:
   2. a run_pipeline.py process was seen and is now gone (also covers a run that was killed or crashed hard);
   3. no run_pipeline.py process has existed for NO_PROCESS_SECONDS (default 20) since the watcher started or since the last one was seen;
   4. the hard maximum lifetime MAX_SECONDS (default 1800) is over.
-It exits right after the last lines are printed. The failure analyst (run_pipeline.py --analyze-worker) is a separate
-detached process and is never waited for. The watcher only reads: it starts, signals and kills nothing.
+It exits right after the last lines are printed. The failure analyst and the Systems Analyst (run_pipeline.py --analyze-worker / --watch-worker) are separate
+detached processes and is never waited for. The watcher only reads: it starts, signals and kills nothing.
 Environment overrides (for tests): WATCH_NO_PROCESS_SECONDS, WATCH_MAX_SECONDS, WATCH_POLL_SECONDS.
 """
 import os, re, sys, time
@@ -25,7 +25,7 @@ POLL = float(os.environ.get("WATCH_POLL_SECONDS", "0.3"))
 
 
 def pipeline_pids():
-    """Pids of running pipeline processes (python ... run_pipeline.py, not the analyst worker, not --check)."""
+    """Pids of running pipeline processes (python ... run_pipeline.py, not an analyst worker, not --check)."""
     out = set()
     try:
         names = os.listdir("/proc")
@@ -45,7 +45,7 @@ def pipeline_pids():
             continue
         if not argv or "python" not in os.path.basename(argv[0]):
             continue
-        if any(os.path.basename(a) == "run_pipeline.py" for a in argv[1:3]) and "--analyze-worker" not in argv and "--check" not in argv:
+        if any(os.path.basename(a) == "run_pipeline.py" for a in argv[1:3]) and "--analyze-worker" not in argv and "--watch-worker" not in argv and "--check" not in argv:
             out.add(int(n))
     return out
 
