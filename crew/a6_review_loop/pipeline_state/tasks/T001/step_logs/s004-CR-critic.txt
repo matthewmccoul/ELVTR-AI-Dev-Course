@@ -1,0 +1,14 @@
+[T001-s004-critic] agent=development-critic exit=0 error=False turns=22 cost_usd=0.28576029999999997 staged=True permission_denials=4
+ spacesuit does not fit the setting, and the notes say so themselves.
+- **Licence rule:** the CC0/CC-BY requirement in the notes does not appear in the GDD, which only asks for "license records".
+- **Source:** Sloyd is an AI-generation site, not one of the GDD's named sources (Humble Bundle, Bundlefoundry). The GDD says "Primarily", so this is allowed but worth a human check.
+- **Attribution:** CC BY 4.0 requires credit, and nothing says where in-game credit would appear. There is also a formatting oddity in the `verified` column of the licence CSV.
+
+The file sizes and SHA-256 hashes in the records match, and the preview image matches the notes' description. I did not read the `.glb` (the brief said not to) or re-run `inspect_glb.py`, so the structure claims (9,798 triangles, no rig, no animations) are unchecked. All evidence in the report is STATIC.
+
+OUTPUTS: `work/T001/review/s004/critic_report.md` (confirmed with ls).
+
+ISSUES:
+- **Unread inputs:** my read of `work/T001/briefs/s003-asset-curator.md` was refused by a permission rule, and a later listing of the briefs folder was refused too. The request and decisions files were not in my list. The CC0/CC-BY and "neon" requirements in the notes are therefore not checked against their source. Please check them.
+- **Licence rule:** for the user, via the Producer: is CC0/CC-BY the stated licence rule? The GDD names none.
+- **AI-generated source:** for the user, via the Producer: is an AI-generated source such as Sloyd acceptable?

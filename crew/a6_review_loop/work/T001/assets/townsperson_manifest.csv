@@ -1,0 +1,3 @@
+asset_id,purpose,type,used_by,format,status
+T001-townsperson-spaceman-lead,townsperson model,character mesh (static, no rig, no animation),World Designer; Software Engineer (after review),GLB (glTF 2.0 binary),placeholder
+T001-townsperson-astronaut1-lead,townsperson model,character mesh (rigged per listing; unverified),World Designer; Software Engineer (after review),BLEND (listed; not opened),lead

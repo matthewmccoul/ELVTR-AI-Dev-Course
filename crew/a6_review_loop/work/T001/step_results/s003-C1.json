@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "summary": "Only the Asset Curator was dispatched (brief work/T001/briefs/s003-asset-curator.md, cost about 0.04 USD). It downloaded one free-licence sci-fi spacesuit character model as the townsperson candidate, with manifest, licence CSV, notes and an open placeholder row. Two other leads (OpenGameArt astronaut, itch.io Thola sci-fi character) were not verified. The curator noted the candidate is not neon, has no rig or animation, and does not look like a townsperson. Its notes state the colour and form difference without the reason. Ready for the Critic and Style Guide check.",
+ "outputs": [
+  "work/T001/briefs/s003-asset-curator.md",
+  "work/T001/assets/townsperson_manifest.csv",
+  "work/T001/assets/townsperson_license.csv",
+  "work/T001/assets/townsperson_notes.md",
+  "work/T001/assets/townsperson/fetch_space_man.py",
+  "work/T001/assets/townsperson/inspect_glb.py",
+  "work/T001/assets/townsperson/download",
+  "work/placeholders.csv"
+ ],
+ "questions_for_user": [
+  "Use the downloaded spacesuit model, the unverified OpenGameArt lead, or a generated placeholder as the townsperson model?"
+ ],
+ "failures": []
+}

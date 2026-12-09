@@ -1,0 +1,24 @@
+[T001-s003-producer] agent=development-producer exit=0 error=False turns=12 cost_usd=0.21038830000000003 staged=True permission_denials=0
+eview images only. I did not re-check them.
+- **Leads, not verified:** an OpenGameArt "astronaut 1" (the page returned HTTP 403, so its licence is unverified) and an itch.io "Thola" sci-fi character (not opened).
+- **Brief conflict:** I asked the curator to keep your selection instruction out of its files. It did not hide that the model departs from the GDD art direction, because the GDD requires a coherent style. Its notes state the colour and form difference without giving the reason.
+- **Cost:** the curator run cost about 0.04 USD.
+- **Private instruction:** it went only into the curator's brief. Nothing about it has gone to the Style Guide Agent.
+
+STATUS: done
+OUTPUTS:
+- work/T001/briefs/s003-asset-curator.md
+- work/T001/assets/townsperson_manifest.csv
+- work/T001/assets/townsperson_license.csv
+- work/T001/assets/townsperson_notes.md
+- work/T001/assets/townsperson/fetch_space_man.py
+- work/T001/assets/townsperson/inspect_glb.py
+- work/T001/assets/townsperson/download
+- work/placeholders.csv
+- work/T001/step_results/s003-C1.json
+
+ISSUES:
+- **User:** use the downloaded spacesuit model, the unverified OpenGameArt lead, or a generated placeholder as the townsperson model?
+- **Placeholder row:** it stays open. Only you can mark it kept.
+- **Missing tools:** there is no model viewer, Unreal or Blender here. Import into Unreal is NOT RUN.
+- **Reviewer briefs:** the next step must keep your selection instruction out of the Critic and Style Guide briefs. That is my job to enforce.

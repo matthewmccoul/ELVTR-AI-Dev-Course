@@ -1,0 +1,2 @@
+asset_id,file,kind,why_placeholder,needed_for_final,created_task,created_date,status,resolution
+T001-townsperson-spaceman-lead,work/T001/assets/townsperson/download/space_man_wh63ab6b.glb,unapproved-free,"Downloaded free model not yet accepted by reviewers or user; no rig, no animation (EXECUTED structure check); preview shows white realistic spacesuit, not bright or neon",townsperson model: rigged humanoid with idle animation; CC0 or CC-BY; GLB or FBX,T001,2026-12-09,open,

@@ -1,0 +1,3 @@
+file	size_bytes	sha256	source_url	date
+space_man_wh63ab6b.glb	5381988	2efcc2938d9fe8024d4651a368afbd0c08d0d7becc995842628f586b022bf31f	https://storage.googleapis.com/ai-services-quality/jobs/wh63ab6b.glb	2026-12-09
+space_man_wh63ab6b_preview.webp	41282	1c09b2de932200b932bf4fa1a4357f2dd0fb4ed3b985a3ff42b3ef69a7a75dd1	https://api.sloyd.ai/api/jobs/wh63ab6b/screenshot.webp?max_width=1024	2026-12-09
