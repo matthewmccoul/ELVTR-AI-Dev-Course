@@ -24,6 +24,9 @@
 #                        the user approved.
 #   Sub-agents (fork): in a box whose roles include development-coder, the Software Engineer may start it (up to DD_MAX_PARALLEL at
 #                        once, through orchestration/dispatch_batch.sh); a coder starts nobody.
+#   DD_ASK_AGENTS       set only by run_pipeline.py, for one run at the top level (depth 0): the user's "tell/ask producer ..." named this agent and
+#                        the program validated the request. A read-only question run (label contains -askagent-), like a consultation: haiku,
+#                        Read/Glob/Grep, the consultation cost cap, the same task budget. Never passed to nested runs.
 #   A run without these variables is refused (exit 6).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -52,7 +55,7 @@ done
 
 # --- pipeline guard: only run_pipeline.py's Producer, and only the roles allowed in the current box ---
 guard() { echo "pipeline guard: refused: $*" >&2; flog guard-refusal "pipeline guard refused: $*" "$BRIEF"; exit 6; }
-MODE=work   # work = a normal job; consult = a read-only consultation; flag = a high-cost-flag assessment
+MODE=work   # work = a normal job; consult = a read-only consultation; flag = a high-cost-flag assessment; ask = a read-only question the USER put to one agent
 if [[ "${DD_STEP_LAUNCH:-}" == "1" ]]; then
   [[ "$AGENT" == "development-producer" ]] || guard "run_pipeline.py may only launch development-producer"
   CHILD_ALLOWED="${DD_ALLOWED_AGENTS:-}"; CHILD_CONSULT="${DD_CONSULT_AGENTS:-}"; CHILD_FLAG="${DD_FLAG_AGENTS:-}"   # the Producer gets the lists; its own children get none
@@ -62,7 +65,10 @@ else
     *" ${AGENT} "*) ;;
     *) if [[ " ${DD_CONSULT_AGENTS:-} " == *" ${AGENT} "* && "$LABEL" == *-consult-* ]]; then MODE=consult
        elif [[ " ${DD_FLAG_AGENTS:-} " == *" ${AGENT} "* && "$LABEL" == *-flag-* ]]; then MODE=flag
-       else guard "${AGENT} may not work in this box of the diagram (allowed here: ${DD_ALLOWED_AGENTS:-nobody}; consultations need a label containing -consult-, flag assessments -flag-)"; fi ;;
+       # ask: set only by run_pipeline.py itself (never inherited: the depth must be 0, so no agent's own command can start one) when the user's
+       # "tell/ask producer ..." names an action the Producer requested and the program validated. One named agent, read-only, like a consultation.
+       elif [[ " ${DD_ASK_AGENTS:-} " == *" ${AGENT} "* && "$LABEL" == *-askagent-* && "${DD_RUNNER_DEPTH:-0}" == "0" ]]; then MODE=ask
+       else guard "${AGENT} may not work in this box of the diagram (allowed here: ${DD_ALLOWED_AGENTS:-nobody}; consultations need a label containing -consult-, flag assessments -flag-, the user's questions -askagent-)"; fi ;;
   esac
   CHILD_ALLOWED=""; CHILD_CONSULT=""; CHILD_FLAG=""
   # Sub-agent rule (goal-oriented Software Engineer): in a box that allows development-coder, the Software Engineer may start it
@@ -120,10 +126,10 @@ fi
 ASHA="$(sha256sum "$AFILE" | cut -d' ' -f1)"; BSHA="$(sha256sum "$BRIEF" | cut -d' ' -f1)"
 ALLOW="$(python3 -I -c "import json,sys;a=json.load(open('orchestration/allowlists.json'));print(a.get(sys.argv[1], a['_test_default']))" "$KEY")"
 CAP="${DD_MAX_BUDGET_USD:-}"
-[[ "$MODE" == "consult" ]] && CAP="${DD_CONSULT_BUDGET_USD:-0.30}"   # a consultation is a few questions, not a job
+[[ "$MODE" == "consult" || "$MODE" == "ask" ]] && CAP="${DD_CONSULT_BUDGET_USD:-0.30}"   # a consultation is a few questions, not a job
 [[ -n "$CAP" ]] && EXTRA+=(--max-budget-usd "$CAP")
 MODEL="$(python3 -I -c "import json,sys;m=json.load(open('orchestration/models.json'));print(m.get(sys.argv[1], m['_default']))" "$AGENT")"
-[[ "$MODE" == "consult" ]] && MODEL="haiku"   # a consultation is one short, read-only question: always the cheap model, whatever the agent normally runs on
+[[ "$MODE" == "consult" || "$MODE" == "ask" ]] && MODEL="haiku"   # a consultation is one short, read-only question: always the cheap model, whatever the agent normally runs on
 
 TS="$(date -u +%Y%m%dT%H%M%SZ)"
 LOG="agent_design/tests/logs/${LABEL}__${TS}.json"
@@ -142,10 +148,13 @@ PROMPT="You are running as agent '${AGENT}'. Task label: ${LABEL}. Read and exec
 if [[ "$MODE" == "consult" ]]; then
   PROMPT="You are being CONSULTED as agent '${AGENT}', not given a job. Read the consultation brief at ${BRIEF}. You have read-only tools; write no files. The Producer sees no job for you in this task and asks whether you disagree. Answer briefly and end with exactly one line: CONSULT-REPLY: AGREE (no job for me now) or CONSULT-REPLY: DISAGREE (job: <what you would do and why>)."
 fi
-[[ "$MODE" == "consult" ]] && ALLOW="Read Glob Grep"
+if [[ "$MODE" == "ask" ]]; then
+  PROMPT="You are being ASKED a question as agent '${AGENT}' by the user (relayed by run_pipeline.py), not given a job. Task label: ${LABEL}. Read the brief at ${BRIEF}. You have read-only tools; write no files. Answer the question plainly and directly, in your own voice, in about 200 words or fewer. If you do not know, or cannot read what you need, say so; never invent. End with: STATUS: done."
+fi
+[[ "$MODE" == "consult" || "$MODE" == "ask" ]] && ALLOW="Read Glob Grep"
 set +e
 set -C   # noclobber: the redirect itself refuses to overwrite an existing log
-env -u DD_TIMEOUT_S -u DD_STEP_LAUNCH DD_ALLOWED_AGENTS="$CHILD_ALLOWED" DD_CONSULT_AGENTS="$CHILD_CONSULT" DD_FLAG_AGENTS="$CHILD_FLAG" \
+env -u DD_TIMEOUT_S -u DD_STEP_LAUNCH -u DD_ASK_AGENTS DD_ALLOWED_AGENTS="$CHILD_ALLOWED" DD_CONSULT_AGENTS="$CHILD_CONSULT" DD_FLAG_AGENTS="$CHILD_FLAG" \
   DD_RUNNER_DEPTH=$(( DEPTH + 1 )) DD_RUNNER_DEADLINE="$DEADLINE" \
   timeout --kill-after=30 "$TMO" claude -p "${EXTRA[@]}" --model "$MODEL" --agent "$AGENT" --allowedTools "$ALLOW" \
   --output-format json "$PROMPT" > "$LOG"

@@ -293,6 +293,16 @@ def write_task_records(t):
                   f"- Outputs: {', '.join(h.get('outputs') or []) or '(none)'}",
                   f"- Arrow taken: {h.get('arrow') or '(none)'}", ""]
     write_atomic(d / "history.md", "\n".join(lines) + "\n")
+    if t.get("producer_talk"):   # a record only: no brief reads it, and nothing in it changes a plan
+        lines = [f"# Task {t['id']}: what the user said to the Producer without choosing (their exact words)", ""]
+        for x in t["producer_talk"]:
+            lines += [f"## {x['time']}: {x['kind']} producer", "- The user's words, word for word:", "", "> " + x["words"].replace("\n", "\n> "), "",
+                      f"- The Producer's reply: {x.get('producer_reply') or '(none)'}"]
+            for y in x.get("asked", []):
+                lines += [f"- Asked {y['agent']}: {y['question']}", f"  - " + (f"could not be asked: {y['problem']}" if y["problem"] else "its answer, word for word:"), ""]
+                if not y["problem"]:
+                    lines += ["> " + y["answer"].replace("\n", "\n> "), ""]
+        write_atomic(d / "producer_talk.md", "\n".join(lines) + "\n")
     if not failure_log.paths(t["id"])[1].exists():
         failure_log.render(t["id"])
 
@@ -915,7 +925,7 @@ def check_models(c, prefix, reasons):
             continue
         if not isinstance(mu, dict) or not mu:
             continue
-        want = "haiku" if "-consult-" in r["label"] else model_alias(r["agent"])   # consultations always run on haiku (invoke_agent.sh)
+        want = "haiku" if ("-consult-" in r["label"] or "-askagent-" in r["label"]) else model_alias(r["agent"])   # consultations always run on haiku (invoke_agent.sh)
         if not any(want in k.lower() for k in mu):
             reasons.append(f"run {r['label']} ({r['agent']}) is set to {want} in orchestration/models.json but ran on {', '.join(mu)}")
 
@@ -1042,16 +1052,6 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
               "say so in questions_for_user instead of ignoring it.", ""]
         for x in engaged:   # the text itself, so nothing depends on the Producer opening the file
             L += [f"### `{x}`", "```markdown", (ROOT / x).read_text(encoding="utf-8")[:6000].rstrip(), "```", ""]
-    notes = t.get("producer_notes") or []
-    if notes:
-        L += ["", "## Notes from the user (not a choice)",
-              "The user sent you these while a question was waiting. They are the user's own words, oldest first. No decision was made by them. "
-              "Follow them for this box where the diagram allows; if one cannot be followed, say so in questions_for_user."]
-        for n in notes:
-            L += ["", f"- {n['kind']} ({n['time']}): " + n["text"].strip()[:2000]]
-            if n.get("answer"):
-                L += [f"  - Your answer to the user then: " + n["answer"].strip()[:1500]]
-        L += [""]
     L += send_back_lines(flow, t, box)
     prior = earlier_attempts(t, box)
     if prior and roles:
@@ -1316,7 +1316,6 @@ def run_box(flow, st, box):
     if not reasons and packet_text is not None and box == c["budget_proposed_in_box"]:
         write_roster(flow, t, packet_text)
     t["engaged_next"] = []   # the engaged plan covered this box only
-    t["producer_notes"] = []   # so did the user's notes to the Producer
     t["history"].append({"step": t["step"], "box": box, "label": flow.nodes[box]["label"],
                          "outcome": "done" if not reasons else "did not finish",
                          "summary": (result or {}).get("summary") if not reasons else "; ".join(reasons),
@@ -2378,8 +2377,29 @@ def freeze_next(st):
 NOTE_RE = re.compile(r"^\s*(?:engage\b[\s:,.-]*)?(tell|ask)\s+(?:the\s+)?producer\b[\s:,.-]*(.*)$", re.I | re.S)
 
 
-def ask_producer(flow, st, p, text):
-    """The user asked the Producer a question while a question of theirs is waiting. One short Producer run answers it. Returns (answer, reasons)."""
+MAX_ASK_ACTIONS = 3   # what one "tell/ask producer" may start at most: a few one-off questions to named agents
+
+
+def resolve_agent(c, name):
+    """The agent the Producer named in a request, as one of the agents that can be asked (the ones it works with); None if the name fits none, or fits several."""
+    def norm_name(x):
+        x = re.sub(r"[^a-z0-9]+", " ", str(x or "").lower()).strip()
+        x = re.sub(r"^(the )?(development )?", "", x)
+        return re.sub(r" agent$", "", x).strip()
+    key = norm_name(name)
+    if not key:
+        return None
+    roles = {r: {norm_name(r), norm_name(role_display(r))} for r in other_roles(c)}
+    hit = [r for r, names in roles.items() if key in names]
+    if not hit:   # a part of a name ("the curator"): only if exactly one agent has all of those words
+        words = set(key.split())
+        hit = [r for r, names in roles.items() if any(words <= set(n.split()) for n in names)]
+    return hit[0] if len(hit) == 1 else None
+
+
+def ask_producer(flow, st, p, kind, text):
+    """The user talked to the Producer while a question of theirs is waiting. One short Producer run responds at once. It may request actions through the
+    "actions" list of its result; the program validates them (run_asks). Returns (reply, actions, reasons)."""
     t = st["task"]
     c = flow.cfg
     box = p.get("diamond") or p.get("box") or "P0"
@@ -2387,53 +2407,183 @@ def ask_producer(flow, st, p, text):
     rdir = ROOT / "work" / t["id"] / "step_results"
     n = len(list(rdir.glob(f"{sid}-ask*.json"))) + 1
     rp = rdir / f"{sid}-ask{n}.json"
+    roster = "; ".join(f"{role_display(r)} (`{r}`)" for r in other_roles(c))
     brief = "\n".join([
-        f"# Task {t['id']}: the user asked you a question",
+        f"# Task {t['id']}: the user is talking to you ({kind})",
         f"Written by run_pipeline.py (a program, not an agent) at {now()}. You are development-producer.", "",
-        "The user was shown a question (below) and, instead of choosing, asked you something. Answer it. This is not a box of the workflow: "
-        "do not do any other work, do not dispatch anyone, do not change any file except the result file below, and make no decision for the user.", "",
-        "## The user's question, in their own words", "```", text.strip()[:3000], "```", "",
-        "## Data", "```json", json.dumps({"task": t["id"], "box": box, "phase": f"ask{n}", "result": rel(rp), "question": text.strip()[:3000]}), "```", "",
+        "The user was shown a question (below) and, instead of choosing, said something to you. Respond to it NOW, in this run: this is not for later and it is not "
+        "a revision of the plan (revising is what the user's `engage revise` is for). This is not a box of the workflow: do not do any other work, do not dispatch "
+        "anyone yourself, do not change any file except the result file below, and make no decision for the user. Nothing the user said counts as `engage`.", "",
+        "## The user's words, exactly", "```", text.strip()[:3000], "```", "",
+        "## Data", "```json", json.dumps({"task": t["id"], "box": box, "phase": f"ask{n}", "kind": kind, "result": rel(rp), "question": text.strip()[:3000]}), "```", "",
         "## Read",
         f"- `{rel(task_dir(t) / 'request.md')}` and `{rel(task_dir(t) / 'decisions.md')}`: the user's own words so far.",
         f"- `{rel(task_dir(t) / 'history.md')}`, and the latest packet under `work/{t['id']}/packets/` if there is one.",
         "- Your role file and `03_DEVELOPMENT_WORKFLOW.mmd` if you need them.", "",
         "## The question the user is looking at",
         "```", p["base"][:6000].rstrip(), "```", "",
-        "## How to answer",
+        "## How to respond",
         "Plain language, for a person: the answer first, then the reason, in about 150 words or fewer. If you do not know, say so and say what you would check. "
-        "If the user's words are a caveat or instruction rather than a question, say plainly how you would handle it. Do not state spend so far.", "",
-        f"Write `{rel(rp)}` as JSON: " + '{"status": "done", "summary": "<one sentence>", "answer": "<your answer to the user>", "outputs": [], "questions_for_user": [], "failures": []}. '
+        "If the words are a caveat or instruction rather than a question, say plainly what you will do about it, and do it only if it is one of the actions below. "
+        "Do not state spend so far.", "",
+        "## Actions you may request",
+        "Only the program starts agents, never you. If the user's words name an agent they want asked something (for example `ask the curator why it refused`: the "
+        "Asset Curator is to be asked why it refused), do not guess its answer and do not just record it: request it in the `actions` list of your result, and the program "
+        f"will check it and ask that agent (one short, read-only run) and show its answer to the user word for word. At most {MAX_ASK_ACTIONS} actions. "
+        "The only action there is: ask a named agent a question. Each action is `{\"agent\": \"<the agent's name>\", \"question\": \"<what to ask it, in the user's own words where "
+        "they gave the question>\"}`. If the words name no agent to ask, leave `actions` empty. You cannot request work, box runs, choices, file changes or plan changes this way. "
+        f"Agents that can be asked: {roster}.", "",
+        f"Write `{rel(rp)}` as JSON: " + '{"status": "done", "summary": "<one sentence>", "answer": "<your reply to the user>", "actions": [], "outputs": [], "questions_for_user": [], "failures": []}. '
         "Never write in `pipeline_state/`."])
     result, reasons = producer_phase(flow, st, box, sid, f"ask{n}", brief, rp)
     ans = str((result or {}).get("answer") or "").strip()
+    acts = (result or {}).get("actions")
     if not reasons and not ans:
         reasons.append(f"the Producer did not put an \"answer\" in {rel(rp)}")
-    return ans, reasons
+    return ans, (acts if acts is not None else []), reasons
+
+
+def agent_ask_brief(flow, t, role, words, question, n, sid):
+    rows = [r for r in ledger_total.rows(t["id"] + "-") if r["agent"] == role and r.get("log")]
+    earlier = [f"- `{r['label']}`: log `{r['log']}`, brief `{r.get('brief')}`" for r in rows[-8:]]
+    return "\n".join([
+        f"# Task {t['id']}: the user asks you a question",
+        f"Written by run_pipeline.py (a program) at {now()}. You are {role} ({role_display(role)}). This is a question, not a job: write no files.", "",
+        "The user (through the Producer, and checked by the program) asked you the question below. Answer it yourself, from what you can read. Do not guess for someone else.", "",
+        "## The question", "```", question.strip()[:3000], "```", "",
+        "## The user's own words that led to it", "```", words.strip()[:3000], "```", "",
+        "## What you can read",
+        f"- `{rel(task_dir(t) / 'request.md')}`, `{rel(task_dir(t) / 'decisions.md')}`, `{rel(task_dir(t) / 'history.md')}`: the task so far.",
+        f"- `work/{t['id']}/`: the task's briefs, packets and outputs. `{rel(task_dir(t) / 'failures.md')}`: the failure log.",
+        "- `agent_design/tests/logs/` and `agent_design/tests/run_ledger.csv`: the logs and ledger of every run.",
+        "- Your own earlier runs in this task (what you did and why) :" if earlier else "- You have no earlier run recorded in this task.", *earlier, "",
+        "## How to answer",
+        "Plain words, the answer first and then the reason, in about 200 words or fewer. If you cannot read what you need, or you do not know, say so. Never invent.", ""])
+
+
+def ask_agent(flow, st, box, sid, n, role, question, words):
+    """One bounded, read-only run of one named agent, started by this program with the guards of orchestration/invoke_agent.sh
+    (the consultation cap, haiku, Read/Glob/Grep, the task budget, the ledger). One retry after a run that failed; none after a refusal.
+    Returns (answer, reason): the agent's own words, or why there are none."""
+    c, t = flow.cfg, st["task"]
+    short = role_short(role)
+    prefix = f"{t['id']}-{sid}-"
+    bp = ROOT / "work" / t["id"] / "briefs" / f"{sid}-askagent{n}-{short}.md"
+    bp.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(bp, agent_ask_brief(flow, t, role, words, question, n, sid))
+    env = {k: v for k, v in os.environ.items() if not k.startswith("DD_")}
+    env.update({"DD_ALLOWED_AGENTS": "", "DD_ASK_AGENTS": role, "DD_LABEL_PREFIX": prefix, "DD_TASK_PREFIX": t["id"] + "-", "DD_BOX": box,
+                "DD_CONSULT_BUDGET_USD": f"{c.get('consult_cap_usd', 0.3):.2f}", "CLAUDE_CODE_EFFORT_LEVEL": c["effort"]})
+    if t.get("budget_usd") is not None:
+        env["DD_TASK_BUDGET_USD"] = f"{t['budget_usd']:.2f}"
+    tmo = int(c.get("ask_agent_timeout_s", 600))
+    reason = ""
+    for attempt in (1, 2):
+        tag = "" if attempt == 1 else "-retry1"
+        label = f"{prefix}askagent-{n}-{short}{tag}"
+        logp = task_dir(t) / "step_logs" / f"{sid}-ask{n}-{short}{tag}.txt"
+        logp.parent.mkdir(parents=True, exist_ok=True)
+        save_state(st)
+        before = snapshot(t)
+        cmd = [str(INVOKE), role, rel(bp), label, "--staged", "--timeout", str(tmo)]
+        print(f"[{now()}] task {t['id']} step {t['step']}: the user's question to {role} is running (log: {rel(logp)})", flush=True)
+        with logp.open("w", encoding="utf-8") as f:
+            rc, stuck = run_watched(cmd, env, f, c)
+        rs = []
+        if stuck:
+            rs.append(stuck)
+        rs += tamper_reasons(t, before)
+        ans = ""
+        rows = [r for r in ledger_total.rows(label) if r["label"] == label]
+        if rc != 0:
+            rs.append(plain_reason(f"the run ended with exit code {rc} (log: {rel(logp)})"))
+        elif not rows:
+            rs.append(f"no ledger row was recorded for {label}")
+        else:
+            try:
+                d = json.loads((ROOT / rows[-1]["log"]).read_text(encoding="utf-8"))
+                ans = str(d.get("result") or "").strip() if not d.get("is_error") else ""
+                if not ans:
+                    rs.append(f"it gave no answer (log: {rows[-1]['log']})")
+            except (OSError, ValueError, KeyError):
+                rs.append("its log could not be read")
+            check_models(c, label, rs)
+        if not rs:
+            return ans, ""
+        evidence = [rel(logp), rel(bp)] + ([rows[-1]["log"]] if rows and rows[-1].get("log") else [])
+        reason = "; ".join(rs)
+        flog(t, "ask-agent-failed", f"the user's question to {role} failed" + (" (after one retry)" if attempt == 2 else "") + ": " + reason,
+             label=label, box=box, agent=role, evidence=evidence,
+             action=("tried once more" if attempt == 1 and rc not in (2, 3, 4, 5, 6) and not stuck and not any(x.startswith(("files in pipeline_state", "the failure log")) for x in rs)
+                     else "none; the user was told and the question is still waiting"))
+        if rc in (2, 3, 4, 5, 6) or stuck or any(x.startswith(("files in pipeline_state", "the failure log")) or "is set to" in x for x in rs):
+            break   # a refusal, a stuck run, tampering or the wrong model does not get better by running it again
+    return "", reason
+
+
+def run_asks(flow, st, p, box, sid, actions, words):
+    """Validate the actions the Producer requested and carry out the ones that are allowed. Returns one (agent label, question, answer, problem) per action."""
+    c, t = flow.cfg, st["task"]
+    out = []
+    if not isinstance(actions, list):
+        actions = []
+        out.append(("", "", "", "the Producer's \"actions\" was not a list, so nothing was asked of anyone"))
+    n0 = len(list((ROOT / "work" / t["id"] / "briefs").glob(f"{sid}-askagent*"))) if (ROOT / "work" / t["id"] / "briefs").is_dir() else 0
+    for i, a in enumerate(actions):
+        if i >= MAX_ASK_ACTIONS:
+            out.append(("", "", "", f"only {MAX_ASK_ACTIONS} questions to agents can be started by one message; the rest were not asked"))
+            break
+        if not isinstance(a, dict):
+            out.append(("", "", "", "one requested action was not an {\"agent\", \"question\"} object; it was not carried out"))
+            continue
+        named = str(a.get("agent") or "").strip()
+        q = str(a.get("question") or "").strip()
+        role = resolve_agent(c, named)
+        if role is None:
+            known = ", ".join(role_display(r) for r in other_roles(c))
+            msg = f"there is no agent called {named!r} that can be asked. The agents that can be asked are: {known}"
+            flog(t, "invalid-request", f"the Producer requested a question to an agent that does not exist or cannot be asked ({named!r}); nothing was run",
+                 box=box, evidence=[rel(ROOT / "work" / t["id"] / "step_results")], action="nothing was run; the user was told and the question is still waiting")
+            out.append((named or "(no agent named)", q, "", msg))
+            continue
+        if not q:
+            kind = "task" if a.get("task") else "question"
+            msg = ("the request was for work (a task), not a question; from here an agent can only be asked a question, so it was not carried out"
+                   if kind == "task" else "the request had no question in it, so nothing was asked")
+            flog(t, "invalid-request", f"the Producer's request for {role} was not a question ({msg}); nothing was run", box=box, agent=role,
+                 action="nothing was run; the user was told and the question is still waiting")
+            out.append((role_display(role), str(a.get("task") or ""), "", msg))
+            continue
+        ans, why = ask_agent(flow, st, box, sid, n0 + i + 1, role, q, words)
+        out.append((role_display(role), q, ans, why))
+    return out
 
 
 def handle_note(flow, st, p, kind, text):
-    """'tell producer ...' / 'ask producer ...': the user talks to the Producer without choosing. Nothing moves; the question stays waiting."""
+    """'tell producer ...' / 'ask producer ...': the user says something to the Producer without choosing. The Producer responds NOW; anything it requests
+    (asking a named agent a question) the program validates and carries out. Nothing moves, no choice is made, and the words do not change the plan or any later brief."""
     t = st["task"]
     text = text.strip()
     if not text:
         p["message"] = f"Producer: Nothing was sent. After '{kind} producer' write what you want to say.\n\n" + p["base"]
         return
-    note = {"time": now(), "kind": "question" if kind == "ask" else "caveat", "text": text}
-    if kind == "ask":
-        ans, reasons = ask_producer(flow, st, p, text)
-        if reasons:
-            p["message"] = ("Producer: I could not answer that: " + "; ".join(plain_reason(r) for r in reasons)
-                            + ". Your question is kept for the Producer's next brief.\n\n" + p["base"])
-        else:
-            note["answer"] = ans
-            p["message"] = f"Producer's answer to your question:\n\n{ans}\n\n----- your question is still waiting; nothing was chosen -----\n\n" + p["base"]
+    reply, acts, reasons = ask_producer(flow, st, p, kind, text)
+    sid = f"s{t['step']:03d}"
+    box = p.get("diamond") or p.get("box") or "P0"
+    parts, asked = [], []
+    if reasons:
+        parts.append("Producer: I could not respond to that: " + "; ".join(plain_reason(r) for r in reasons) + ". Nothing was asked of anyone.")
     else:
-        p["message"] = ("Producer: Noted. I will hand this to the Producer, word for word, with its next brief. Nothing was chosen and nothing ran:\n\n> "
-                        + text + "\n\n----- your question is still waiting -----\n\n" + p["base"])
-    t.setdefault("producer_notes", []).append(note)
-    t["decisions"].append({"time": now(), "after_step": t["step"], "question": p["question"] + f" ({note['kind']} sent to the Producer; no choice made)",
-                           "options": [o["text"] for o in p["options"]], "choice": None, "reply": text})
+        parts.append("Producer's reply:\n\n" + reply)
+        for who, q, ans, why in run_asks(flow, st, p, box, sid, acts, text):
+            if why:
+                parts.append((f"{who} could not be asked" + (f" (\"{q}\")" if q else "") + f": {why}.") if who else f"Not carried out: {why}.")
+            else:
+                parts.append(f"{who} was asked: \"{q}\"\n{who}'s answer, word for word:\n\n" + "\n".join("> " + x for x in ans.splitlines()))
+            asked.append({"agent": who, "question": q, "answer": ans, "problem": why})
+    p["message"] = "\n\n".join(parts) + "\n\n----- your question is still waiting; nothing was chosen; nothing you said counts as engage -----\n\n" + p["base"]
+    t.setdefault("producer_talk", []).append({"time": now(), "kind": kind, "words": text, "producer_reply": reply, "producer_problems": reasons, "asked": asked})
+    write_task_records(t)
 
 
 def handle_reply(flow, st, reply):

@@ -424,34 +424,113 @@ check("a critic that keeps failing is tried three times in all, then the box sto
       "did not finish" in m and "ended with exit code 1" in m and "after 2 automatic retries" in m
       and "label T001-s004-critic-retry2" in lg and "label T001-s004-critic-retry3" not in lg, m + lg)
 
-# "tell producer ..." / "ask producer ...": the user talks to the Producer without choosing; the question stays waiting
+# "tell producer ..." / "ask producer ...": the user says something to the Producer without choosing. The Producer responds NOW; what it requests
+# (asking a named agent a question) the program validates and carries out; the question stays waiting; nothing is chosen; nothing is carried to a later brief.
+def ledger_rows(b):
+    import csv
+    f = b.T / "agent_design/tests/run_ledger.csv"
+    return list(csv.DictReader(f.open())) if f.exists() else []
+
+def decisions_n(b): return len(b.state()["task"]["decisions"])
+
 b = Box("note"); b.run(); m0 = b.reply("a test request")
-before = b.state()["task"]["position"]
+before = b.state()["task"]["position"]; nd = decisions_n(b)
+b.plan({"ask": {"answer": "Fine, I will keep it in mind.", "actions": []}})
 m = b.reply("tell the producer the townsperson must be free of any copyright claim")
 st = b.state()
-check("'tell the producer ...' records the note, shows it word for word, runs nothing, and the same question stays waiting",
-      "Noted." in m and "> the townsperson must be free of any copyright claim" in m and "You approve the starting brief?" in m
-      and "producer answered a question" not in b.log() and st["pending"] is not None and st["task"]["position"] == before
-      and st["task"]["producer_notes"][0]["kind"] == "caveat", m[:300])
-b.plan({"ask": {"answer": "Because the request names one asset."}})
-m = b.reply("engage ask producer why only one model?")
-check("'engage ask producer ...' runs one short Producer run, shows its answer first, and the same question stays waiting with nothing chosen",
-      m.startswith("Producer's answer to your question:") and "Because the request names one asset." in m and "You approve the starting brief?" in m
-      and "producer answered a question: engage ask" not in b.log() and "producer answered a question: why only one model?" in b.log()
-      and b.state()["pending"] is not None and b.state()["task"]["decisions"][-1]["choice"] is None, m[:300] + b.log())
+check("'tell the producer ...' runs the Producer at once (not a note for later), shows its reply, and the same question stays waiting with nothing chosen",
+      m.startswith("Producer's reply:") and "Fine, I will keep it in mind." in m and "You approve the starting brief?" in m
+      and "producer answered a question: the townsperson must be free of any copyright claim (kind tell" in b.log()
+      and st["pending"] is not None and st["task"]["position"] == before and decisions_n(b) == nd and "producer_notes" not in st["task"], m[:400] + b.log())
+check("the Producer started by a tell/ask has no right to dispatch or consult anyone itself", "allowed []" in b.log() and "consult []" in b.log(), b.log())
+check("a tell/ask with no action named starts no other agent", not [r for r in ledger_rows(b) if "askagent" in r["label"]], b.log())
+b.plan({"ask": {"answer": "I will have the Asset Curator ask itself.", "actions": [{"agent": "Asset Curator", "question": "why did you refuse?"}]},
+        "askagent": {"development-asset-curator": {"answer": "I refused because the asset had no licence.\nSecond line."}}})
+m = b.reply("engage ask producer ask the curator why it refused")
+st = b.state(); rows = [r for r in ledger_rows(b) if "askagent" in r["label"]]
+check("'ask producer ask the curator why it refused': the Producer asks for the Asset Curator, the program runs the Asset Curator once (read-only, haiku, consultation cap), "
+      "and the Curator's own answer is shown word for word with the Producer's reply above the same waiting question",
+      m.startswith("Producer's reply:") and "Asset Curator was asked: \"why did you refuse?\"" in m
+      and "> I refused because the asset had no licence.\n> Second line." in m and m.index("I refused") < m.index("still waiting") < m.index("You approve the starting brief?")
+      and len(rows) == 1 and rows[0]["agent"] == "development-asset-curator"
+      and "development-asset-curator was asked by the user: why did you refuse? (label T001-s001-askagent-1-asset-curator, model haiku, tools [Read Glob Grep], cap 0.30)" in b.log()
+      and st["pending"] is not None and st["task"]["position"] == before and decisions_n(b) == nd, m[:600] + b.log())
+check("the question stays waiting, no choice is recorded, no box ran, and nothing the user said counts as engage",
+      not st["task"].get("engaged_next") and not list((b.T / "pipeline_state/tasks/T001/next_engaged").glob("*"))
+      and [h["box"] for h in st["task"]["history"]] == ["P0"] and st["task"]["budget_usd"] is None, m[:200])
+talk = b.read("pipeline_state/tasks/T001/producer_talk.md")
+check("what was said and answered is kept in producer_talk.md (a record only), word for word, and not in decisions.md",
+      "ask the curator why it refused" in talk and "I refused because the asset had no licence." in talk
+      and "ask the curator why it refused" not in b.read("pipeline_state/tasks/T001/decisions.md"), talk)
+check("an ask run is charged to the task's ledger", float(rows[0]["cost_usd"] or 0) > 0, rows)
+# a named agent that does not exist
+b.plan({"ask": {"answer": "I will ask them.", "actions": [{"agent": "Cheese Wizard", "question": "why?"}]}})
+n_rows = len([r for r in ledger_rows(b) if "askagent" in r["label"]])
+m = b.reply("ask producer ask the cheese wizard why")
+es = flog_entries(b)
+check("a named agent that does not exist: nothing is run, a clear message names it and the agents that can be asked, the failure log has an entry, and the question stays waiting",
+      "no agent called 'Cheese Wizard'" in m and "Asset Curator" in m and "You approve the starting brief?" in m and len([r for r in ledger_rows(b) if "askagent" in r["label"]]) == n_rows
+      and any(e["kind"] == "invalid-request" and "Cheese Wizard" in e["summary"] for e in es) and b.state()["pending"] is not None, m[:500] + str(es))
+# the Producer asks for a task instead of a question: not carried out
+b.plan({"ask": {"answer": "Done.", "actions": [{"agent": "QA Tester", "task": "test everything"}]}})
+n_rows = len([r for r in ledger_rows(b) if "askagent" in r["label"]])
+m = b.reply("tell producer have QA test everything")
+check("an action that is work, not a question, is not carried out and the user is told so",
+      "from here an agent can only be asked a question" in m and len([r for r in ledger_rows(b) if "askagent" in r["label"]]) == n_rows and "You approve the starting brief?" in m, m[:500])
+# the named agent fails (both tries)
+b.plan({"ask": {"answer": "I will ask.", "actions": [{"agent": "development-asset-curator", "question": "why?"}]},
+        "askagent": {"development-asset-curator": {"exit": 1}}})
+m = b.reply("ask producer ask the curator why")
+es = flog_entries(b)
+check("a named agent that fails is tried once more, then the message says it could not be asked, the failure log has the entries, and the question stays waiting",
+      "Asset Curator could not be asked" in m and "exit code 1" in m and "You approve the starting brief?" in m
+      and "askagent-2-asset-curator-retry1" in b.log() and "askagent-2-asset-curator-retry2" not in b.log()
+      and any(e["kind"] == "ask-agent-failed" and "after one retry" in e["summary"] for e in es) and any(e["kind"] == "exit" and "askagent" in e["label"] for e in es)
+      and b.state()["pending"] is not None, m[:500] + str(es)[-600:])
+# fails once, the retry works
+b.plan({"ask": {"answer": "I will ask.", "actions": [{"agent": "development-asset-curator", "question": "why?"}]},
+        "askagent": {"development-asset-curator": {"attempts": [{"exit": 1}, {"answer": "Second time lucky."}]}}})
+m = b.reply("ask producer ask the curator why")
+check("a named agent that fails once and answers on its one retry: its answer is shown", "> Second time lucky." in m, m[:500])
+# an empty answer
+b.plan({"ask": {"answer": "I will ask.", "actions": [{"agent": "development-asset-curator", "question": "why?"}]},
+        "askagent": {"development-asset-curator": {"empty": True}}})
+m = b.reply("ask producer ask the curator why")
+check("an agent that gives no answer is reported as such", "could not be asked" in m and "gave no answer" in m, m[:500])
+# the guard: budget reached
+b.plan({"ask": {"answer": "I will ask.", "actions": [{"agent": "development-asset-curator", "question": "why?"}]}})
+tt = json.loads((b.T / "pipeline_state/state.json").read_text()); import csv as _csv; tt["task"]["budget_usd"] = sum(float(r["cost_usd"] or 0) for r in ledger_rows(b)) + 0.01   # the Producer run still fits; the agent after it does not
+(b.T / "pipeline_state/state.json").write_text(json.dumps(tt))
+n_rows = len([r for r in ledger_rows(b) if "askagent" in r["label"]])
+m = b.reply("ask producer ask the curator why")
+check("the budget guard applies: past the task's approved budget the agent is not run, the program's own refusal is the reason, and the question stays waiting",
+      "could not be asked" in m and "refused by the program's own guard" in m and "approved budget" in m
+      and len([r for r in ledger_rows(b) if "askagent" in r["label"]]) == n_rows and "You approve the starting brief?" in m, m[:600])
+# the Producer itself fails
 b.plan({"ask": {"exit": 1}})
 m = b.reply("ask producer will this work?")
-check("if the Producer cannot answer, the message says so plainly, keeps the question waiting and keeps the user's words for the next brief",
-      m.startswith("Producer: I could not answer that") and "You approve the starting brief?" in m
-      and b.state()["task"]["producer_notes"][-1]["text"] == "will this work?", m[:300])
+check("if the Producer cannot respond, the message says so plainly, nothing is asked of anyone, and the question stays waiting",
+      m.startswith("Producer: I could not respond to that") and "Nothing was asked of anyone" in m and "You approve the starting brief?" in m, m[:300])
 b.plan({})
 m = b.reply("Approved brief")
 brief = b.read("pipeline_state/tasks/T001/step_briefs/s002-P.md")
-check("the user's notes (and the Producer's earlier answer) are in the next Producer brief, and are cleared after that box",
-      "Notes from the user (not a choice)" in brief and "the townsperson must be free of any copyright claim" in brief
-      and "Because the request names one asset." in brief and not b.state()["task"].get("producer_notes"), brief[-600:])
+check("nothing the user said to the Producer is carried into the next brief (it cannot change the plan), and no notes are kept",
+      "Notes from the user" not in brief and "townsperson" not in brief and "why did you refuse" not in brief and "no licence" not in brief
+      and "producer_notes" not in b.state()["task"], brief[-600:])
 b2 = Box("note_empty2"); b2.run(); b2.reply("a test request"); m = b2.reply("tell producer")
 check("'tell producer' with nothing after it sends nothing and says so", "Nothing was sent" in m and "You approve the starting brief?" in m, m[:300])
+# the guard in invoke_agent.sh: an ask-mode run only from the program at the top level
+(b2.T / "work" / "T001").mkdir(parents=True, exist_ok=True)
+(b2.T / "work/T001/x.md").write_text("brief")
+def inv(extra):
+    return subprocess.run(["orchestration/invoke_agent.sh", "development-asset-curator", "work/T001/x.md", "T001-s001-askagent-1-asset-curator", "--staged"],
+                          cwd=b2.T, env={**b2.env, "DD_LABEL_PREFIX": "T001-s001-", "DD_TASK_PREFIX": "T001-", "DD_ALLOWED_AGENTS": "", **extra}, capture_output=True, text=True)
+r = inv({})
+check("a question run with no DD_ASK_AGENTS is refused by the guard", r.returncode == 6 and "may not work in this box" in r.stderr, r.stderr)
+r = inv({"DD_ASK_AGENTS": "development-asset-curator", "DD_RUNNER_DEPTH": "1"})
+check("a question run started by an agent's own command (nested) is refused by the guard", r.returncode == 6, r.stderr)
+r = inv({"DD_ASK_AGENTS": "development-qa-tester"})
+check("a question run for an agent other than the one the program named is refused", r.returncode == 6, r.stderr)
 
 STYLE_REVISE = {"style": {"report": "Read check: x\nVerdict: revise\n"}}
 b, m = at_cr("rv_fail", STYLE_REVISE)
