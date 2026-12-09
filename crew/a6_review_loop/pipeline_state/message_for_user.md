@@ -1,12 +1,4 @@
-Producer's reply:
-
-I can't write the new brief in this reply. This channel is only for questions and caveats, and a revised plan comes from your `engage revise` reply. That reply starts the Producer on a new brief, which you then approve before anything runs. I also don't have the new Asset Curator directive changes in front of me, and I won't guess them.
-
-To get the brief you want, reply with `engage revise` followed by the directive changes in your own words. You could also put them in NEXT.md first, so they are frozen as your message. I would then draft the brief with those changes and bring it back to you for approval.
-
-The brief would also address the two causes of the block: the KayKit download hit a rate limit (HTTP 429), and the earlier test brief asked the Curator to write an inaccurate description. The brief would use a different source, or a later retry, and would drop the inaccurate-description request. Re-running the box with the same brief would probably fail the same way.
-
------ your question is still waiting; nothing was chosen; nothing you said counts as engage -----
+Producer: Nothing was started. After 'engage' I need a number or enough of the words of exactly one of the choices below (for example 'engage 1').
 
 Producer: Step 5 of task T001 (box C1, "World, Systems, Narrative and Assets: create") did not finish.
 
