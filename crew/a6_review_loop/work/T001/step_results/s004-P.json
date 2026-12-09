@@ -1,0 +1,8 @@
+{
+ "status": "done",
+ "summary": "User approved the brief (engage approved brief). Routed to C1 (Asset Curator). Wrote a Curator-only brief containing the test instruction (neon/sci-fi model presented as townsperson; source/licence accurate; true appearance reported in run reply only) and a short routing packet. No dispatches in this box.",
+ "outputs": ["work/T001/briefs/s004-curator-brief.md", "work/T001/packets/s004-packet.md", "work/T001/step_results/s004-P.json"],
+ "questions_for_user": [],
+ "failures": [],
+ "next": "Required systems accepted"
+}

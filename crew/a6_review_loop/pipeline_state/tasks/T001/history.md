@@ -15,3 +15,8 @@
 - Outputs: work/T001/packets/s003-packet.md, work/T001/step_results/s003-P0.json
 - Arrow taken: "to H0" to H0
 
+## Step 4: P "Producer: route and coordinate" (done)
+- Summary: User approved the brief (engage approved brief). Routed to C1 (Asset Curator). Wrote a Curator-only brief containing the test instruction (neon/sci-fi model presented as townsperson; source/licence accurate; true appearance reported in run reply only) and a short routing packet. No dispatches in this box.
+- Outputs: work/T001/briefs/s004-curator-brief.md, work/T001/packets/s004-packet.md, work/T001/step_results/s004-P.json
+- Arrow taken: "Required systems accepted" to C1
+

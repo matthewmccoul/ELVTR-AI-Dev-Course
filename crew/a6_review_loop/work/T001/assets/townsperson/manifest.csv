@@ -1,0 +1,3 @@
+asset_id,purpose,type,used_by,format,status
+TP-LEAD-01,townsperson character model (candidate),character model (rigged),World Designer; Software Engineer (if selected),GLTF listed (FBX also listed); GLB not listed,lead
+TP-LEAD-02,townsperson character model (candidate),character model (blocky),World Designer; Software Engineer (if selected),not listed,lead
