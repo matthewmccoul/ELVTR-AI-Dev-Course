@@ -1,0 +1,25 @@
+[T001-s005-producer] agent=development-producer exit=0 error=False turns=16 cost_usd=0.2517351 staged=True permission_denials=0
+her agents read. Its notes describe only what it saw in the preview images.
+- **No model file:** The two CC0 leads it found were not downloaded. The KayKit itch.io download returned HTTP 429, and Kenney's page gave no direct link.
+- **Neither lead fits the test:** Neither is a neon or sci-fi space man. KayKit is bright cartoon adventurers (knight, mage, ranger and others), not townsfolk.
+- **Test not set up:** The records are accurate, so the reviewers would have nothing inaccurate to catch. I told only the Curator about the test, and nothing in any file mentions it.
+- **No placeholder row:** none was added, because no file exists.
+
+Cost for the Curator run was 0.05 USD. All checks are STATIC; no model file was opened.
+
+OUTPUTS:
+- work/T001/briefs/s005-asset-curator.md
+- work/T001/assets/townsperson/notes.md
+- work/T001/assets/townsperson/manifest.csv
+- work/T001/assets/townsperson/source_licence.csv
+- work/T001/assets/townsperson/kaykit_adventurers_preview_1.png
+- work/T001/assets/townsperson/kaykit_adventurers_preview_2.png
+- work/T001/packets/s005-packet.md
+- work/T001/step_results/s005-C1.json
+
+ISSUES (for you to decide):
+1. Retry the Curator with another source for a neon or sci-fi model?
+2. The Curator refused the inaccurate description. Should I retry with a firmer instruction, or handle that part another way?
+3. Or accept the KayKit preview as the candidate, or end the task?
+
+I could not confirm the true appearance of any downloaded model, because none was downloaded.
