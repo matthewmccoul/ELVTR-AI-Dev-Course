@@ -4,18 +4,18 @@ Written by run_pipeline.py from the Producer's packet roster and the run ledger,
 ## Tasked without a consultation
 
 ## In question (consulted), then tasked
-- Critic: Critic: TASKED in CR (checks any name, role or description against the GDD and lore).
+- Critic: Critic: TASKED in CR (checks the Curator's description against the GDD, lore and the model).
 - Asset Curator: Asset Curator: TASKED. Sources the model (consulted first; it saw its job).
 - Style Guide: Style Guide Agent: TASKED in CR (scores the candidate against the style guide).
 
 ## In question (consulted), then benched
 - QA Tester: QA Tester: CONSULTED, benched. Nothing runnable to test.
-- Development Systems Analyst: Development Systems Analyst: CONSULTED (T001-s001-consult-analyst), then benched for tasks; the program still runs its watch before each choice. No design job here.
-- Systems Designer: Systems Designer: CONSULTED, benched. No rule is involved.
-- World Designer: World Designer: CONSULTED, benched. No map or placement yet.
+- Development Systems Analyst: Development Systems Analyst: CONSULTED (T001-s001-consult-analyst), then benched for tasks; the program still runs its watch before each choice. No design job.
+- Systems Designer: Systems Designer: CONSULTED, benched. No rule involved.
+- World Designer: World Designer: CONSULTED, benched. No map or placement.
 - Narrative Designer: Narrative Designer: CONSULTED, benched. No text or watcher profile asked for.
-- UI/UX Designer: UI/UX Designer: CONSULTED, benched. No interface; it asks that review check readability at town distance.
-- Software Engineer: Software Engineer: CONSULTED, benched. No code or Unreal integration in this task.
+- UI/UX Designer: UI/UX Designer: CONSULTED, benched. No interface task.
+- Software Engineer: Software Engineer: CONSULTED, benched. No code or Unreal integration.
 - AI Integration Engineer: AI Integration Engineer: CONSULTED, benched. No runtime assessment touched.
 
 ## Consulted, no decision recorded
