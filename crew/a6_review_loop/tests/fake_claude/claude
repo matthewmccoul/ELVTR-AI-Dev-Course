@@ -45,6 +45,14 @@ def reviewer_or_analyst():
         rp.write_text(q.get("report", "Read check: x\n## Summary\nfake analysis\n"))
     out(plan.get("costs", {}).get(agent, plan.get("specialist_cost", 0.01)))
     sys.exit(q.get("exit", 0))
+if agent == "development-development-systems-analyst" and "CONSULTED" not in prompt:   # the program-started watch: it writes its thoughts file
+    _b = re.search(r"brief at (\S+\.md)", prompt).group(1)
+    _m = re.search(r"work/\S+?/analyst/thoughts_\d+\.md", pathlib.Path(_b).read_text())
+    open(os.environ["FAKE_LOG"], "a").write(f"ran {agent} watch {_m.group(0) if _m else None}\n")
+    q = plan.get("watch", {})
+    if _m and not q.get("no_report"):
+        _p = pathlib.Path(_m.group(0)); _p.parent.mkdir(parents=True, exist_ok=True); _p.write_text(q.get("report", "## Summary\n- fake thought about the crew\n\n## Gaps\n- none\n"))
+    out(plan.get("costs", {}).get(agent, 0.01)); sys.exit(q.get("exit", 0))
 if agent in REVIEWERS or agent == "development-failure-analyst":
     reviewer_or_analyst()
 if agent != "development-producer":

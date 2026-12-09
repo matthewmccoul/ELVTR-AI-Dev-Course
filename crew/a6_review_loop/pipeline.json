@@ -226,6 +226,13 @@
   "roster_send_back_max": 3,
   "max_request_retries": 2,
   "reviewer_timeout_s": 1500,
+  "systems_analyst": {
+    "enabled": true,
+    "role": "development-development-systems-analyst",
+    "effort": "medium",
+    "cap_usd": 0.6,
+    "timeout_s": 900
+  },
   "failure_analyst": {
     "role": "development-failure-analyst",
     "effort": "max",

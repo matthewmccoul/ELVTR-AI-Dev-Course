@@ -1905,6 +1905,84 @@ def analyze_core(flow, st, note, n, an, fa, tid):
          f"Full report: {rel(report)}")
 
 
+def maybe_watch(flow, st):
+    """Before every message that asks the user for a choice: the program starts the Development Systems Analyst (not the Producer) on the work so far.
+    It watches how the crew and the arrangement of agents are working, and writes its thoughts as a .md file that goes with the message.
+    The run is blocking, so the thoughts are with the choice they are about. Its cost counts toward the task budget."""
+    c, t, p = flow.cfg, st["task"], st["pending"]
+    sa = c.get("systems_analyst")
+    if not sa or not sa.get("enabled", True) or os.environ.get("DD_WATCH") == "0" or not t or not p or p.get("kind") == "opening":
+        return
+
+    def note(x):
+        p["message"] = p["message"].rstrip("\n") + "\n\n" + x
+    tid = t["id"]
+    if t.get("budget_usd") is not None and spent(t) >= t["budget_usd"]:
+        note("Systems Analyst: not run for this choice, because the task is at its approved budget and the program refuses new runs.")
+        return
+    n = t["analyst_runs"] = t.get("analyst_runs", 0) + 1
+    prefix = f"{tid}-watch{n:02d}-"
+    label = prefix + "systems-analyst"
+    ad = ROOT / "work" / tid / "analyst"
+    ad.mkdir(parents=True, exist_ok=True)
+    brief, report = ad / f"brief_{n:02d}.md", ad / f"thoughts_{n:02d}.md"
+    j, md = failure_log.paths(tid)
+    earlier = sorted(rel(x) for x in ad.glob("thoughts_*.md") if x != report)
+    L = [f"# Systems Analyst watch {n:02d} for task {tid}",
+         f"Written by run_pipeline.py (a program, not an agent) at {now()}. You are {sa['role']}; your role file says what you do. "
+         "The user is about to be asked the question below. You watch how the crew and the arrangement of agents are working, while the work is going on, "
+         "and you tell the user what you see, in a file they will read on a phone before they choose.", "",
+         "## The question the user is about to be asked (verbatim)", "```", p["message"][:6000], "```", "",
+         "## Read (all read-only)",
+         f"- The task's run ledger: rows of `agent_design/tests/run_ledger.csv` whose label starts `{tid}-` (who ran, which brief, cost, turns, exit code).",
+         f"- `{rel(md)}`: the failure log, readable. Also `pipeline_state/tasks/{tid}/history.md`, `decisions.md` and `request.md`.",
+         f"- `work/{tid}/`: the Producer's packets, briefs, the roster (`roster.md`), review reports and the assets.",
+         "- `orchestration/estimate_cost.py history` (run it) for what each kind of run costs, and the approved or proposed budget in the question above.",
+         *([f"- Your earlier thoughts: " + ", ".join(f"`{x}`" for x in earlier)] if earlier else []), "",
+         "## Write",
+         f"`{rel(report)}`, short and in plain words for a person reading on a phone. Sections, in this order:",
+         "- `## Summary`: three to six bullets: what you see in how the crew and the agents are working that bears on the choice the user is about to make.",
+         "- `## How the crew is working`: whether the right agents ran, who was idle or repeated, handoffs, prompts, steps that did not need to run, failures, "
+         "and cost against the budget and the Token Budget (with the ledger rows or file paths as evidence).",
+         "- `## What to consider before choosing`: proposals only, each marked as one; anything that changes constraints or authority is for the user to decide.",
+         "- `## Gaps`: what you could not read or check.", "",
+         "Write nothing else, anywhere. Never write in `pipeline_state/`. Do not evaluate game mechanics or the content itself. Then end with STATUS, OUTPUTS, ISSUES.", ""]
+    write_atomic(brief, "\n".join(L))
+    log_path = task_dir(t) / "step_logs" / f"watch-{n:02d}.txt"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    before = snapshot(t)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("DD_")}
+    env.update({"DD_ALLOWED_AGENTS": sa["role"], "DD_LABEL_PREFIX": prefix, "DD_TASK_PREFIX": tid + "-", "DD_BOX": "watch",
+                "DD_MAX_BUDGET_USD": f"{sa.get('cap_usd', 0.6):.2f}", "CLAUDE_CODE_EFFORT_LEVEL": sa.get("effort", "medium")})
+    if t.get("budget_usd") is not None:
+        env["DD_TASK_BUDGET_USD"] = f"{t['budget_usd']:.2f}"
+    tmo = int(sa.get("timeout_s", 900))
+    cmd = [str(INVOKE), sa["role"], rel(brief), label, "--staged", "--timeout", str(tmo)]
+    print(f"[{now()}] task {tid}: the Systems Analyst is watching the work before your choice (log: {rel(log_path)})", flush=True)
+    with log_path.open("w", encoding="utf-8") as f:
+        try:
+            rc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=f, stderr=subprocess.STDOUT, timeout=tmo + 120).returncode
+        except subprocess.TimeoutExpired:
+            rc = 137
+    reasons = []
+    if rc != 0:
+        reasons.append(("timed out" if rc in (124, 137) else f"ended with exit code {rc}") + f" (log: {rel(log_path)})")
+    elif not report.is_file() or not report.read_text(encoding="utf-8").strip():
+        reasons.append(f"it did not write {rel(report)}")
+    check_models(c, prefix, reasons)
+    reasons += tamper_reasons(t, before)
+    if reasons:
+        reasons = [plain_reason(r) for r in reasons]
+        flog(t, "watch-failed", "the Systems Analyst did not finish: " + "; ".join(reasons), label=label, box="watch", agent=sa["role"],
+             evidence=[rel(log_path), rel(brief)], action="the user was asked without its thoughts")
+        note("Systems Analyst: it did not finish this time: " + "; ".join(reasons))
+        return
+    text = report.read_text(encoding="utf-8")
+    m = re.search(r"^## Summary\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    note(f"Systems Analyst's thoughts (a .md file): {rel(report)}\nSummary:\n{(m.group(1).strip() if m else text[:1500].strip())}")
+
+
+
 # ---------------------------------------------------------------- questions for the user
 def spent(t):
     return ledger_total.total(t["id"] + "-")
@@ -2264,6 +2342,7 @@ def advance(flow, st):
         move(flow, st, pos, arrow["dst"])
         save_state(st)
     maybe_analyze(flow, st)
+    maybe_watch(flow, st)
     if st["task"]:
         write_task_records(st["task"])
     save_state(st)

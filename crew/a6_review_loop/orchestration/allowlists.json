@@ -15,7 +15,7 @@
   "development-systems-designer": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/run_check.sh:*) WebFetch",
   "development-narrative-designer": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/run_check.sh:*)",
   "development-qa-tester": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(ls:*) Bash(wc:*) Bash(sha256sum:*) Bash(diff:*) Bash(orchestration/run_check.sh:*) Bash(g++:*) Bash(gcc:*) Bash(clang:*) Bash(clang++:*) Bash(cmake:*) Bash(make:*) Bash(ninja:*) Bash(ctest:*)",
-  "development-development-systems-analyst": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/run_check.sh:*)",
+  "development-development-systems-analyst": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/estimate_cost.py:*) Bash(orchestration/run_check.sh:*)",
   "development-world-designer": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/run_check.sh:*)",
   "development-ui-ux-designer": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/run_check.sh:*)",
   "development-asset-curator": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/run_check.sh:*) WebFetch",

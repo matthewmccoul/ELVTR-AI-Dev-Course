@@ -37,6 +37,7 @@ ENV = dict(os.environ, PATH=str(HERE / "fake_claude") + os.pathsep + os.environ[
            PIPELINE_PRICE_URL_ANTHROPIC=(tmp / "fixtures" / "anthropic.md").as_uri(),
            PIPELINE_PRICE_URL_VERCEL=(tmp / "fixtures" / "vercel.json").as_uri())
 ENV = {k: v for k, v in ENV.items() if not k.startswith("DD_")}
+ENV["DD_WATCH"] = "0"   # the Systems Analyst's watch before every choice is tested in test_pipeline.py
 
 # Safety: these tests must call the stand-in, never the real `claude` (that would spend money). A zip loses the executable bit,
 # so restore it, then refuse to run unless the stand-in is the `claude` that PATH resolves to.

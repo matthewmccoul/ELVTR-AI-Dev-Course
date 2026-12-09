@@ -34,6 +34,7 @@ ENV = dict(os.environ, PATH=str(HERE / "fake_claude") + os.pathsep + os.environ[
            PIPELINE_PRICE_URL_ANTHROPIC=(tmp / "fixtures" / "anthropic.md").as_uri(),
            PIPELINE_PRICE_URL_VERCEL=(tmp / "fixtures" / "vercel.json").as_uri())
 ENV = {k: v for k, v in ENV.items() if not k.startswith("DD_")}
+ENV["DD_WATCH"] = "0"   # the Systems Analyst's watch before every choice has its own test below
 ENV["DD_ANALYZE_INLINE"] = "1"   # the failure analyst runs inside the run in these tests; the background mode has its own test below
 
 # Safety: these tests must call the stand-in, never the real `claude` (that would spend money). A zip loses the executable bit,
@@ -221,6 +222,7 @@ class Box:
                    PIPELINE_PRICE_URL_ANTHROPIC=GOOD_A, PIPELINE_PRICE_URL_VERCEL=GOOD_V)
         self.env = {k: v for k, v in env.items() if not k.startswith("DD_")}
         self.env["DD_ANALYZE_INLINE"] = "1"
+        self.env["DD_WATCH"] = "0"
         self.env.update(extra_env or {})
         self.plan({})
     def plan(self, d): self.plan_f.write_text(json.dumps(d))
@@ -414,6 +416,21 @@ check("the failure log is a readable file with program-detected entries, and the
 m2 = b.reply("Reviews pass")
 check("the user can pick 'Reviews pass' at the cap, and the next report analyses only what is new",
       "You accept content?" in m2 and ("Failure analyst: skipped" in m2 or "Failure analyst report" in m2), m2[:300])
+
+# ---- the Systems Analyst is started by the program before every choice, and its thoughts (a .md file) come with the message
+b = Box("watch", extra_env={"DD_WATCH": "1"}); m = b.run(); m = b.reply("a test request")
+lg = b.log()
+check("before the starting-brief choice the program starts the Systems Analyst, on its own label, and the message names its thoughts file and its summary",
+      "ran development-development-systems-analyst watch work/T001/analyst/thoughts_01.md" in lg and "Systems Analyst's thoughts (a .md file): work/T001/analyst/thoughts_01.md" in m
+      and "fake thought about the crew" in m and (b.T / "work/T001/analyst/thoughts_01.md").is_file(), lg[-400:] + m[-500:])
+check("the choices still come first and the analyst's thoughts are under them",
+      m.startswith("Producer:") and m.index("Approved brief") < m.index("Systems Analyst's thoughts"), m[:300])
+check("the Systems Analyst's run is in the ledger under the task and costs go to the task budget",
+      "watch01-systems-analyst" in b.read("agent_design/tests/run_ledger.csv"), "")
+b.plan({"watch": {"no_report": True}}); m2 = b.reply("Revise recommendation")
+check("a Systems Analyst run that writes no file is reported, logged as a failure, and the question is still asked",
+      "Systems Analyst: it did not finish this time" in m2 and "Approved brief" in m2 and any(e["kind"] == "watch-failed" for e in flog_entries(b)), m2[-400:])
+
 
 # ---- the failure analyst works after the message is out, in the same run: the message comes first, the report at the top of the next one
 def at_cr_bg(name, cr):
