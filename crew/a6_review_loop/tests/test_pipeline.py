@@ -187,6 +187,16 @@ plan({**base, "CR": CR_NO})
 _, msg = reply("Content revision")
 check("when the critic finds contradictions the content goes back to C1, and after the loop limit the user is asked",
       "has already run 2 times" in msg and "Report from development-critic:" in msg and "Producer's assessment:" in msg, msg)
+check("the loop-limit question (it shows the Producer's brief to run the loop again) also offers Revise, and Revise is just before 'End this task here'",
+      "\n- Revise (write your changes after it" in msg and msg.index("- Revise (") < msg.index("- End this task here"), msg)
+n_hist = len(state()["task"]["history"])
+plan({**base, "CR": CR_NO, "revise": {"brief": "CAP-REVISED-BRIEF-BODY"}})
+_, msg = reply("engage revise ask the critic to also check the new monster names against the lore")
+st_ = state()
+check("'engage revise <words>' at the loop-limit question: the Producer drafts a new brief from the exact words, the same question comes back with it, and nothing ran",
+      "Has already run 2 times".lower() in msg.lower() and "CAP-REVISED-BRIEF-BODY" in msg and "> ask the critic to also check the new monster names against the lore" in msg
+      and "nothing has run yet" in msg and len(st_["task"]["history"]) == n_hist and st_["pending"]["kind"] == "cap"
+      and "producer drafted a revised brief at CR (kind cap" in dispatch_log() and "allowed []" in dispatch_log().split("producer drafted a revised brief")[-1].splitlines()[0], msg[-900:])
 _, msg = reply("Reviews pass")
 check("the user can send it on to assembly despite the contradictions, and it reaches 'You accept content?'",
       "You accept content?" in msg, msg)
@@ -909,6 +919,100 @@ check("a batch with a wrong number of words, a label without -consult-, or no pi
       subprocess.run([str(cb / "orchestration" / "consult_batch.sh"), "a", "b"], cwd=cb, capture_output=True, env=envb).returncode == 2
       and subprocess.run([str(cb / "orchestration" / "consult_batch.sh"), "a", args[1], "T9-s1-notit"], cwd=cb, capture_output=True, env=envb).returncode == 2
       and subprocess.run([str(cb / "orchestration" / "consult_batch.sh")] + args[:3], cwd=cb, capture_output=True, env={k: v for k, v in os.environ.items() if not k.startswith("DD_")}).returncode == 6, "")
+
+# ---- Revise is always offered when the user is handed a brief
+REV_WORDS = "tell the Asset Curator: no new characters, only reuse the existing townsperson art. Keep the OLD name 'Bram'."
+def to_blocked(name):
+    b = Box(name); b.run(); b.reply("a test request")
+    b.plan({"P": {"next": "Software task for the Software Engineer"}, "S0": {"tamper": True}})
+    return b, b.reply("Approved brief")
+
+b0 = Box("rev_open"); b0.run(); m = b0.reply("a test request")
+check("the opening brief question offers Revise (the diagram's 'Revise recommendation')", "- Revise recommendation" in m and "You approve the starting brief?" in m, m)
+nd = decisions_n(b0)
+m = b0.reply("engage revise " + REV_WORDS)
+st = b0.state()
+check("'engage revise <words>' at the starting brief picks 'Revise recommendation': the Producer redraws the starting brief and the same approval question comes back",
+      "You approve the starting brief?" in m and st["task"]["position"] == "H0" and [h["box"] for h in st["task"]["history"]] == ["P0", "P0"]
+      and REV_WORDS in b0.read("pipeline_state/tasks/T001/decisions.md") and decisions_n(b0) == nd + 1, m[:300])
+
+b, m = to_blocked("rev_blocked")
+check("the blocked-box question offers Run this box again, Revise and End this task here (Revise before End)",
+      "did not finish" in m and "- Run this box again" in m and "\n- Revise (write your changes after it" in m and m.index("- Revise (") < m.index("- End this task here"), m)
+n_hist, step0 = len(b.state()["task"]["history"]), b.state()["task"]["step"]
+m = b.reply("engage revise")
+check("'engage revise' with no words revises nothing, runs nothing and says what to do",
+      "Nothing was revised and nothing ran" in m and "did not finish" in m and b.state()["task"]["step"] == step0 and "producer drafted a revised brief" not in b.log(), m[:300])
+b.plan({"revise": {"brief": "REVISED-BRIEF-BODY for the re-run of S0", "questions": ["is 'Bram' still the name?"]}})
+m = b.reply("engage revise " + REV_WORDS)
+st = b.state(); tk = st["task"]
+rf = tk["revised_brief"]
+check("'engage revise <words>' at the blocked question is no longer refused: the Producer drafts a new brief for the box to be re-run",
+      "Nothing was started" not in m and "producer drafted a revised brief at S0 (kind blocked, allowed []) from: tell the Asset Curator" in b.log(), m[:400] + b.log())
+check("the user's words are in the new brief word for word (written by the program, not rewritten by the Producer), with the Producer's draft under them",
+      "> " + REV_WORDS in b.read(rf) and "REVISED-BRIEF-BODY for the re-run of S0" in b.read(rf)
+      and b.read(rf).index(REV_WORDS) < b.read(rf).index("REVISED-BRIEF-BODY") and rf.startswith("work/T001/revised_briefs/"), b.read(rf))
+check("the new brief comes back to the user under the same blocked question, with the choices still there, and nothing ran or was approved",
+      "----- the revised brief (drafted by the Producer from your words; nothing has run yet) -----" in m and "> " + REV_WORDS in m
+      and "is 'Bram' still the name?" in m and "- Run this box again" in m and "- Revise (" in m and "- End this task here" in m
+      and tk["step"] == step0 and len(tk["history"]) == n_hist and st["pending"]["kind"] == "blocked" and tk["position"] == "S0", m[-1200:])
+check("the revision is a recorded decision with the user's reply word for word, not a failure; the engaged NEXT.md was frozen",
+      any(d["choice"] and d["choice"].startswith("Revise") and REV_WORDS in d["reply"] for d in tk["decisions"])
+      and REV_WORDS in b.read("pipeline_state/tasks/T001/decisions.md") and tk.get("engaged_next"), tk["decisions"][-1])
+b.plan({"revise": {"brief": "SECOND-DRAFT"}})
+m = b.reply("engage revise also drop the second scene")
+check("a second Revise sees the earlier brief and replaces it (still nothing has run)",
+      "previous brief seen: True" in b.log().splitlines()[-1] and "SECOND-DRAFT" in m and "also drop the second scene" in m and b.state()["task"]["step"] == step0, b.log()[-300:])
+b.plan({"revise": {"no_brief": True}})
+m = b.reply("engage revise third change")
+check("a Producer that returns no brief leaves the question waiting, says so, and the last good revised brief stays",
+      "I could not draft a revised brief" in m and "did not put a \"brief\"" in m and "- Revise (" in m and "SECOND-DRAFT" in b.read(b.state()["task"]["revised_brief"]), m[:400])
+b.plan({"S0": {"dispatch": ["development-software-engineer"], "next": "Proposal approved"}, "S1": {"dispatch": ["development-software-engineer"]}})
+m = b.reply("engage run this box again")
+sb = [f for f in (b.T / "pipeline_state/tasks/T001/step_briefs").glob("*-S0.md")]
+last = sorted(sb)[-1].read_text()
+check("once the user approves by choosing to run, the box's brief carries the approved revised brief with their words, and the carried brief is then used up",
+      "## The revised brief the user approved for this run" in last and "also drop the second scene" in last and "SECOND-DRAFT" in last
+      and "revised_brief" not in b.state()["task"] and b.state()["task"]["step"] > step0, last[-800:])
+
+b, m = to_blocked("rev_blocked2")
+b.plan({"revise": {}})
+m = b.reply("Revise: leave the dragon out")
+check("the older way of choosing (the choice's exact words anywhere in the reply, no engage) also works for Revise",
+      "the revised brief (drafted" in m and "leave the dragon out" in m, m[-500:])
+m = b.reply("engage 3")
+check("'engage 3' is still End this task here at the blocked question (Revise is 2)", b.state()["task"]["status"] == "ended by the user", m[:200])
+
+b = Box("rev_c3"); b.run(); b.reply("a test request")
+b.plan({**CR_START, "CR": {}}); m = b.reply("Approved brief")
+check("'You accept content?' offers a Revise choice as well (the diagram has none there, so the program adds it)",
+      "You accept content?" in m and "\n- Revise (write your changes after it" in m and m.index("- Revise (") < m.index("- End this task here"), m[-900:])
+n_hist = len(b.state()["task"]["history"])
+b.plan({"revise": {"brief": "C3-BRIEF"}})
+m = b.reply("engage revise make the accepted package smaller")
+check("Revise at 'You accept content?' brings a new brief back under the same question, with nothing run",
+      "You accept content?" in m and "C3-BRIEF" in m and "> make the accepted package smaller" in m and len(b.state()["task"]["history"]) == n_hist
+      and b.state()["pending"]["kind"] == "gate", m[-700:])
+b0b = Box("rev_i3"); b0b.run(); b0b.reply("a test request")
+b0b.plan({"P": {"next": "Approved capability needs building"}, "I1": {"dispatch": ["development-software-engineer"], "next": "Working candidate"}, "I2": {"dispatch": ["development-qa-tester"], "next": "Evidence and behavior"}})
+m = b0b.reply("Approved brief")
+check("'Feature accepted?' offers Revise too", "Feature accepted?" in m and "\n- Revise (write your changes after it" in m, m[-900:])
+b0b.plan({"revise": {"brief": "I3-BRIEF"}})
+m = b0b.reply("engage revise redo the bug fix")
+check("Revise at 'Feature accepted?' also comes back with the new brief", "I3-BRIEF" in m and "> redo the bug fix" in m and "Feature accepted?" in m, m[-500:])
+b0b.plan({"I1": {"dispatch": ["development-software-engineer"], "next": "Working candidate"}})
+m = b0b.reply("Bug or implementation revision")
+i1 = sorted((b0b.T / "pipeline_state/tasks/T001/step_briefs").glob("*-I1.md"))[-1].read_text()
+check("the approved revised brief reaches the next box when the user then picks an arrow", "I3-BRIEF" in i1 and "redo the bug fix" in i1, i1[-600:])
+
+b = Box("rev_d3"); b.run(); b.reply("a test request")
+b.plan({"P": {"next": "Rules unresolved"}, "D1": {"dispatch": ["development-systems-designer"]}, "D2": {"dispatch": ["development-qa-tester"]}})
+m = b.reply("Approved brief")
+check("'You approve design or experiment?' keeps the diagram's own Revise (no second one is added)",
+      "You approve design or experiment?" in m and "\n- Revise\n" in m and m.count("- Revise") == 1, m[-700:])
+m = b.reply("engage revise redo the rules")
+check("'engage revise <words>' there picks the diagram's Revise (the words after 'revise' no longer stop it)",
+      "Nothing was started" not in m and "D1" in [h["box"] for h in b.state()["task"]["history"]][4:], m[:300])
 
 shutil.rmtree(tmp, ignore_errors=True)
 print(f"\n{checks - len(fails)} of {checks} checks passed")

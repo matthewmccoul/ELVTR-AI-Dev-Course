@@ -1052,6 +1052,7 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
               "say so in questions_for_user instead of ignoring it.", ""]
         for x in engaged:   # the text itself, so nothing depends on the Producer opening the file
             L += [f"### `{x}`", "```markdown", (ROOT / x).read_text(encoding="utf-8")[:6000].rstrip(), "```", ""]
+    L += revision_lines(t)
     L += send_back_lines(flow, t, box)
     prior = earlier_attempts(t, box)
     if prior and roles:
@@ -1547,6 +1548,7 @@ def prepare_brief(flow, t, box, sid, prefix, result_path, req_path, retry=None):
          f"- `{rel(task_dir(t) / 'request.md')}`, `{rel(task_dir(t) / 'decisions.md')}` and `{rel(task_dir(t) / 'history.md')}`: what the user asked, what they decided, the boxes run so far.",
          f"- `{rel(failure_log.paths(tid)[1])}`: the failure log (what has gone wrong so far in this task).",
          f"- `03_DEVELOPMENT_WORKFLOW.mmd`; {cfgb['guide']}", ""]
+    L += revision_lines(t)
     L += [f"## The new content (outputs of step {hist.get('step')}, box {hist.get('box')})"] + ([f"- `{x}`" for x in content] or ["- (the last box listed no files; look in its summary and in history.md)"]) + [""]
     L += ["## The reviewers"]
     for r, v in rv.items():
@@ -2160,11 +2162,42 @@ def opening(flow, st, note=""):
     return {"kind": "opening", "question": q, "options": [], "message": (note + "\n\n" if note else "") + q}
 
 
+REVISE = "Revise"
+
+
+def has_revise(options):
+    """True if one of the choices already is a revise choice (its first word is 'revise': the diagram's own "Revise recommendation" and "Revise")."""
+    return any(norm(o["text"]).split()[:1] == ["revise"] for o in options)
+
+
+def with_revise(options, dst):
+    """Every question that hands the user a brief to approve must offer Revise. If a revise arrow of the diagram is already among the choices it is used
+    as it is (it sends the work back to the Producer or the designer with the user's words); otherwise the program's own Revise is added just before
+    'End this task here': the Producer drafts a new brief from the user's exact words and the same question comes back with it. Nothing runs meanwhile."""
+    if has_revise(options):
+        return options
+    i = next((k for k, o in enumerate(options) if o["dst"] is None and o["text"] == END_TASK), len(options))
+    return options[:i] + [{"text": REVISE, "dst": dst, "revise": True}] + options[i:]
+
+
+REVISE_HELP = ("(write your changes after it, in your own words, for example `engage revise tell the Asset Curator ...`: "
+               "the Producer drafts a new brief that includes your words as they are and asks you again; nothing runs until you approve it)")
+
+
+def option_line(o):
+    if o["dst"] is None:
+        return f"- {o['text']} (not an arrow in the diagram: ends this task)"
+    if o.get("revise"):
+        return f"- {o['text']} {REVISE_HELP}"
+    return f"- {o['text']}"
+
+
 def gate(flow, st, diamond, last_result):
     t = st["task"]
     node = flow.nodes[diamond]
     options = [{"text": flow.arrow_name(a), "dst": a["dst"]} for a in flow.out(diamond)]
     options.append({"text": END_TASK, "dst": None})
+    options = with_revise(options, diamond)
     ba = flow.cfg["budget_approved_by"]
     L = [f"Producer: Decision needed (task {t['id']}, after step {t['step']}): \"{node['label']}\"", ""]
     if last_result:
@@ -2185,8 +2218,7 @@ def gate(flow, st, diamond, last_result):
                  ("".join(f"; open: {f['label']} ({f['cost_usd']:.2f} USD)" for f in fl if f["status"] == "open")) + ".")
     L += ["", "Reply with the exact words of your choice (any capitals). You can add notes.", ""]
     for o in options:
-        extra = " (not an arrow in the diagram: ends this task)" if o["dst"] is None else ""
-        L.append(f"- {o['text']}{extra}")
+        L.append(option_line(o))
     pk = (last_result or {}).get("packet")
     if pk and (ROOT / pk).is_file():   # the decision and its reason come first; the full packet is the detail underneath
         text = (ROOT / pk).read_text(encoding="utf-8")
@@ -2240,30 +2272,29 @@ def plain_reason(r):
 
 def blocked(flow, st, box, reasons):
     t = st["task"]
+    options = with_revise([{"text": "Run this box again", "dst": box}, {"text": END_TASK, "dst": None}], box)
     L = [f"Producer: Step {t['step']} of task {t['id']} (box {box}, \"{flow.nodes[box]['label']}\") did not finish.", "",
          "Why:"] + [f"- {plain_reason(r)}" for r in reasons] + ([f"(This box was already sent back to the Producer automatically {t['auto_retries'][box]} times for the same reason.)"]
                                                     if (t.get("auto_retries") or {}).get(box) else []) + ["",
          "Reply with the exact words of your choice (neither choice is an arrow in the diagram):", "",
-         "- Run this box again", f"- {END_TASK}"]
-    return {"kind": "blocked", "box": box, "question": f"Box {box} did not finish",
-            "options": [{"text": "Run this box again", "dst": box}, {"text": END_TASK, "dst": None}],
-            "message": "\n".join(L)}
+         ] + [option_line(o) for o in options]
+    return {"kind": "blocked", "box": box, "question": f"Box {box} did not finish", "options": options, "message": "\n".join(L)}
 
 
 def budget_reached(flow, st, box):
     t = st["task"]
+    options = [{"text": "Raise the budget", "dst": box}, {"text": END_TASK, "dst": None}]   # no Revise here: no brief is handed over, and the spent budget forbids any Producer run
     L = [f"Producer: Task {t['id']} has spent {spent(t):.2f} USD of its approved {t['budget_usd']:.2f} USD budget, "
          f"so nothing more will run. The next box would be {box} \"{flow.nodes[box]['label']}\".", "",
          "Reply with the exact words of your choice (neither choice is an arrow in the diagram):", "",
-         "- Raise the budget (write the new total in USD too, for example \"Raise the budget to 25\")", f"- {END_TASK}"]
-    return {"kind": "budget", "box": box, "question": "The task's budget is spent",
-            "options": [{"text": "Raise the budget", "dst": box}, {"text": END_TASK, "dst": None}],
-            "message": "\n".join(L)}
+         "- Raise the budget (write the new total in USD too, for example \"Raise the budget to 25\")",
+         f"- {END_TASK}"]
+    return {"kind": "budget", "box": box, "question": "The task's budget is spent", "options": options, "message": "\n".join(L)}
 
 
 def cap_question(flow, st, box, cap, res):
     t = st["task"]
-    options = [{"text": flow.arrow_name(a), "dst": a["dst"]} for a in flow.out(box)] + [{"text": END_TASK, "dst": None}]
+    options = with_revise([{"text": flow.arrow_name(a), "dst": a["dst"]} for a in flow.out(box)] + [{"text": END_TASK, "dst": None}], box)
     L = [f"Producer: The loop \"{cap['arrow']}\" out of box {box} (\"{flow.nodes[box]['label']}\") has already run "
          f"{cap['max']} times in task {t['id']}, which is its limit, and the Producer wants to send it round again.", "",
          f"What the last box did: {res.get('summary', '(no summary)')}"]
@@ -2273,9 +2304,9 @@ def cap_question(flow, st, box, cap, res):
         L.append(f"Report from {r}: {pth}")
     if res.get("assessment"):
         L.append(f"Producer's assessment: {res['assessment']}")
-    L += ["", "Reply with the exact words of your choice (both arrows are from the diagram):", ""]
+    L += ["", "Reply with the exact words of your choice (the arrows are from the diagram):", ""]
     for o in options:
-        L.append(f"- {o['text']}" + (" (not an arrow in the diagram: ends this task)" if o["dst"] is None else ""))
+        L.append(option_line(o))
     return {"kind": "cap", "box": box, "question": f"Loop limit reached at {box}", "options": options, "message": "\n".join(L)}
 
 
@@ -2302,6 +2333,9 @@ def match_choice(options, spec, kind=""):
     n = norm(spec)
     if not n:
         return None
+    rev = [o for o in options if norm(o["text"]).split()[:1] == ["revise"]]
+    if len(rev) == 1 and re.match(r"revis\w*\b", n):   # "engage revise <the user's own words>": the words after it are the user's, not part of the choice
+        return rev[0]
     if kind == "budget":
         if re.search(r"\b(end|stop|cancel)\b", n):
             return next((o for o in options if o["dst"] is None), None)
@@ -2586,6 +2620,125 @@ def handle_note(flow, st, p, kind, text):
     write_task_records(t)
 
 
+def revise_words(reply):
+    """The user's own words after 'engage' and the word 'revise' (or a choice number), exactly as typed."""
+    m = re.match(r"^\s*engage\b[\s:,.-]*(.*)$", reply, re.I | re.S)
+    body = m.group(1) if m else reply
+    m = re.match(r"^\s*(?:\d+|revis\w*)\b[\s:,.-]*(.*)$", body, re.S | re.I)
+    if m:
+        body = m.group(1)
+    elif not m:
+        m2 = re.search(r"\brevis\w*\b[\s:,.-]*(.*)$", body, re.S | re.I)   # the older way: the choice's words anywhere in the reply
+        body = m2.group(1) if m2 else body
+    return body.strip()
+
+
+def revise_target(flow, p):
+    """What the revised brief is a brief for, in words (given to the Producer, and shown to the user)."""
+    k = p["kind"]
+    if k == "blocked":
+        b = p["box"]
+        return f"the re-run of box {b} \"{flow.nodes[b]['label']}\", which did not finish (the reasons are in the question below)"
+    if k == "cap":
+        b = p["box"]
+        return f"the next run of box {b} \"{flow.nodes[b]['label']}\" and of whatever the user then sends the work to (the loop limit was reached)"
+    d = p.get("diamond")
+    return (f"the work that follows the decision \"{flow.nodes[d]['label']}\": whichever box the user's choice sends the work to next" if d in flow.nodes
+            else "the next action")
+
+
+def revision_lines(t):
+    """The revised brief the user approved (by choosing to run) for the box that runs next, carried into that box's brief."""
+    f = t.get("revised_brief")
+    if not f or not (ROOT / f).is_file():
+        return []
+    return ["", "## The revised brief the user approved for this run",
+            "The user asked for a revision, the Producer drafted this brief from the user's own words, and the user then approved it by choosing to run. Follow it. "
+            "Its section of directive changes is the user's own words, word for word, and binds you like the engaged plan; if a change cannot be followed, say so in "
+            "questions_for_user instead of ignoring it.", "", f"### `{f}`", "```markdown", (ROOT / f).read_text(encoding="utf-8")[:6000].rstrip(), "```", ""]
+
+
+def revise_brief(flow, t, p, words, target, n, rp, prev):
+    """The Producer's brief for drafting a revised brief. It writes the draft into its result; the program adds the user's words itself, unchanged."""
+    box = p.get("diamond") or p.get("box") or "P0"
+    sid = f"s{t['step']:03d}"
+    eng = [x for x in (t.get("engaged_next") or []) if (ROOT / x).is_file()]
+    L = [f"# Task {t['id']}: the user asked you to revise ({sid}, revision {n})",
+         f"Written by run_pipeline.py (a program, not an agent) at {now()}. You are development-producer.", "",
+         "The user was handed the question below and chose **Revise**: they want a NEW brief, written by you with their changes in it, that comes back to them for approval. "
+         f"Nothing runs until they approve it. The brief is for {target}.", "",
+         "This is not a box of the workflow: do not do any other work, do not dispatch anyone, change no file except the result file below, and make no decision for the user.", "",
+         "## The user's words, exactly", "```", words[:3000], "```", "",
+         "These are directive changes. Put every one of them into the new brief, as the user said it. Do not rewrite them into something else, soften them, drop any, "
+         "or add changes of your own. (The program also prints the user's words word for word at the top of the brief itself.) If a change cannot be followed, or conflicts "
+         "with a rule of the workflow or of an agent's role, keep the words anyway and say so in `questions_for_user`.", "",
+         "## Data", "```json", json.dumps({"task": t["id"], "box": box, "phase": f"revise{n}", "kind": p["kind"], "result": rel(rp), "question": words[:3000]}), "```", "",
+         "## Read",
+         f"- `{rel(task_dir(t) / 'request.md')}` and `{rel(task_dir(t) / 'decisions.md')}`: the user's own words so far (the last entry is this revision).",
+         f"- `{rel(task_dir(t) / 'history.md')}`, and the latest packet under `work/{t['id']}/packets/` if there is one.",
+         "- Your role file and `03_DEVELOPMENT_WORKFLOW.mmd` if you need them.", "",
+         "## The question the user is looking at", "```", p["base"][:6000].rstrip(), "```", ""]
+    if prev and (ROOT / prev).is_file():
+        L += ["## The brief you drafted last time (the user asked to revise it again: keep what they did not change)", "```markdown",
+              (ROOT / prev).read_text(encoding="utf-8")[:6000].rstrip(), "```", ""]
+    for x in eng[-1:]:
+        L += [f"## The user's NEXT file, frozen when they engaged (`{x}`)", "```markdown", (ROOT / x).read_text(encoding="utf-8")[:6000].rstrip(), "```", ""]
+    L += ["## What to write",
+          "A brief the way you would write one for this work: the goal, the inputs, the exact outputs and where they go, the agents allowed and what each is to do, the "
+          "acceptance criteria and the stop limit, with the user's directive changes worked in. Plain language, for a person who must approve it.", "",
+          f"Write `{rel(rp)}` as JSON: " + '{"status": "done", "summary": "<one sentence>", "brief": "<the new brief, as Markdown>", "outputs": [], "questions_for_user": [], "failures": []}. '
+          "Never write in `pipeline_state/`."]
+    return "\n".join(L)
+
+
+def handle_revise(flow, st, p, reply, engaged):
+    """The user chose Revise: the Producer drafts a new brief from their exact words (the same Producer-only run as 'tell producer', which then does not
+    change the plan), the program adds the words word for word, and the SAME question comes back with the new brief. Nothing runs and nothing is approved."""
+    t = st["task"]
+    words = revise_words(reply)
+    p.setdefault("orig_base", p["base"])
+    if not words:
+        p["message"] = ("Producer: Nothing was revised and nothing ran. After 'engage revise' write what you want changed, in your own words "
+                        "(for example 'engage revise tell the Asset Curator ...').\n\n" + p["base"])
+        t["decisions"].append({"time": now(), "after_step": t["step"], "question": p["question"] + " (revise without words)",
+                               "options": [o["text"] for o in p["options"]], "choice": None, "reply": reply.rstrip("\n")})
+        return
+    freeze = freeze_next(st) if engaged else ""
+    record(t, p, reply.rstrip("\n"), REVISE + freeze)
+    sid = f"s{t['step']:03d}"
+    box = p.get("diamond") or p.get("box") or "P0"
+    rdir = ROOT / "work" / t["id"] / "step_results"
+    n = len(list(rdir.glob(f"{sid}-revise*.json"))) + 1 if rdir.is_dir() else 1
+    rp = rdir / f"{sid}-revise{n}.json"
+    target = revise_target(flow, p)
+    result, reasons = producer_phase(flow, st, box, sid, f"revise{n}", revise_brief(flow, t, p, words, target, n, rp, t.get("revised_brief")), rp)
+    draft = str((result or {}).get("brief") or "").strip()
+    if not reasons and not draft:
+        reasons.append(f"the Producer did not put a \"brief\" in {rel(rp)}")
+    if reasons:
+        p["message"] = ("Producer: I could not draft a revised brief: " + "; ".join(plain_reason(r) for r in reasons)
+                        + ". Nothing ran, nothing was approved, and your question is still waiting.\n\n" + p["base"])
+        write_task_records(t)
+        return
+    out = ROOT / "work" / t["id"] / "revised_briefs" / f"{sid}-{box}-r{n}.md"
+    text = "\n".join([f"# Revised brief for {target} (task {t['id']}, revision {n})",
+                      f"Drafted by the Producer at {now()} from the user's words. The user has not approved it: it only counts when they choose to run.", "",
+                      "## The user's directive changes, word for word (copied by run_pipeline.py from the user's reply, not by the Producer)", "",
+                      "> " + words.replace("\n", "\n> "), "", "## The Producer's brief", "", draft, ""])
+    write_atomic(out, text)
+    t["revised_brief"] = rel(out)
+    t.setdefault("revisions", []).append({"time": now(), "step": t["step"], "box": box, "kind": p["kind"], "file": rel(out), "words": words})
+    qs = [str(x) for x in ((result or {}).get("questions_for_user") or [])]
+    section = ["", "----- the revised brief (drafted by the Producer from your words; nothing has run yet) -----", text.rstrip("\n")]
+    if qs:
+        section += ["", "Open questions the Producer has about it:"] + [f"- {x}" for x in qs]
+    section += ["----- end of the revised brief -----"]
+    p["base"] = p["orig_base"] + "\n" + "\n".join(section)
+    p["message"] = ("Producer: I drafted a revised brief from your words. Nothing has run. To approve it, choose to run (the first choice below, or one of the "
+                    "arrows); to change it again, reply `engage revise` with more words; or end the task.\n\n" + p["base"])
+    write_task_records(t)
+
+
 def handle_reply(flow, st, reply):
     p = st["pending"]
     if p["kind"] == "opening":
@@ -2622,6 +2775,9 @@ def handle_reply(flow, st, reply):
         p["message"] = hint + p["base"]
         t["decisions"].append({"time": now(), "after_step": t["step"], "question": p["question"] + " (reply not understood)",
                                "options": [o["text"] for o in p["options"]], "choice": None, "reply": reply.rstrip("\n")})
+        return
+    if opt.get("revise"):   # the program's own Revise: a new brief, written by the Producer from the user's words, comes back for approval
+        handle_revise(flow, st, p, reply, bool(engaged))
         return
     found = [opt]
     engage_note = lambda: freeze_next(st) if engaged else ""   # noqa: E731
@@ -2685,6 +2841,8 @@ def advance(flow, st):
             st["pending"] = budget_reached(flow, st, pos)
             break
         ok, res, arrow = run_box(flow, st, pos)
+        if ok:
+            t.pop("revised_brief", None)   # the approved revised brief covered this box
         if not ok:
             n = t.setdefault("auto_retries", {}).get(pos, 0)
             if pos == flow.cfg["budget_proposed_in_box"] and roster_reasons(res) and n < flow.cfg.get("roster_send_back_max", 3):

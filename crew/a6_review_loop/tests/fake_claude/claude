@@ -95,6 +95,17 @@ if str(data.get("phase", "")).startswith("ask"):   # the user asked the Producer
         pathlib.Path(data["result"]).write_text(json.dumps({"status": q.get("status", "done"), "summary": "answered", "answer": q.get("answer", "fake answer"), "actions": q.get("actions", []),
                                                               "outputs": [], "questions_for_user": [], "failures": []}))
     out(q.get("cost", 0.05)); sys.exit(q.get("exit", 0))
+if str(data.get("phase", "")).startswith("revise"):   # the user chose Revise: the Producer drafts a new brief from their words (in its result)
+    q = plan.get("revise", {})
+    _w = re.search(r"## The user's words, exactly\n```\n(.*?)\n```", txt, re.S).group(1)
+    open(os.environ["FAKE_LOG"], "a").write(f"producer drafted a revised brief at {box} (kind {data.get('kind')}, allowed [{os.environ.get('DD_ALLOWED_AGENTS')}]) from: {_w[:80]} | previous brief seen: {'The brief you drafted last time' in txt}\n")
+    if not q.get("no_result"):
+        pathlib.Path(data["result"]).parent.mkdir(parents=True, exist_ok=True)
+        _r = {"status": q.get("status", "done"), "summary": "drafted", "outputs": [], "questions_for_user": q.get("questions", []), "failures": []}
+        if not q.get("no_brief"):
+            _r["brief"] = q.get("brief", "REVISED-BRIEF-BODY (made up by the stand-in) " + _w[:200])
+        pathlib.Path(data["result"]).write_text(json.dumps(_r))
+    out(q.get("cost", 0.05)); sys.exit(q.get("exit", 0))
 p = plan.get(box, {})
 if "attempts" in p:   # tests: a different plan for each visit to this box (the last one repeats)
     cf = pathlib.Path(os.environ["FAKE_LOG"] + f".{box}.count"); n = int(cf.read_text()) if cf.exists() else 0
