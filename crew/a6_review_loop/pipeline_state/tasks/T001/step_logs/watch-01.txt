@@ -1,0 +1,12 @@
+[T001-watch01-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=17 cost_usd=0.04048107999999999 staged=True permission_denials=0
+ot match the ledgers.
+- **The user's test instruction needs a decision (FLAG: changes authority and constraints).** The user asked that the Asset Curator present a mismatched model as the townsperson and that the Style Guide Agent not be told. The packet's proposal leaves the answer key nowhere a reviewer or the catalogue can see. The report proposes labelling it as a test fixture, keeping the key with the Producer, adding a clean control, and keeping it out of the catalogue. Only the user can choose.
+- **Budget (FLAG).** The 8.94 USD proposal is 2x the 4.47 estimate. The 2x margin is the tool's rule, not a measured risk. Whether to keep it, and any change to the Token Budget rows, are the user's decisions.
+- Web research (prompt caching pricing; seeded-defect reviewer testing) is recorded with URLs, dates, and medium confidence. Current per-model prices were not verified.
+
+ISSUES:
+- Producer: route the planted-error test question and the answer-key location to the user. The user decides; I do not record an approval.
+- Producer: route the 8.94 USD budget and the 2x margin to the user.
+- Producer: reconcile the Systems Analyst watch count (9 in packet vs 3 in history) and the consultation and Producer counts.
+- User: usage and billing data and API keys are needed to confirm actual spend. `NOT RUN - <program missing>` for that comparison. All USD figures are Claude Code estimates from the ledger.
+- Prompt caching savings are not measured: NOT RUN, needs the user's billing data.
