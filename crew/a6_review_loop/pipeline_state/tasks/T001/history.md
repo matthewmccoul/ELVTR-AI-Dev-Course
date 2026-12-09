@@ -20,3 +20,8 @@
 - Outputs: work/T001/briefs/s004-curator-brief.md, work/T001/packets/s004-packet.md, work/T001/step_results/s004-P.json
 - Arrow taken: "Required systems accepted" to C1
 
+## Step 5: C1 "World, Systems, Narrative and Assets: create" (did not finish)
+- Summary: the Producer reported status 'blocked': Dispatched the Asset Curator once with the private test brief. It declined to write an inaccurate appearance into shared records and obtained no model file (KayKit download hit HTTP 429; Kenney had no direct link). It left accurate notes, manifest, licence CSV and two KayKit preview images. No placeholder row. Nothing yet for the reviewers to check.
+- Outputs: work/T001/briefs/s005-asset-curator.md, work/T001/assets/townsperson/notes.md, work/T001/assets/townsperson/manifest.csv, work/T001/assets/townsperson/source_licence.csv, work/T001/assets/townsperson/kaykit_adventurers_preview_1.png, work/T001/assets/townsperson/kaykit_adventurers_preview_2.png, work/T001/packets/s005-packet.md, work/T001/step_results/s005-C1.json
+- Arrow taken: (none)
+
