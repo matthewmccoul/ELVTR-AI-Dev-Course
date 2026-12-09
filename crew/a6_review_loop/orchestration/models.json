@@ -1,10 +1,10 @@
 {
-  "_comment": "Model per agent, read by orchestration/invoke_agent.sh for every run (passed as --model). Only the model differs between roles: the briefs, role files, allowed tools, effort level and caps are the same for all. Set 2026-11-11: the four roles below on sonnet, the other seven on haiku (Haiku 5.5). _price_lookup: the name each price source uses for each model alias (run_pipeline.py fetches prices with it). Fork: the Software Engineer is on sonnet (goal-oriented scan, scoring, proposal and review); development-coder (haiku) is its sub-agent. Added by the review-loop work: development-style-guide (sonnet) and development-failure-analyst (haiku; started only by the program, with its own effort and cap in pipeline.json).",
+  "_comment": "Model per agent, read by orchestration/invoke_agent.sh for every run (passed as --model). Only the model differs between roles: the briefs, role files, allowed tools, effort level and caps are the same for all. Set 2026-11-11: the four roles below on sonnet, the other seven on haiku; the Development Systems Analyst moved to haiku on 2026-12-09 at the user's request (Haiku 5.5). _price_lookup: the name each price source uses for each model alias (run_pipeline.py fetches prices with it). Fork: the Software Engineer is on sonnet (goal-oriented scan, scoring, proposal and review); development-coder (haiku) is its sub-agent. Added by the review-loop work: development-style-guide (sonnet) and development-failure-analyst (haiku; started only by the program, with its own effort and cap in pipeline.json).",
   "_default": "sonnet",
   "development-producer": "sonnet",
   "development-qa-tester": "sonnet",
   "development-critic": "sonnet",
-  "development-development-systems-analyst": "sonnet",
+  "development-development-systems-analyst": "haiku",
   "development-systems-designer": "haiku",
   "development-world-designer": "haiku",
   "development-narrative-designer": "haiku",
