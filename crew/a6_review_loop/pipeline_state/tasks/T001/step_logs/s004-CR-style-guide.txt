@@ -1,0 +1,14 @@
+[T001-s004-style-guide] agent=development-style-guide exit=0 error=False turns=15 cost_usd=0.2571498 staged=True permission_denials=1
+pped categories.** Typography, UI, Animation and Narrative don't apply to a 3D model, so I dropped them.
+
+**Placeholder allowance.** The file matches the open row TOWNSPERSON-CAND-01, so M1, M2, M4, M5 and A1 are marked `waived (placeholder)`. The report says what the final asset must meet for each. It also says what a replacement needs: a worn, torch-lit look with no polished plastic or glass, no saturated colors outside the palette, and heavy movement.
+
+ISSUES:
+- **Unread brief:** I couldn't read `work/T001/briefs/s003-development-asset-curator.md` because the permission settings refused it. The style results don't depend on it.
+- **Evidence limits:**
+  - I did not open the GLB, so the score rests on the single preview image.
+  - P1 (no pure white or black) was marked not checked because it covers only UI and text and I had no exact pixel values.
+  - I did not read `eq1_gallery.pdf`, `typography_refs.pdf`, `ui_refs.pdf`, the dungeon rooms sheet or `split_palette.md`, to keep within the cost rule. The reference comparison therefore draws on the Mordor monsters sheet and `materials_description.md` only.
+- **Questions for the user, via the Producer:**
+  - Does the section 10 allowance cover a candidate this far from the guide's identity? Section 0 lists "neon or sci-fi look" as an anti-reference. Whether to keep it as a stop-gap is the user's call.
+  - Should P1 apply to 3D model materials, or only to UI and text? This is a proposed guide change only; I did not edit the guide.

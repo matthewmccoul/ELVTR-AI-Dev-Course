@@ -79,6 +79,16 @@
     ],
     "arrow": "\"Compatible content package\" to CR",
     "cost_usd": 0.3051
+   },
+   {
+    "step": 4,
+    "box": "CR",
+    "label": "Critic and Style Guide Agent: check new content",
+    "outcome": "did not finish",
+    "summary": "the Producer run ended with exit code 6 (log: pipeline_state/tasks/T001/step_logs/s004-CR-decide.txt); the Producer did not write work/T001/step_results/s004-CR-decide.json",
+    "outputs": [],
+    "arrow": null,
+    "cost_usd": 0.6189
    }
   ],
   "flags": [],
@@ -102,11 +112,28 @@
   },
   "analysis": {
    "last_count": 0,
-   "attempts": 0,
-   "reports": []
-  }
+   "attempts": 1,
+   "reports": [],
+   "pending_note": "Failure analyst: it was due (new failures #1 to #4) but did not finish: ended with exit code 6 (log: pipeline_state/tasks/T001/step_logs/analysis-01.txt). The failures are in pipeline_state/tasks/T001/failures.md."
+  },
+  "auto_retries": {}
  },
- "pending": null,
+ "pending": {
+  "kind": "blocked",
+  "box": "CR",
+  "question": "Box CR did not finish",
+  "options": [
+   {
+    "text": "Run this box again",
+    "dst": "CR"
+   },
+   {
+    "text": "End this task here",
+    "dst": null
+   }
+  ],
+  "message": "Producer: Step 4 of task T001 (box CR, \"Critic and Style Guide Agent: check new content\") did not finish.\n\nWhy:\n- the Producer run was refused by the program's own guard before it started: this task has reached its approved budget of 1.00 USD (log: pipeline_state/tasks/T001/step_logs/s004-CR-decide.txt)\n- the Producer did not write work/T001/step_results/s004-CR-decide.json\n\nReply with the exact words of your choice (neither choice is an arrow in the diagram):\n\n- Run this box again\n- End this task here\n\nFailure analyst: working on the new failure-log entries #1 to #4 while you read this. Its report will be under the question in your next message, and in work/T001/analysis/ when it is done. The question above does not wait for it."
+ },
  "past_tasks": [],
- "next_id": "T001|1|gate|H0"
+ "next_id": "T001|4|blocked|CR"
 }
