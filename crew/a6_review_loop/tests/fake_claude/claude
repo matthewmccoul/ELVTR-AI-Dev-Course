@@ -34,11 +34,11 @@ def reviewer_or_analyst():
         if q.get("hang"): time.sleep(q["hang"])
         m = re.search(r"work/\S+?/review/%s/\w+\.md" % sid, txt)
         default = {"critic": "Read check: x\n\"FINAL GDD\" (08_Final_GDD_Extracted.txt:1)\nVerdict: CONSISTENT\n", "style": "Read check: x\nOverall score: 93\nVerdict: accept\n"}[REVIEWERS[agent]]
-        if not q.get("no_report") and m:
-            open(os.environ["FAKE_LOG"], "a").write(f"brief for {agent} mentions failed quotes: {'did not verify' in txt}\n")
+        if not (q["retry_no_report"] if ("-retry" in label and "retry_no_report" in q) else q.get("no_report")) and m:
+            open(os.environ["FAKE_LOG"], "a").write(f"brief for {agent} mentions failed quotes: {'did not match' in txt}\n")
             rp = pathlib.Path(m.group(0)); rp.parent.mkdir(parents=True, exist_ok=True); rp.write_text(q["retry_report"] if ("-retry" in label and "retry_report" in q) else q.get("report", default))
         out(plan.get("costs", {}).get(agent, plan.get("specialist_cost", 0.01)))
-        sys.exit(q.get("exit", 0))
+        sys.exit(q["retry_exit"] if ("-retry" in label and "retry_exit" in q) else q.get("exit", 0))
     q = plan.get("analyst", {})
     m = re.search(r"work/\S+?/analysis/failure_report_\d+\.md", txt)
     if not q.get("no_report") and m:

@@ -409,6 +409,21 @@ check("a critic whose quotes still fail after two retries stops the box: three c
       "did not finish" in m and "its quotes did not verify" in m and "after 2 automatic retries" in m
       and "label T001-s004-critic-retry2" in lg and "label T001-s004-critic-retry3" not in lg and lg.count("ran development-style-guide") == 1, m + lg)
 
+# any other reviewer failure (exit, no report) is also sent back, up to two times
+b, m = at_cr("rv_exit_fix", {"critic": {"exit": 1, "retry_exit": 0}})
+lg = b.log()
+check("a critic that exits with an error is run again, and when the retry succeeds the box passes without asking the user",
+      "You accept content?" in m and "label T001-s004-critic-retry1" in lg and "label T001-s004-critic-retry2" not in lg, m + lg)
+b, m = at_cr("rv_noreport_fix", {"style": {"no_report": True, "retry_no_report": False}})
+lg = b.log()
+check("a style reviewer that wrote no report is run again; the retry's brief says what went wrong",
+      "You accept content?" in m and "label T001-s004-style-guide-retry1" in lg, m + lg)
+b, m = at_cr("rv_exit_bad", {"critic": {"exit": 1}})
+lg = b.log()
+check("a critic that keeps failing is tried three times in all, then the box stops with the reason and the retry count",
+      "did not finish" in m and "ended with exit code 1" in m and "after 2 automatic retries" in m
+      and "label T001-s004-critic-retry2" in lg and "label T001-s004-critic-retry3" not in lg, m + lg)
+
 STYLE_REVISE = {"style": {"report": "Read check: x\nVerdict: revise\n"}}
 b, m = at_cr("rv_fail", STYLE_REVISE)
 st = b.state()["task"]; es = flog_entries(b); lg = b.log()

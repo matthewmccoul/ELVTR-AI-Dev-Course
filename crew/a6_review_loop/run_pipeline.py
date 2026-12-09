@@ -1755,30 +1755,34 @@ def run_review_box(flow, st, box):
     # ---- the program runs the reviewers, both at once, and checks both reports
     exp = expected_outputs(flow, t, sid, box)
     before_rev = snapshot(t)
-    max_qr = int(c.get("max_quote_retries", 2))
-    verdicts, bad_of, quote_fail = {}, {}, {}
+    max_qr = int(c.get("max_reviewer_retries", c.get("max_quote_retries", 2)))
+    verdicts, bad_of, retry_note = {}, {}, {}
     to_run, attempt = None, 1
     while True:
         started = time.time()
         ran = run_reviewers(flow, st, box, sid, req, only=to_run, attempt=attempt,
-                            notes={r: quote_fail[r]["note"] for r in (to_run or [])})
+                            notes={r: retry_note[r] for r in (to_run or []) if r in retry_note})
         for role, (rc, logp, label) in ran.items():
             v = rv[role]
             rep = ROOT / exp[role]
             ev = [rel(logp), exp[role], next(i["brief"] for i in req["reviews"] if i["role"] == role)]
-            bad, qfail = None, None
+            bad, hint = None, ""
             verdicts.pop(role, None)
             if rc != 0:
                 bad = ("timed out" if rc in (124, 137) else f"ended with exit code {rc} (log: {rel(logp)})")
+                hint = "Your last run did not finish (" + ("it timed out" if rc in (124, 137) else f"exit code {rc}") + "). Do the whole review again and write the report."
             elif not rep.is_file() or not rep.read_text(encoding="utf-8").strip():
                 bad = f"did not write its report {exp[role]}"
+                hint = f"Your last run did not write its report. Write it to {exp[role]}."
             elif rep.stat().st_mtime < started - 1:
                 bad = f"left an old file at {exp[role]} (not written this round)"
+                hint = f"Your last run left an old file at {exp[role]}. Write a new report to that path."
             else:
                 verdict = last_verdict(rep.read_text(encoding="utf-8"))
                 allowed = {x.lower(): ("pass" if x in v["pass"] else "fail") for x in v["pass"] + v["fail"]}
                 if verdict is None or verdict.lower() not in allowed:
                     bad = f"report has no valid 'Verdict:' line (allowed: {', '.join(v['pass'] + v['fail'])})"
+                    hint = f"Your report has no valid final 'Verdict:' line. Allowed words: {', '.join(v['pass'] + v['fail'])}. Write the report again to {exp[role]} ending with one."
                 else:
                     verdicts[role] = (verdict, allowed[verdict.lower()])
                     if v.get("verify_quotes"):
@@ -1787,37 +1791,32 @@ def run_review_box(flow, st, box):
                         if vr.returncode != 0:
                             lines = [x for x in vr.stdout.splitlines() if x.startswith("FAIL") or "quotes verified" in x]
                             bad = "its quotes did not verify: " + " | ".join(lines)[:600]
-                            qfail = {"lines": lines, "note": (
-                                "## Sent back by the program: your quotes did not verify\n"
-                                f"The program checked every quote in your report {exp[role]} against the file and line it cites. "
-                                "These did not match:\n" + "\n".join("- " + x for x in lines) +
-                                "\nOpen each cited file, find the exact text, and correct the line number or the quote. "
-                                f"Write the whole report again to the same path ({exp[role]}) with every quote checked. "
-                                "Do not change a finding or your verdict because of this note; only make the quotes and line numbers true.")}
+                            hint = (f"The program checked every quote in your report {exp[role]} against the file and line it cites. "
+                                    "These did not match:\n" + "\n".join("- " + x for x in lines) +
+                                    "\nOpen each cited file, find the exact text, and correct the line number or the quote. "
+                                    f"Write the whole report again to the same path ({exp[role]}) with every quote checked.")
             if bad:
-                bad_of[role] = (bad, label, ev)
+                bad_of[role] = (bad, label, ev, rc)
+                retry_note[role] = ("## Sent back by the program: your last run failed\n" + hint +
+                                    "\nDo not change a finding or your verdict because of this note; only fix what is named.")
             else:
                 bad_of.pop(role, None)
-            if qfail:
-                quote_fail[role] = qfail
-            else:
-                quote_fail.pop(role, None)
-        # a reviewer whose only fault is a quote that does not verify is sent back, up to max_quote_retries times
-        again = [r for r in quote_fail if r in bad_of and bad_of[r][0].startswith("its quotes did not verify")]
+                retry_note.pop(role, None)
+        # any failed reviewer is sent back, up to the limit, except one the budget guard refused (exit code 6: a retry would be refused too)
+        again = [r for r, x in bad_of.items() if x[3] != 6]
         for r in again:
             flog(t, "reviewer-failed", f"reviewer {r} {bad_of[r][0]}", label=bad_of[r][1], box=box, agent=r, evidence=bad_of[r][2],
-                 action=(f"sent the reviewer back with the failed quotes (retry {attempt} of {max_qr})" if attempt <= max_qr
+                 action=(f"sent the reviewer back (retry {attempt} of {max_qr})" if attempt <= max_qr
                          else "gave up: the box was stopped and the user was asked whether to run the box again"))
         if not again or attempt > max_qr:
             break
         to_run, attempt = again, attempt + 1
     rrs = []
-    for role, (bad, label, ev) in bad_of.items():
-        rrs.append(f"reviewer {role} {bad}" + (f" (after {attempt - 1} automatic retries)" if role in quote_fail and attempt > 1 else ""))
-        if not bad.startswith("its quotes did not verify"):
-            # for an exit or a timeout the shell has already logged the run itself; this entry says what the program did about it
+    for role, (bad, label, ev, rc) in bad_of.items():
+        rrs.append(f"reviewer {role} {bad}" + (f" (after {attempt - 1} automatic retries)" if attempt > 1 and rc != 6 else ""))
+        if rc == 6:
             flog(t, "reviewer-failed", f"reviewer {role} {bad}", label=label, box=box, agent=role, evidence=ev,
-                 action="the box was stopped; nothing was sent to the Producer; the user was asked whether to run the box again")
+                 action="the box was stopped (the budget guard refused the run, so no retry); the user was asked whether to run the box again")
     tam = tamper_reasons(t, before_rev)
     log_reasons(t, box, prefix + "reviewers", "", tam, [])
     rrs += tam

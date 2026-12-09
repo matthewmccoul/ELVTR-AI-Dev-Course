@@ -225,7 +225,7 @@
   "max_parallel_coders": 4,
   "roster_send_back_max": 3,
   "max_request_retries": 2,
-  "max_quote_retries": 2,
+  "max_reviewer_retries": 2,
   "reviewer_timeout_s": 1500,
   "systems_analyst": {
     "enabled": true,
