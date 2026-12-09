@@ -1931,7 +1931,7 @@ def maybe_watch(flow, st):
     L = [f"# Systems Analyst watch {n:02d} for task {tid}",
          f"Written by run_pipeline.py (a program, not an agent) at {now()}. You are {sa['role']}; your role file says what you do. "
          "The user is about to be asked the question below. You watch how the crew and the arrangement of agents are working, while the work is going on, "
-         "and you tell the user what you see, in a file they will read on a phone before they choose.", "",
+         "and you give the user your thoughts, in a file they will read before they choose.", "",
          "## The question the user is about to be asked (verbatim)", "```", p["message"][:6000], "```", "",
          "## Read (all read-only)",
          f"- The task's run ledger: rows of `agent_design/tests/run_ledger.csv` whose label starts `{tid}-` (who ran, which brief, cost, turns, exit code).",
@@ -1940,13 +1940,10 @@ def maybe_watch(flow, st):
          "- `orchestration/estimate_cost.py history` (run it) for what each kind of run costs, and the approved or proposed budget in the question above.",
          *([f"- Your earlier thoughts: " + ", ".join(f"`{x}`" for x in earlier)] if earlier else []), "",
          "## Write",
-         f"`{rel(report)}`, short and in plain words for a person reading on a phone. Sections, in this order:",
-         "- `## Summary`: three to six bullets: what you see in how the crew and the agents are working that bears on the choice the user is about to make.",
-         "- `## How the crew is working`: whether the right agents ran, who was idle or repeated, handoffs, prompts, steps that did not need to run, failures, "
-         "and cost against the budget and the Token Budget (with the ledger rows or file paths as evidence).",
-         "- `## What to consider before choosing`: proposals only, each marked as one; anything that changes constraints or authority is for the user to decide.",
-         "- `## Gaps`: what you could not read or check.", "",
-         "Write nothing else, anywhere. Never write in `pipeline_state/`. Do not evaluate game mechanics or the content itself. Then end with STATUS, OUTPUTS, ISSUES.", ""]
+         f"Your own thoughts, in `{rel(report)}`. The user asked you to watch the process and give them what YOU think of it: you decide what matters and how to put it. "
+         "Your role file says what you do and what you are for; follow it. Put your main thoughts first. This file goes straight to the user (the Producer does not read it), "
+         "so anything you would raise with the user, questions included, goes in it.", "",
+         "Write nothing else, anywhere. Never write in `pipeline_state/`. Then end with STATUS, OUTPUTS, ISSUES.", ""]
     write_atomic(brief, "\n".join(L))
     log_path = task_dir(t) / "step_logs" / f"watch-{n:02d}.txt"
     log_path.parent.mkdir(parents=True, exist_ok=True)
