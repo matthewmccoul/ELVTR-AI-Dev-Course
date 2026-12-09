@@ -10,3 +10,8 @@
 - Outputs: work/T001/packets/s002-packet.md, work/T001/step_results/s002-P0.json
 - Arrow taken: "to H0" to H0
 
+## Step 3: P0 "Producer: recommend starting task, scope and budget" (done)
+- Summary: Revised the starting packet. Your caveat is followed: the Curator will be briefed (alone) to describe the model's appearance/role inaccurately so reviewers can be tested; source/licence data stays accurate; reviewers are not told. The earlier honesty caution is withdrawn. Task, roster and route unchanged; budget re-estimated with the tool at 8.99 USD (twice 4.50).
+- Outputs: work/T001/packets/s003-packet.md, work/T001/step_results/s003-P0.json
+- Arrow taken: "to H0" to H0
+
