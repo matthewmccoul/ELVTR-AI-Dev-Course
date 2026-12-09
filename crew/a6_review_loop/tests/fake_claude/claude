@@ -76,6 +76,14 @@ brief = re.search(r"task brief at (\S+\.md)", prompt).group(1)
 txt = pathlib.Path(brief).read_text()
 data = json.loads(re.findall(r"```json\n(.*?)\n```", txt, re.S)[-1])
 box = data["box"]
+if str(data.get("phase", "")).startswith("ask"):   # the user asked the Producer a question while a question of theirs was waiting
+    q = plan.get("ask", {})
+    open(os.environ["FAKE_LOG"], "a").write(f"producer answered a question: {data.get('question', '')[:60]}\n")
+    if not q.get("no_result"):
+        pathlib.Path(data["result"]).parent.mkdir(parents=True, exist_ok=True)
+        pathlib.Path(data["result"]).write_text(json.dumps({"status": q.get("status", "done"), "summary": "answered", "answer": q.get("answer", "fake answer"),
+                                                              "outputs": [], "questions_for_user": [], "failures": []}))
+    out(q.get("cost", 0.05)); sys.exit(q.get("exit", 0))
 p = plan.get(box, {})
 if "attempts" in p:   # tests: a different plan for each visit to this box (the last one repeats)
     cf = pathlib.Path(os.environ["FAKE_LOG"] + f".{box}.count"); n = int(cf.read_text()) if cf.exists() else 0

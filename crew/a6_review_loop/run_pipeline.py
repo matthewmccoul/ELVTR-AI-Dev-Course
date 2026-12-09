@@ -1042,6 +1042,16 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
               "say so in questions_for_user instead of ignoring it.", ""]
         for x in engaged:   # the text itself, so nothing depends on the Producer opening the file
             L += [f"### `{x}`", "```markdown", (ROOT / x).read_text(encoding="utf-8")[:6000].rstrip(), "```", ""]
+    notes = t.get("producer_notes") or []
+    if notes:
+        L += ["", "## Notes from the user (not a choice)",
+              "The user sent you these while a question was waiting. They are the user's own words, oldest first. No decision was made by them. "
+              "Follow them for this box where the diagram allows; if one cannot be followed, say so in questions_for_user."]
+        for n in notes:
+            L += ["", f"- {n['kind']} ({n['time']}): " + n["text"].strip()[:2000]]
+            if n.get("answer"):
+                L += [f"  - Your answer to the user then: " + n["answer"].strip()[:1500]]
+        L += [""]
     L += send_back_lines(flow, t, box)
     prior = earlier_attempts(t, box)
     if prior and roles:
@@ -1306,6 +1316,7 @@ def run_box(flow, st, box):
     if not reasons and packet_text is not None and box == c["budget_proposed_in_box"]:
         write_roster(flow, t, packet_text)
     t["engaged_next"] = []   # the engaged plan covered this box only
+    t["producer_notes"] = []   # so did the user's notes to the Producer
     t["history"].append({"step": t["step"], "box": box, "label": flow.nodes[box]["label"],
                          "outcome": "done" if not reasons else "did not finish",
                          "summary": (result or {}).get("summary") if not reasons else "; ".join(reasons),
@@ -2244,6 +2255,67 @@ def freeze_next(st):
     return f" [engaged; NEXT sha256 {hashlib.sha256(text.encode('utf-8')).hexdigest()[:12]}]"
 
 
+NOTE_RE = re.compile(r"^\s*(?:engage\b[\s:,.-]*)?(tell|ask)\s+(?:the\s+)?producer\b[\s:,.-]*(.*)$", re.I | re.S)
+
+
+def ask_producer(flow, st, p, text):
+    """The user asked the Producer a question while a question of theirs is waiting. One short Producer run answers it. Returns (answer, reasons)."""
+    t = st["task"]
+    c = flow.cfg
+    box = p.get("diamond") or p.get("box") or "P0"
+    sid = f"s{t['step']:03d}"
+    rdir = ROOT / "work" / t["id"] / "step_results"
+    n = len(list(rdir.glob(f"{sid}-ask*.json"))) + 1
+    rp = rdir / f"{sid}-ask{n}.json"
+    brief = "\n".join([
+        f"# Task {t['id']}: the user asked you a question",
+        f"Written by run_pipeline.py (a program, not an agent) at {now()}. You are development-producer.", "",
+        "The user was shown a question (below) and, instead of choosing, asked you something. Answer it. This is not a box of the workflow: "
+        "do not do any other work, do not dispatch anyone, do not change any file except the result file below, and make no decision for the user.", "",
+        "## The user's question, in their own words", "```", text.strip()[:3000], "```", "",
+        "## Data", "```json", json.dumps({"task": t["id"], "box": box, "phase": f"ask{n}", "result": rel(rp), "question": text.strip()[:3000]}), "```", "",
+        "## Read",
+        f"- `{rel(task_dir(t) / 'request.md')}` and `{rel(task_dir(t) / 'decisions.md')}`: the user's own words so far.",
+        f"- `{rel(task_dir(t) / 'history.md')}`, and the latest packet under `work/{t['id']}/packets/` if there is one.",
+        "- Your role file and `03_DEVELOPMENT_WORKFLOW.mmd` if you need them.", "",
+        "## The question the user is looking at",
+        "```", p["base"][:6000].rstrip(), "```", "",
+        "## How to answer",
+        "Plain language, for a person: the answer first, then the reason, in about 150 words or fewer. If you do not know, say so and say what you would check. "
+        "If the user's words are a caveat or instruction rather than a question, say plainly how you would handle it. Do not state spend so far.", "",
+        f"Write `{rel(rp)}` as JSON: " + '{"status": "done", "summary": "<one sentence>", "answer": "<your answer to the user>", "outputs": [], "questions_for_user": [], "failures": []}. '
+        "Never write in `pipeline_state/`."])
+    result, reasons = producer_phase(flow, st, box, sid, f"ask{n}", brief, rp)
+    ans = str((result or {}).get("answer") or "").strip()
+    if not reasons and not ans:
+        reasons.append(f"the Producer did not put an \"answer\" in {rel(rp)}")
+    return ans, reasons
+
+
+def handle_note(flow, st, p, kind, text):
+    """'tell producer ...' / 'ask producer ...': the user talks to the Producer without choosing. Nothing moves; the question stays waiting."""
+    t = st["task"]
+    text = text.strip()
+    if not text:
+        p["message"] = f"Producer: Nothing was sent. After '{kind} producer' write what you want to say.\n\n" + p["base"]
+        return
+    note = {"time": now(), "kind": "question" if kind == "ask" else "caveat", "text": text}
+    if kind == "ask":
+        ans, reasons = ask_producer(flow, st, p, text)
+        if reasons:
+            p["message"] = ("Producer: I could not answer that: " + "; ".join(plain_reason(r) for r in reasons)
+                            + ". Your question is kept for the Producer's next brief.\n\n" + p["base"])
+        else:
+            note["answer"] = ans
+            p["message"] = f"Producer's answer to your question:\n\n{ans}\n\n----- your question is still waiting; nothing was chosen -----\n\n" + p["base"]
+    else:
+        p["message"] = ("Producer: Noted. I will hand this to the Producer, word for word, with its next brief. Nothing was chosen and nothing ran:\n\n> "
+                        + text + "\n\n----- your question is still waiting -----\n\n" + p["base"])
+    t.setdefault("producer_notes", []).append(note)
+    t["decisions"].append({"time": now(), "after_step": t["step"], "question": p["question"] + f" ({note['kind']} sent to the Producer; no choice made)",
+                           "options": [o["text"] for o in p["options"]], "choice": None, "reply": text})
+
+
 def handle_reply(flow, st, reply):
     p = st["pending"]
     if p["kind"] == "opening":
@@ -2260,6 +2332,10 @@ def handle_reply(flow, st, reply):
         return
     t = st["task"]
     p.setdefault("base", p["message"])
+    note_m = NOTE_RE.match(reply)
+    if note_m:   # "tell producer ..." / "ask producer ...": talk to the Producer without choosing; the question stays waiting
+        handle_note(flow, st, p, note_m.group(1).lower(), note_m.group(2))
+        return
     engaged = re.match(r"^\s*engage\b[\s:,.-]*(.*)$", reply, re.I | re.S)
     if engaged:   # "engage <number or words>": the user authorizes this action with NEXT.md as it stands now
         opt = match_choice(p["options"], engaged.group(1), p["kind"])

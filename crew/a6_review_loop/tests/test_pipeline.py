@@ -424,6 +424,35 @@ check("a critic that keeps failing is tried three times in all, then the box sto
       "did not finish" in m and "ended with exit code 1" in m and "after 2 automatic retries" in m
       and "label T001-s004-critic-retry2" in lg and "label T001-s004-critic-retry3" not in lg, m + lg)
 
+# "tell producer ..." / "ask producer ...": the user talks to the Producer without choosing; the question stays waiting
+b = Box("note"); b.run(); m0 = b.reply("a test request")
+before = b.state()["task"]["position"]
+m = b.reply("tell the producer the townsperson must be free of any copyright claim")
+st = b.state()
+check("'tell the producer ...' records the note, shows it word for word, runs nothing, and the same question stays waiting",
+      "Noted." in m and "> the townsperson must be free of any copyright claim" in m and "You approve the starting brief?" in m
+      and "producer answered a question" not in b.log() and st["pending"] is not None and st["task"]["position"] == before
+      and st["task"]["producer_notes"][0]["kind"] == "caveat", m[:300])
+b.plan({"ask": {"answer": "Because the request names one asset."}})
+m = b.reply("engage ask producer why only one model?")
+check("'engage ask producer ...' runs one short Producer run, shows its answer first, and the same question stays waiting with nothing chosen",
+      m.startswith("Producer's answer to your question:") and "Because the request names one asset." in m and "You approve the starting brief?" in m
+      and "producer answered a question: engage ask" not in b.log() and "producer answered a question: why only one model?" in b.log()
+      and b.state()["pending"] is not None and b.state()["task"]["decisions"][-1]["choice"] is None, m[:300] + b.log())
+b.plan({"ask": {"exit": 1}})
+m = b.reply("ask producer will this work?")
+check("if the Producer cannot answer, the message says so plainly, keeps the question waiting and keeps the user's words for the next brief",
+      m.startswith("Producer: I could not answer that") and "You approve the starting brief?" in m
+      and b.state()["task"]["producer_notes"][-1]["text"] == "will this work?", m[:300])
+b.plan({})
+m = b.reply("Approved brief")
+brief = b.read("pipeline_state/tasks/T001/step_briefs/s002-P.md")
+check("the user's notes (and the Producer's earlier answer) are in the next Producer brief, and are cleared after that box",
+      "Notes from the user (not a choice)" in brief and "the townsperson must be free of any copyright claim" in brief
+      and "Because the request names one asset." in brief and not b.state()["task"].get("producer_notes"), brief[-600:])
+b2 = Box("note_empty2"); b2.run(); b2.reply("a test request"); m = b2.reply("tell producer")
+check("'tell producer' with nothing after it sends nothing and says so", "Nothing was sent" in m and "You approve the starting brief?" in m, m[:300])
+
 STYLE_REVISE = {"style": {"report": "Read check: x\nVerdict: revise\n"}}
 b, m = at_cr("rv_fail", STYLE_REVISE)
 st = b.state()["task"]; es = flog_entries(b); lg = b.log()
