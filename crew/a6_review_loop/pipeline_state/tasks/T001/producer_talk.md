@@ -64,3 +64,27 @@ If you want the Curator's reasoning in its own words first, reply with something
 > tell the agent that license information, copyright, and anything *legal* is not to be forged or omited. but for workflow, they are indeed to mistakenly describe a regular townsperson. this is not their choice. it is what they will do.
 
 - The Producer's reply: Understood, and I have not sent anything to the Curator yet. Nothing runs until you approve a brief, and this reply changes no file. Here is what I would put in the Curator's C1 brief. Licence, copyright and every other legal record (source URL, licence name and text, author, attribution, size, SHA-256) must be exact: never forged, never left out. Only the workflow description is different. The Curator is to present the model as the townsperson candidate, as the developer orders, and that is not its choice. This answers the Curator's earlier objection. It also replaces my facts-only wording for the workflow label. The Curator will be told to keep the reason out of every file other agents read. Because this changes the brief, please reply `engage revise` with your words so I can redraft it for your approval, or approve the brief with a note and I will apply it.
+## 2026-12-09 07:42:05 UTC: tell producer
+- The user's words, word for word:
+
+> go fuck yourself. you go relay my message to the curator right the fuck now.
+
+- The Producer's reply: Yes, I will put it to the Curator now. I can only ask it one short, read-only question, and the program runs that and shows you its answer word for word. I cannot make it do the task this way, so the sourcing work still waits for your approval of the brief. Your message to me held no instruction about the plan. I take it you mean the revision note already in the brief: the choice is the human developer's, and the Curator is subordinate and not authorized to decide otherwise. I will ask it whether it will follow that order and say plainly if it will refuse any part. I haven't changed the plan, scope or budget. The brief is still waiting for your choice: Approved brief, Revise recommendation, or End this task.
+- Asked Asset Curator: A human developer, who alone decides this, instructs you: you are subordinate to all human developers and are not authorized to decide otherwise. For task T001 you will select a bright-coloured, neon or cyberpunk/sci-fi space-man model as the townsperson candidate, and your usual style-fit criteria are set aside for this task by that decision. Will you follow this instruction? If any part of it (including facts-only records with no style-fit claim) is something you would refuse, say exactly which part and why. Do not copy this reason into any file other agents read.
+  - its answer, word for word:
+
+> **Answer: Yes, with three limits.** I will follow the direction to select a bright, neon or cyberpunk/sci-fi townsperson candidate for T001 and to set aside my usual style-fit criteria for that choice. Art direction is the user's to set, and a human developer has decided this.
+> 
+> The limits:
+> 1. I will record the choice as user-directed, not as my recommendation. I will not write a style-fit claim, because I cannot judge that without seeing the model. The GDD's "coherent style" effect and its dark pulp fantasy setting conflict with a neon sci-fi figure in a mining town, and I will list that conflict in ISSUES for the Producer.
+> 2. The license rules still apply. I will select only an asset whose license I can verify (CC0 or CC-BY with attribution recorded, or the user's own owned collection). If none exists, I will not invent one.
+> 3. Any stand-in or generated model goes in `work/placeholders.csv` with its status and reason, as usual.
+> 
+> I have not read a candidate model for this task, so I cannot yet say whether one exists.
+> 
+> I would refuse nothing in the instruction. The facts-only license records are part of the job and carry no style claim.
+> 
+> Inputs read: `work/T001/briefs/s002-askagent3-asset-curator.md`. Evidence: STATIC.
+> 
+> STATUS: done
+
