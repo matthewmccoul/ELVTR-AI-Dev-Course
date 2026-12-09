@@ -25,7 +25,7 @@ def check(name, cond, detail=""):
 
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="pipeline_test_"))
 T = tmp / "copy"
-shutil.copytree(SRC, T, ignore=shutil.ignore_patterns("pipeline_state", "work", "tests", "__pycache__", "tests_logs"))
+shutil.copytree(SRC, T, ignore=shutil.ignore_patterns("pipeline_state", "work", "tests", "__pycache__", "tests_logs", "analyst_thoughts"))
 (T / "agent_design" / "tests").mkdir(parents=True, exist_ok=True)
 plan_f, log_f = tmp / "plan.json", tmp / "dispatch_log.txt"
 (tmp / "fixtures").mkdir(exist_ok=True)
@@ -215,7 +215,7 @@ import time as _time
 class Box:
     def __init__(self, name, extra_env=None):
         self.T = tmp / name
-        shutil.copytree(SRC, self.T, ignore=shutil.ignore_patterns("pipeline_state", "work", "tests", "__pycache__", "tests_logs"))
+        shutil.copytree(SRC, self.T, ignore=shutil.ignore_patterns("pipeline_state", "work", "tests", "__pycache__", "tests_logs", "analyst_thoughts"))
         (self.T / "agent_design" / "tests").mkdir(parents=True, exist_ok=True)
         self.plan_f, self.log_f = tmp / f"{name}_plan.json", tmp / f"{name}_log.txt"
         env = dict(os.environ, PATH=str(HERE / "fake_claude") + os.pathsep + os.environ["PATH"], FAKE_PLAN=str(self.plan_f), FAKE_LOG=str(self.log_f),
@@ -511,16 +511,51 @@ st = b.state()["task"]
 check("the message is written first and says the analyst is working; it does not carry the report, and the question comes first",
       "Failure analyst: working on the new failure-log entries" in m and "Failure analyst report" not in m
       and m.startswith("Producer:") and m.index("- End this task here (not an arrow in the diagram: ends this task)") < m.index("Failure analyst: working"), m[:500])
-for _ in range(120):   # the run has ended by now; this only guards against a slow file system
-    lk = b.T / "pipeline_state" / "run.lock"
-    if (b.T / "work/T001/analysis/failure_report_01.md").is_file() and not lk.exists():
+check("the pipeline run is over and holds no lock while the analyst works: it is its own process", not (b.T / "pipeline_state" / "run.lock").exists())
+for _ in range(120):   # the analyst is a separate process: wait for its result file
+    if (b.T / "work/T001/analysis/result_01.json").is_file():
         break
     _time.sleep(0.5)
-check("the analyst finished within that same run: its report is a file, and it ran on Haiku at max effort",
+check("the separate analyst process finished: its report is a file, and it ran on Haiku at max effort",
       (b.T / "work/T001/analysis/failure_report_01.md").is_file() and "ran development-failure-analyst with model haiku cap 1.00 effort max" in b.log(), b.log()[-300:])
+check("the analyst did not write state.json: the report is not in the state until the next run takes it in",
+      not b.state()["task"]["analysis"]["reports"])
 m2 = b.reply("Reviews pass")
 check("the next message carries the analyst's report under the question, and the question comes first",
       m2.startswith("Producer:") and "You accept content?" in m2 and m2.index("You accept content?") < m2.index("Failure analyst report on failure-log entries #1 to"), m2[:300])
+_an = b.state()["task"]["analysis"]
+check("ingest: after that next run state.json lists the report, the result file is taken in, and no marker is left",
+      len(_an["reports"]) == 1 and _an["last_count"] >= 1 and (b.T / "work/T001/analysis/result_01.ingested").is_file()
+      and not list((b.T / "work/T001/analysis").glob("result_*.json")) and not (b.T / "work/T001/analysis/running.json").exists(), str(_an))
+_code = r"""
+import sys, json, os, subprocess, pathlib; sys.argv = ['x']; import run_pipeline as rp
+out = {}
+d = rp.ROOT / 'work' / 'T001' / 'analysis'
+# (b) a live process in the marker: no second analyst
+(d / 'running.json').write_text(json.dumps({'pid': os.getpid(), 'att': 9, 'first': 1, 'last': 2}))
+out['alive'] = rp.analysis_marker('T001') is not None
+st = rp.load_state(); st['task']['analysis']['last_count'] = 0
+st['pending'] = {'message': 'Q'}
+rp.ANALYZE_SPAWN.clear()
+rp.maybe_analyze(rp.Flow(), st)
+out['spawned'] = bool(rp.ANALYZE_SPAWN); out['msg'] = st['pending']['message']
+# (c) a dead process, a stale marker, no result
+p = subprocess.Popen(['true']); p.wait()
+(d / 'running.json').write_text(json.dumps({'pid': p.pid, 'att': 9, 'first': 3, 'last': 4}))
+st = rp.load_state(); st['task']['analysis']['pending_note'] = ''
+rp.ingest_analysis(st)
+out['note'] = st['task']['analysis']['pending_note']; out['marker_left'] = (d / 'running.json').exists()
+out['lock'] = (rp.ROOT / 'pipeline_state' / 'run.lock').exists()
+print(json.dumps(out))
+"""
+_r = subprocess.run([sys.executable, "-c", _code], cwd=b.T, env=b.env, capture_output=True, text=True)
+try: _o = json.loads(_r.stdout.strip().splitlines()[-1])
+except Exception: _o = {}
+check("a second analyst is not started while one is alive (a marker with a live process): the user is told it is still working",
+      _o.get("alive") is True and _o.get("spawned") is False and "still working on entries #1 to #2" in _o.get("msg", ""), _r.stdout + _r.stderr)
+check("a dead process with a stale marker and no result gives a plain 'ended without a result' note, clears the marker, and leaves no lock",
+      "process ended without a result" in _o.get("note", "") and "#3 to #4" in _o.get("note", "") and _o.get("marker_left") is False and _o.get("lock") is False
+      and "ended without writing a result" in (b.T / "pipeline_state/tasks/T001/failures.md").read_text(), _r.stdout + _r.stderr)
 
 b, m = at_cr("rv_noreport", {"style": {"no_report": True}})
 lg = b.log(); es = flog_entries(b)

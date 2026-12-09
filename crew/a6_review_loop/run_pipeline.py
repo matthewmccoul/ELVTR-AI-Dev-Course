@@ -38,7 +38,7 @@ INVOKE = ROOT / "orchestration" / "invoke_agent.sh"
 ROLES_DIR = ROOT / "agent_design" / "development_candidates"
 END_TASK = "End this task here"
 NEXT_FILE = ROOT / "NEXT.md"   # the one file that holds the next action; editable in conversation, binding only when the user replies "engage"
-ANALYZE_SPAWN = []   # set when a failure analysis is due: main() runs it right after the message is out, in the same run
+ANALYZE_SPAWN = []   # set when a failure analysis is due: main() starts it as its own process right after the message is out
 PACKET_SHOWN_CHARS = 20000
 
 
@@ -1885,12 +1885,16 @@ def maybe_analyze(flow, st):
     if os.environ.get("DD_ANALYZE_INLINE"):   # the tests: run it here, as it always did
         analyze_core(flow, st, note, n, an, fa, tid)
         return
-    ANALYZE_SPAWN.append(True)   # main() runs it right after this message is out
+    mk = analysis_marker(tid)
+    if mk is not None:   # an analyst is still working on an earlier batch: no second one at the same time
+        note(f"Failure analyst: still working on entries #{mk['first']} to #{mk['last']}. Failures logged since then (up to #{n}) go to the next analysis.")
+        return
+    ANALYZE_SPAWN.append(True)   # main() starts it, as its own process, right after this message is out
     note(f"Failure analyst: working on the new failure-log entries #{an['last_count'] + 1} to #{n} while you read this. Its report will be under the question in your "
          f"next message, and in work/{tid}/analysis/ when it is done. The question above does not wait for it.")
 
 
-def analyze_core(flow, st, note, n, an, fa, tid):
+def analyze_core(flow, st, note, n, an, fa, tid, detached=False):
     """Run the failure analyst on the entries it has not covered (blocking) and hand the result text to `note`."""
     c, t = flow.cfg, st["task"]
     att = an["attempts"] = an["attempts"] + 1
@@ -1939,7 +1943,11 @@ def analyze_core(flow, st, note, n, an, fa, tid):
     elif not report.is_file() or not report.read_text(encoding="utf-8").strip():
         reasons.append(f"it did not write its report {rel(report)}")
     check_models(c, prefix, reasons)
-    reasons += tamper_reasons(t, before)
+    if detached:   # the pipeline runs (and changes pipeline_state/) while this works: only the failure log's growth-only rule can be checked
+        if not failure_text(t).startswith(before[1]):
+            reasons.append("the failure log was edited; it may only grow, and only the program writes to it")
+    else:
+        reasons += tamper_reasons(t, before)
     if reasons:
         flog(t, "analysis-failed", "the failure analyst did not finish: " + "; ".join(reasons), label=label, box="analysis", agent=fa["role"],
              evidence=[rel(log_path), rel(brief)], action="reported to the user without an analysis; it will try again at the next report")
@@ -1953,6 +1961,108 @@ def analyze_core(flow, st, note, n, an, fa, tid):
     brief_text = (m.group(1).strip() if m else text[:1500].strip())
     note(f"Failure analyst report on failure-log entries #{first} to #{last_}. Summary:\n{brief_text}\n"
          f"Full report: {rel(report)}")
+
+
+ANALYSIS_DIR = lambda tid: ROOT / "work" / tid / "analysis"
+
+
+def pid_alive(pid):
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except (ProcessLookupError, ValueError, TypeError):
+        return False
+    except PermissionError:
+        return True
+
+
+def analysis_marker(tid):
+    """The running marker of a failure analyst that is alive, or None."""
+    f = ANALYSIS_DIR(tid) / "running.json"
+    if not f.is_file():
+        return None
+    try:
+        mk = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    return mk if pid_alive(mk.get("pid")) else None
+
+
+def spawn_analyst(flow, st):
+    """Start the failure analyst as its own process: it does not hold the pipeline's lock and never touches state.json.
+    Its result goes to work/<task>/analysis/result_NN.json, and the next run puts it under the question."""
+    t = st["task"]; tid = t["id"]; an = t["analysis"]
+    n = failure_log.count(tid)
+    att = an["attempts"] = an["attempts"] + 1
+    d = ANALYSIS_DIR(tid); d.mkdir(parents=True, exist_ok=True)
+    params = {"task": tid, "n": n, "att": att, "last_count": an["last_count"], "reports": list(an["reports"])}
+    pf = d / f"job_{att:02d}.json"
+    write_atomic(pf, json.dumps(params))
+    log = d / f"worker_{att:02d}.log"
+    with log.open("w", encoding="utf-8") as lf:
+        pr = subprocess.Popen([sys.executable, str(ROOT / "run_pipeline.py"), "--analyze-worker", str(pf)], cwd=ROOT, stdin=subprocess.DEVNULL,
+                              stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, env=os.environ.copy())
+    if not (d / f"result_{att:02d}.json").exists():   # a very fast worker may already be done
+        write_atomic(d / "running.json", json.dumps({"pid": pr.pid, "att": att, "first": an["last_count"] + 1, "last": n, "started": now()}))
+
+
+def analyst_worker(pf):
+    """Runs in the detached process: read-only on state.json, no lock. Writes result_NN.json when done, then removes the running marker."""
+    params = json.loads(pathlib.Path(pf).read_text(encoding="utf-8"))
+    flow = Flow(); st = load_state(); t = st["task"]; tid = params["task"]
+    if not t or t["id"] != tid:
+        return 0
+    fa = flow.cfg["failure_analyst"]
+    an = {"last_count": params["last_count"], "attempts": params["att"] - 1, "reports": list(params["reports"])}
+    notes = []
+    analyze_core(flow, st, notes.append, params["n"], an, fa, tid, detached=True)
+    ok = an["last_count"] == params["n"]
+    d = ANALYSIS_DIR(tid)
+    write_atomic(d / f"result_{params['att']:02d}.json", json.dumps({"att": params["att"], "ok": ok, "last_count": an["last_count"],
+                 "report": an["reports"][-1] if ok else None, "note": "\n\n".join(notes)}))
+    try:
+        (d / "running.json").unlink()
+    except FileNotFoundError:
+        pass
+    return 0
+
+
+def ingest_analysis(st):
+    """At the start of a run: take in what a detached failure analyst finished (or the news that it died), so its note goes under the next question."""
+    t = st.get("task")
+    if not t or not t.get("analysis"):
+        return
+    tid, an = t["id"], t["analysis"]
+    d = ANALYSIS_DIR(tid)
+    if not d.is_dir():
+        return
+    def add_note(x):
+        an["pending_note"] = (an["pending_note"] + "\n\n" if an.get("pending_note") else "") + x
+    for rf in sorted(d.glob("result_*.json")):
+        try:
+            r = json.loads(rf.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if r.get("ok"):
+            an["last_count"] = max(an["last_count"], r["last_count"])
+            if r.get("report") and r["report"] not in an["reports"]:
+                an["reports"].append(r["report"])
+        an["attempts"] = max(an["attempts"], r.get("att", 0))
+        if r.get("note"):
+            add_note(r["note"])
+        rf.rename(rf.with_suffix(".ingested"))
+        (d / "running.json").unlink(missing_ok=True)
+    mf = d / "running.json"
+    if mf.is_file() and analysis_marker(tid) is None and not list(d.glob("result_*.json")):   # the process is gone and left no result
+        try:
+            mk = json.loads(mf.read_text(encoding="utf-8"))
+        except ValueError:
+            mk = {}
+        flog(t, "analysis-failed", "the failure analyst process ended without writing a result", box="analysis",
+             evidence=[x for x in [f"work/{tid}/analysis/worker_{mk.get('att', 0):02d}.log"] if (ROOT / x).is_file()],
+             action="reported to the user without an analysis; it will try again at the next report")
+        add_note(f"Failure analyst: it was due (new failures #{mk.get('first', '?')} to #{mk.get('last', '?')}) but its process ended without a result. It will try again at the next report.")
+        mf.unlink()
 
 
 def maybe_watch(flow, st):
@@ -2485,9 +2595,12 @@ def main(argv):
             print(f"OK: {len(flow.nodes)} places and {len(flow.arrows)} arrows read from {flow.cfg['diagram']}; "
                   "pipeline.json matches; Python, PyYAML, claude and timeout found.")
             return 0
+        if argv[1:2] == ["--analyze-worker"]:
+            return analyst_worker(argv[2])
         code = 0
         with Lock():
             st = load_state()
+            ingest_analysis(st)
             if REPLY_FILE.exists():
                 reply = REPLY_FILE.read_text(encoding="utf-8")
                 arch = STATE_DIR / "replies" / f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%S%fZ}.txt"
@@ -2509,14 +2622,8 @@ def main(argv):
             write_next(flow, st)
             save_state(st)
             code = show(st["pending"]["message"])
-            if ANALYZE_SPAWN:   # the message is already out (written and printed). The failure analyst works now, in this same run, so nothing is detached
-                t = st["task"]                                          # and the chat session can show the message while the analyst works.
-                fa, tid = flow.cfg["failure_analyst"], t["id"]
-                an = t["analysis"]
-
-                def later(x):   # shown at the top of the user's next message
-                    an["pending_note"] = (an["pending_note"] + "\n\n" if an.get("pending_note") else "") + x
-                analyze_core(flow, st, later, failure_log.count(tid), an, fa, tid)
+            if ANALYZE_SPAWN:   # the message is already out. The failure analyst starts as its own process: it holds no lock, so the next reply is never blocked by it
+                spawn_analyst(flow, st)
                 save_state(st)
         return code
     except Stop as e:
