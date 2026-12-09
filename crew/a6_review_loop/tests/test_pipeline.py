@@ -394,6 +394,21 @@ check("both reports, the request and the assessment are kept under work/<task>/r
 check("with no failures at all the analyst is skipped and the message says so, under the question", m.startswith("Producer:") and "Failure analyst: skipped" in m and "failure-analyst" not in b.log(), m[:200])
 check("one combined round was counted, and nothing about a failed review is in the failure log", st.get("review_rounds") == 1 and not [e for e in flog_entries(b) if e["kind"] in ("reviewer-failed", "send-back")], str(flog_entries(b)))
 
+# a reviewer whose quotes do not verify is sent back by the program, up to max_quote_retries (2) times, before the box stops
+CR_FIXABLE = {"critic": {"report": f"Read check: x\n{BAD}\nVerdict: CONSISTENT\n", "retry_report": f"Read check: x\n{GOOD}\nVerdict: CONSISTENT\n"}}
+b, m = at_cr("rv_quote_fix", CR_FIXABLE)
+lg = b.log(); es = flog_entries(b)
+check("a critic whose quote does not verify is run again by the program, told which quote failed, and the box then passes without asking the user",
+      "You accept content?" in m and "label T001-s004-critic-retry1" in lg and "label T001-s004-critic-retry2" not in lg
+      and "brief for development-critic mentions failed quotes: True" in lg and lg.count("ran development-style-guide") == 1, m + lg)
+check("the failed quote is in the failure log with the action 'sent the reviewer back'",
+      any(e["kind"] == "reviewer-failed" and "sent the reviewer back" in e.get("action", "") for e in es), str(es))
+b, m = at_cr("rv_quote_bad", {"critic": {"report": f"Read check: x\n{BAD}\nVerdict: CONSISTENT\n"}})
+lg = b.log()
+check("a critic whose quotes still fail after two retries stops the box: three critic runs in all, the style reviewer runs once",
+      "did not finish" in m and "its quotes did not verify" in m and "after 2 automatic retries" in m
+      and "label T001-s004-critic-retry2" in lg and "label T001-s004-critic-retry3" not in lg and lg.count("ran development-style-guide") == 1, m + lg)
+
 STYLE_REVISE = {"style": {"report": "Read check: x\nVerdict: revise\n"}}
 b, m = at_cr("rv_fail", STYLE_REVISE)
 st = b.state()["task"]; es = flog_entries(b); lg = b.log()
