@@ -36,3 +36,10 @@ Written only by run_pipeline.py, from the user's own replies. Each entry is the 
 
 > engage approved brief
 
+## 2026-12-09 06:13:24 UTC, after step 5: Box C1 did not finish (caveat sent to the Producer; no choice made)
+- Choices offered: Run this box again; End this task here
+- Choice: (free text)
+- The user's reply, word for word:
+
+> ask the curator why it refused
+
