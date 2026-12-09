@@ -2894,6 +2894,17 @@ def show(text, code=0):
 
 
 def main(argv):
+    """A normal run prints a last line `[<time>] run finished` when it ends, however it ends: orchestration/watch_run.py
+    stops the chat's progress watcher on it. Not printed for --check or --analyze-worker (the failure analyst is its own process)."""
+    if argv[1:2] in (["--check"], ["--analyze-worker"]):
+        return run_once(argv)
+    try:
+        return run_once(argv)
+    finally:
+        print(f"[{now()}] run finished", flush=True)
+
+
+def run_once(argv):
     os.chdir(ROOT)
     try:
         unpack_roles()
