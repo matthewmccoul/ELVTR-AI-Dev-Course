@@ -22,3 +22,8 @@ Every error and failure of this task, oldest first. Written only by the program 
 - Evidence: `pipeline_state/tasks/T001/history.md`
 - What the program did next: the user was asked whether to run the box again or end the task
 
+## #5 · 2026-12-09 05:59:12 UTC · box analysis · development-failure-analyst · analysis-failed (program-detected)
+- What: the failure analyst did not finish: files in pipeline_state/ were changed during the box (only run_pipeline.py may change them): pipeline_state/message_for_user.md, pipeline_state/reply.txt
+- Evidence: `pipeline_state/tasks/T001/step_logs/analysis-02.txt`, `work/T001/analysis/brief_02.md`
+- What the program did next: reported to the user without an analysis; it will try again at the next report
+

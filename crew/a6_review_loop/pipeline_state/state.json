@@ -174,10 +174,11 @@
   },
   "analysis": {
    "last_count": 1,
-   "attempts": 1,
+   "attempts": 2,
    "reports": [
     "work/T001/analysis/failure_report_01.md"
-   ]
+   ],
+   "pending_note": "Failure analyst: it was due (new failures #2 to #4) but did not finish: files in pipeline_state/ were changed during the box (only run_pipeline.py may change them): pipeline_state/message_for_user.md, pipeline_state/reply.txt. The failures are in pipeline_state/tasks/T001/failures.md."
   },
   "analyst_runs": 3,
   "analyst_files": [
