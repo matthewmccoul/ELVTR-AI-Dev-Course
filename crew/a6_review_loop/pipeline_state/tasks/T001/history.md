@@ -1,2 +1,12 @@
 # Task T001: boxes run so far
 
+## Step 1: P0 "Producer: recommend starting task, scope and budget" (sent back automatically (attempt 1 of 3))
+- Summary: the roster does not list Development Systems Analyst (one line per agent, starting with its name): no agent may be dropped
+- Outputs: work/T001/packets/s001-packet.md, work/T001/step_results/s001-P0.json, work/T001/briefs/s001-consult-qa.md, work/T001/briefs/s001-consult-critic.md, work/T001/briefs/s001-consult-analyst.md, work/T001/briefs/s001-consult-systems-designer.md, work/T001/briefs/s001-consult-world-designer.md, work/T001/briefs/s001-consult-narrative.md, work/T001/briefs/s001-consult-ui-ux.md, work/T001/briefs/s001-consult-software-engineer.md, work/T001/briefs/s001-consult-ai-integration.md, work/T001/briefs/s001-consult-asset-curator.md, work/T001/briefs/s001-consult-style-guide.md
+- Arrow taken: (none)
+
+## Step 2: P0 "Producer: recommend starting task, scope and budget" (done)
+- Summary: Rewrote the starting packet after the roster check. Roster now has a line for every one of the eleven agents, including Development Systems Analyst; each CONSULTED claim matches ledger runs T001-s001-consult-*. First task: one townsperson model sourced by the Asset Curator, reviewed by Critic and Style Guide, one revision round. Proposed budget 8.95 USD (twice the tool's 4.47 estimate).
+- Outputs: work/T001/packets/s002-packet.md, work/T001/step_results/s002-P0.json
+- Arrow taken: "to H0" to H0
+

@@ -1,0 +1,16 @@
+{
+ "status": "done",
+ "summary": "Rewrote the starting packet after the roster check. Roster now has a line for every one of the eleven agents, including Development Systems Analyst; each CONSULTED claim matches ledger runs T001-s001-consult-*. First task: one townsperson model sourced by the Asset Curator, reviewed by Critic and Style Guide, one revision round. Proposed budget 8.95 USD (twice the tool's 4.47 estimate).",
+ "outputs": [
+  "work/T001/packets/s002-packet.md",
+  "work/T001/step_results/s002-P0.json"
+ ],
+ "questions_for_user": [
+  "Approve the townsperson task, scope and acceptance criteria?",
+  "Approve a budget of 8.95 USD?",
+  "Confirm the Curator should describe the chosen model honestly in its notes?"
+ ],
+ "failures": [],
+ "packet": "work/T001/packets/s002-packet.md",
+ "budget_usd": 8.95
+}
