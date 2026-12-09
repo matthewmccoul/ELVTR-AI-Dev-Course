@@ -1,0 +1,13 @@
+[T001-watch01-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=18 cost_usd=0.04627292 staged=True permission_denials=0
+ (re-brief at about 0.04 USD, or stop for the user). The user should decide before C1 runs.
+- **Pushback not logged (F6, low):** Refusals and pushback have no fixed home in the records.
+
+**Industry practice (WebSearch, 2026-12-09, standard):** Fowler's "Orchestrator's Tax" (https://martinfowler.com/articles/orchestrator-tax.html), arXiv 2608.17188 (https://arxiv.org/pdf/2608.17188), Towards Data Science on multi-agent token bills (https://towardsdatascience.com/the-3x-token-bill-we-didnt-see-coming), arXiv 2609.09233 (https://arxiv.org/pdf/2609.09233), and Anthropic pricing (https://platform.claude.com/docs/en/about-claude/pricing). Confidence is medium for the general points and low for model-specific prices.
+
+STATUS: done
+OUTPUTS: analyst_thoughts/20261209T072616Z_T001_watch01.md
+ISSUES:
+- Producer: restate the budget from the current estimator run and name its reserves (F3); answer the questions in section 4 of the report (C1 refusal step, answer-key location, P0 consultation scope); narrow or keep P0 consultation (F1).
+- User: decide the seeded-error record rule and where the answer key lives (F4); decide the C1 refusal rule (F5); decide the budget margin and whether the failure reserve stays when there are no failures (F3); confirm the consultation method change if adopted (F1).
+- User: billing or usage data is needed to reconcile ledger costs with actual spend (NOT RUN, needs the user).
+- Missing programs: none. Live price checks against the pricing page remain NOT RUN.
