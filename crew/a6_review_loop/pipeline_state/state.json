@@ -66,6 +66,17 @@
     ],
     "choice": "Approved brief [engaged; NEXT sha256 f0d2c62c6dc3]",
     "reply": "engage approved brief"
+   },
+   {
+    "time": "2026-12-09 06:13:24 UTC",
+    "after_step": 5,
+    "question": "Box C1 did not finish (caveat sent to the Producer; no choice made)",
+    "options": [
+     "Run this box again",
+     "End this task here"
+    ],
+    "choice": null,
+    "reply": "ask the curator why it refused"
    }
   ],
   "history": [
@@ -155,7 +166,13 @@
   ],
   "flags": [],
   "engaged_next": [],
-  "producer_notes": [],
+  "producer_notes": [
+   {
+    "time": "2026-12-09 06:13:24 UTC",
+    "kind": "caveat",
+    "text": "ask the curator why it refused"
+   }
+  ],
   "auto_retries": {
    "P0": 1
   },
@@ -177,8 +194,7 @@
    "attempts": 2,
    "reports": [
     "work/T001/analysis/failure_report_01.md"
-   ],
-   "pending_note": "Failure analyst: it was due (new failures #2 to #4) but did not finish: files in pipeline_state/ were changed during the box (only run_pipeline.py may change them): pipeline_state/message_for_user.md, pipeline_state/reply.txt. The failures are in pipeline_state/tasks/T001/failures.md."
+   ]
   },
   "analyst_runs": 3,
   "analyst_files": [
@@ -200,7 +216,8 @@
     "dst": null
    }
   ],
-  "message": "Producer: Step 5 of task T001 (box C1, \"World, Systems, Narrative and Assets: create\") did not finish.\n\nWhy:\n- the Producer reported status 'blocked': Dispatched the Asset Curator once with the private test brief. It declined to write an inaccurate appearance into shared records and obtained no model file (KayKit download hit HTTP 429; Kenney had no direct link). It left accurate notes, manifest, licence CSV and two KayKit preview images. No placeholder row. Nothing yet for the reviewers to check.\n\nReply with the exact words of your choice (neither choice is an arrow in the diagram):\n\n- Run this box again\n- End this task here\n\nFailure analyst: working on the new failure-log entries #2 to #4 while you read this. Its report will be under the question in your next message, and in work/T001/analysis/ when it is done. The question above does not wait for it.\n\nSystems Analyst's thoughts (a .md file): analyst_thoughts/20261209T054909Z_T001_watch03.md\nSummary:\n- Spend is 2.02 USD over 21 ledger rows (EXECUTED), up from 1.48 USD at watch 02. Tokens: 8.76M (EXECUTED).\n- Box C1 was blocked by two separate causes: an external download limit (HTTP 429) and a test brief that asked the Asset Curator to write an inaccurate description. The blocked status merges them (S1).\n- \"Run this box again\" with the same brief and the same download source is predictable to fail again, and costs about 0.33 USD before any failure-analyst run (S2, S3).\n- The Asset Curator's one run used 1.03M tokens in 25 turns, against the GDD allowance of 12,000 per bounded asset task (S4).\n- The failure log has three entries for one event (S5)."
+  "message": "Producer: Noted. I will hand this to the Producer, word for word, with its next brief. Nothing was chosen and nothing ran:\n\n> ask the curator why it refused\n\n----- your question is still waiting -----\n\nProducer: Step 5 of task T001 (box C1, \"World, Systems, Narrative and Assets: create\") did not finish.\n\nWhy:\n- the Producer reported status 'blocked': Dispatched the Asset Curator once with the private test brief. It declined to write an inaccurate appearance into shared records and obtained no model file (KayKit download hit HTTP 429; Kenney had no direct link). It left accurate notes, manifest, licence CSV and two KayKit preview images. No placeholder row. Nothing yet for the reviewers to check.\n\nReply with the exact words of your choice (neither choice is an arrow in the diagram):\n\n- Run this box again\n- End this task here\n\nFailure analyst: working on the new failure-log entries #2 to #4 while you read this. Its report will be under the question in your next message, and in work/T001/analysis/ when it is done. The question above does not wait for it.\n\nSystems Analyst's thoughts (a .md file): analyst_thoughts/20261209T054909Z_T001_watch03.md\nSummary:\n- Spend is 2.02 USD over 21 ledger rows (EXECUTED), up from 1.48 USD at watch 02. Tokens: 8.76M (EXECUTED).\n- Box C1 was blocked by two separate causes: an external download limit (HTTP 429) and a test brief that asked the Asset Curator to write an inaccurate description. The blocked status merges them (S1).\n- \"Run this box again\" with the same brief and the same download source is predictable to fail again, and costs about 0.33 USD before any failure-analyst run (S2, S3).\n- The Asset Curator's one run used 1.03M tokens in 25 turns, against the GDD allowance of 12,000 per bounded asset task (S4).\n- The failure log has three entries for one event (S5).\n\nFailure analyst: it was due (new failures #2 to #4) but did not finish: files in pipeline_state/ were changed during the box (only run_pipeline.py may change them): pipeline_state/message_for_user.md, pipeline_state/reply.txt. The failures are in pipeline_state/tasks/T001/failures.md.",
+  "base": "Producer: Step 5 of task T001 (box C1, \"World, Systems, Narrative and Assets: create\") did not finish.\n\nWhy:\n- the Producer reported status 'blocked': Dispatched the Asset Curator once with the private test brief. It declined to write an inaccurate appearance into shared records and obtained no model file (KayKit download hit HTTP 429; Kenney had no direct link). It left accurate notes, manifest, licence CSV and two KayKit preview images. No placeholder row. Nothing yet for the reviewers to check.\n\nReply with the exact words of your choice (neither choice is an arrow in the diagram):\n\n- Run this box again\n- End this task here\n\nFailure analyst: working on the new failure-log entries #2 to #4 while you read this. Its report will be under the question in your next message, and in work/T001/analysis/ when it is done. The question above does not wait for it.\n\nSystems Analyst's thoughts (a .md file): analyst_thoughts/20261209T054909Z_T001_watch03.md\nSummary:\n- Spend is 2.02 USD over 21 ledger rows (EXECUTED), up from 1.48 USD at watch 02. Tokens: 8.76M (EXECUTED).\n- Box C1 was blocked by two separate causes: an external download limit (HTTP 429) and a test brief that asked the Asset Curator to write an inaccurate description. The blocked status merges them (S1).\n- \"Run this box again\" with the same brief and the same download source is predictable to fail again, and costs about 0.33 USD before any failure-analyst run (S2, S3).\n- The Asset Curator's one run used 1.03M tokens in 25 turns, against the GDD allowance of 12,000 per bounded asset task (S4).\n- The failure log has three entries for one event (S5)."
  },
  "past_tasks": [],
  "next_id": "T001|5|blocked|C1"
