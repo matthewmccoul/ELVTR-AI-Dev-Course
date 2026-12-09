@@ -1,0 +1,1 @@
+tell producer: run a new brief by me to approve, including the new directive changes for the asset curator

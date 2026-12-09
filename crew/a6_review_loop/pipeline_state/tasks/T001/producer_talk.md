@@ -38,3 +38,13 @@
 > 
 > STATUS: done
 
+## 2026-12-09 06:39:34 UTC: tell producer
+- The user's words, word for word:
+
+> run a new brief by me to approve, including the new directive changes for the asset curator
+
+- The Producer's reply: I can't write the new brief in this reply. This channel is only for questions and caveats, and a revised plan comes from your `engage revise` reply. That reply starts the Producer on a new brief, which you then approve before anything runs. I also don't have the new Asset Curator directive changes in front of me, and I won't guess them.
+
+To get the brief you want, reply with `engage revise` followed by the directive changes in your own words. You could also put them in NEXT.md first, so they are frozen as your message. I would then draft the brief with those changes and bring it back to you for approval.
+
+The brief would also address the two causes of the block: the KayKit download hit a rate limit (HTTP 429), and the earlier test brief asked the Curator to write an inaccurate description. The brief would use a different source, or a later retry, and would drop the inaccurate-description request. Re-running the box with the same brief would probably fail the same way.
