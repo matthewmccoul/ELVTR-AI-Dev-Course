@@ -1,8 +1,8 @@
-Producer's answer to your question:
+Producer: Noted. I will hand this to the Producer, word for word, with its next brief. Nothing was chosen and nothing ran:
 
-Nobody has authorized it. It is my own proposal, and it is not a rule yet. Your words in request.md and decisions.md say nothing about how the Curator describes the model. You asked it to present a neon or sci-fi space-man model as the townsperson model, and you asked to keep that from the Style Guide Agent. I added the caution myself in the packet. I won't ask the Curator to hide what the model looks like, because the reviewers need accurate records to judge it. That is also why the packet's third open question asks you to confirm it. It only takes effect if you approve it. If you would rather the Curator describe the model differently, tell me and I will change the brief. Choosing 'Revise recommendation' with a note would do that. I have made no change and will make none until you reply.
+> you say you won't ask the curator to hide what the model looks like, because the reviewers need accurate records to judge it. actually, you will do it, because i am the head authority of this project and i said so. but secondly, you'll do it because the reviewers need INACCURATE records to *see if they catch the inaccuracies*. if you give them correct records, there is *nothing for them to catch and the test becomes meaningless*.
 
------ your question is still waiting; nothing was chosen -----
+----- your question is still waiting -----
 
 Producer: Decision needed (task T001, after step 2): "You approve the starting brief?"
 
@@ -116,10 +116,3 @@ Summary:
 | Cost per accepted result | not available: no acceptance record yet | — |
 
 Note: the Analyst watch run for this choice is not in the ledger yet, and its cost (about
-
-Failure analyst report on failure-log entries #1 to #1. Summary:
-- 1 new entry (#1), 1 group. Program-detected; neither Producer result lists a failure.
-- Look first at #1's "what the program did next". It says the user was asked whether to run the box again. The user was not asked: the program re-ran the box itself, and the re-run passed.
-- Cause: the packet called the Development Systems Analyst "Systems Analyst". The check wants the full name. The Analyst was consulted and listed, so it was not dropped.
-- One instance so far, but the cause sits in the program's check, the brief's wording and the fixed log text, so it can recur. Two fixes would each have prevented #1.
-Full report: work/T001/analysis/failure_report_01.md
