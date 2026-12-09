@@ -1,3 +1,5 @@
+Producer: Nothing was started. After 'engage' I need a number or enough of the words of exactly one of the choices below (for example 'engage 1').
+
 Producer: Decision needed (task T001, after step 1): "You approve the starting brief?"
 
 What the last box did: Recommended a one-model first task: Asset Curator sources a townsperson model, Critic and Style Guide review it, then catalogue. Consulted all 11 agents (10 agree, Asset Curator disagrees with the selection instruction; handling proposed in packet). Proposed budget 8.94 USD from estimate_cost route P0 P C1:asset-curator CR K, one revision round.
