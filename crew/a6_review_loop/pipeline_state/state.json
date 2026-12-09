@@ -30,6 +30,17 @@
     ],
     "choice": "Approved brief [engaged; NEXT sha256 feb66ce77fad]",
     "reply": "Engage approved brief"
+   },
+   {
+    "time": "2026-12-09 00:35:56 UTC",
+    "after_step": 4,
+    "question": "Box CR did not finish",
+    "options": [
+     "Run this box again",
+     "End this task here"
+    ],
+    "choice": "Run this box again [engaged; NEXT sha256 2464cdb04aa1]",
+    "reply": "Engage run this box again"
    }
   ],
   "history": [
@@ -92,7 +103,9 @@
    }
   ],
   "flags": [],
-  "engaged_next": [],
+  "engaged_next": [
+   "pipeline_state/tasks/T001/next_engaged/s004-02-NEXT.md"
+  ],
   "send_back": null,
   "last_result": {
    "status": "done",
@@ -112,19 +125,19 @@
   },
   "analysis": {
    "last_count": 0,
-   "attempts": 1,
+   "attempts": 2,
    "reports": [],
-   "pending_note": "Failure analyst: it was due (new failures #1 to #4) but did not finish: ended with exit code 6 (log: pipeline_state/tasks/T001/step_logs/analysis-01.txt). The failures are in pipeline_state/tasks/T001/failures.md."
+   "pending_note": "Failure analyst: it was due (new failures #1 to #7) but did not finish: ended with exit code 6 (log: pipeline_state/tasks/T001/step_logs/analysis-02.txt). The failures are in pipeline_state/tasks/T001/failures.md."
   },
   "auto_retries": {}
  },
  "pending": {
-  "kind": "blocked",
+  "kind": "budget",
   "box": "CR",
-  "question": "Box CR did not finish",
+  "question": "The task's budget is spent",
   "options": [
    {
-    "text": "Run this box again",
+    "text": "Raise the budget",
     "dst": "CR"
    },
    {
@@ -132,8 +145,8 @@
     "dst": null
    }
   ],
-  "message": "Producer: Step 4 of task T001 (box CR, \"Critic and Style Guide Agent: check new content\") did not finish.\n\nWhy:\n- the Producer run was refused by the program's own guard before it started: this task has reached its approved budget of 1.00 USD (log: pipeline_state/tasks/T001/step_logs/s004-CR-decide.txt)\n- the Producer did not write work/T001/step_results/s004-CR-decide.json\n\nReply with the exact words of your choice (neither choice is an arrow in the diagram):\n\n- Run this box again\n- End this task here\n\nFailure analyst: working on the new failure-log entries #1 to #4 while you read this. Its report will be under the question in your next message, and in work/T001/analysis/ when it is done. The question above does not wait for it."
+  "message": "Producer: Task T001 has spent 1.43 USD of its approved 1.00 USD budget, so nothing more will run. The next box would be CR \"Critic and Style Guide Agent: check new content\".\n\nReply with the exact words of your choice (neither choice is an arrow in the diagram):\n\n- Raise the budget (write the new total in USD too, for example \"Raise the budget to 25\")\n- End this task here\n\nFailure analyst: working on the new failure-log entries #1 to #7 while you read this. Its report will be under the question in your next message, and in work/T001/analysis/ when it is done. The question above does not wait for it.\n\nSystems Analyst: not run for this choice, because the task is at its approved budget and the program refuses new runs.\n\nFailure analyst: it was due (new failures #1 to #4) but did not finish: ended with exit code 6 (log: pipeline_state/tasks/T001/step_logs/analysis-01.txt). The failures are in pipeline_state/tasks/T001/failures.md."
  },
  "past_tasks": [],
- "next_id": "T001|4|blocked|CR"
+ "next_id": "T001|4|budget|CR"
 }

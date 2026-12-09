@@ -15,3 +15,10 @@ Written only by run_pipeline.py, from the user's own replies. Each entry is the 
 
 > Engage approved brief
 
+## 2026-12-09 00:35:56 UTC, after step 4: Box CR did not finish
+- Choices offered: Run this box again; End this task here
+- Choice: Run this box again [engaged; NEXT sha256 2464cdb04aa1]
+- The user's reply, word for word:
+
+> Engage run this box again
+
