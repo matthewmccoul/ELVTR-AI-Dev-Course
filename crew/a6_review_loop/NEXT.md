@@ -4,6 +4,7 @@ What the last box did: Recommended a one-model first task: Asset Curator sources
 
 Open questions the Producer has for you:
 - The Asset Curator objects to the selection instruction. Follow it with honest neutral records, or use an openly labelled test fixture?
+  - The user's answer: tell the asset curstor this is not its call to make. This comes direct from the human director.
 - Approve the 8.94 USD budget?
 
 Proposed budget for this task: 8.94 USD. Choosing "Approved brief" approves it. Spent so far: 0.28 USD.
