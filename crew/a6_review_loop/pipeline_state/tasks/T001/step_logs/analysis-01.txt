@@ -1,0 +1,10 @@
+[T001-analysis01-failure-analyst] agent=development-failure-analyst exit=0 error=False turns=61 cost_usd=0.5725972399999999 staged=True permission_denials=0
+STATUS: done
+OUTPUTS: work/T001/analysis/failure_report_01.md
+ISSUES:
+- Entry #1 says the user was asked whether to run the box again. The user was not asked. history.md shows the program sent the box back itself (attempt 1 of 3), and the retry passed. The entry's action text is a fixed sentence in `log_reasons` (run_pipeline.py 1365-1378), so the log is wrong for every automatic send-back. Cause: the packet called the Development Systems Analyst "Systems Analyst", and the check wants the full name. The Analyst was consulted and listed, so it was not dropped.
+- For the user to decide: fix 6 in the report (limit automatic retries before any budget is approved).
+- Fixes 1, 5, 6 and 7 are marked `untested`.
+- The entry's evidence does not list the packet with the failing line. I opened it anyway.
+- This session has no Bash tool, so I could not run `ls`. I confirmed the report file with Glob.
+- run_pipeline.py changed by about ten lines while I was reading it. I cite the current line numbers. The send-back logic I checked did not change.

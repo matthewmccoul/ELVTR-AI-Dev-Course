@@ -479,13 +479,23 @@ check("the user can pick 'Reviews pass' at the cap, and the next report analyses
 # ---- the Systems Analyst is started by the program before every choice, and its thoughts (a .md file) come with the message
 b = Box("watch", extra_env={"DD_WATCH": "1"}); m = b.run(); m = b.reply("a test request")
 lg = b.log()
+import glob as _glob
+_f1 = sorted(_glob.glob(str(b.T / "analyst_thoughts" / "*_T001_watch01*.md")))
 check("before the starting-brief choice the program starts the Systems Analyst, on its own label, and the message names its thoughts file and its summary",
-      "ran development-development-systems-analyst watch work/T001/analyst/thoughts_01.md" in lg and "Systems Analyst's thoughts (a .md file): work/T001/analyst/thoughts_01.md" in m
-      and "fake thought about the crew" in m and (b.T / "work/T001/analyst/thoughts_01.md").is_file(), lg[-400:] + m[-500:])
+      len(_f1) == 1 and "ran development-development-systems-analyst watch analyst_thoughts/" in lg
+      and f"Systems Analyst's thoughts (a .md file): analyst_thoughts/{pathlib.Path(_f1[0]).name}" in m
+      and "fake thought about the crew" in m, lg[-400:] + m[-500:])
 check("the choices still come first and the analyst's thoughts are under them",
       m.startswith("Producer:") and m.index("Approved brief") < m.index("Systems Analyst's thoughts"), m[:300])
 check("the Systems Analyst's run is in the ledger under the task and costs go to the task budget",
       "watch01-systems-analyst" in b.read("agent_design/tests/run_ledger.csv"), "")
+b.plan({}); m3 = b.reply("Revise recommendation")
+_all = sorted(_glob.glob(str(b.T / "analyst_thoughts" / "*.md")))
+check("every watch writes a new thoughts file with its own name (time, task, watch number), and an earlier file is never overwritten",
+      len(_all) == 2 and len({pathlib.Path(x).name for x in _all}) == 2 and pathlib.Path(_f1[0]).name in [pathlib.Path(x).name for x in _all]
+      and "_T001_watch02" in _all[1], str(_all))
+check("the second watch's brief lists the first file as one of the Analyst's earlier files",
+      pathlib.Path(_f1[0]).name in b.read("work/T001/analyst/brief_02.md"), b.read("work/T001/analyst/brief_02.md")[:900])
 b.plan({"watch": {"no_report": True}}); m2 = b.reply("Revise recommendation")
 check("a Systems Analyst run that writes no file is reported, logged as a failure, and the question is still asked",
       "Systems Analyst: it did not finish this time" in m2 and "Approved brief" in m2 and any(e["kind"] == "watch-failed" for e in flog_entries(b)), m2[-400:])

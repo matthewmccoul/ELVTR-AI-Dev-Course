@@ -83,9 +83,12 @@
    "budget_usd": 8.95
   },
   "analysis": {
-   "last_count": 0,
-   "attempts": 0,
-   "reports": []
+   "last_count": 1,
+   "attempts": 1,
+   "reports": [
+    "work/T001/analysis/failure_report_01.md"
+   ],
+   "pending_note": "Failure analyst report on failure-log entries #1 to #1. Summary:\n- 1 new entry (#1), 1 group. Program-detected; neither Producer result lists a failure.\n- Look first at #1's \"what the program did next\". It says the user was asked whether to run the box again. The user was not asked: the program re-ran the box itself, and the re-run passed.\n- Cause: the packet called the Development Systems Analyst \"Systems Analyst\". The check wants the full name. The Analyst was consulted and listed, so it was not dropped.\n- One instance so far, but the cause sits in the program's check, the brief's wording and the fixed log text, so it can recur. Two fixes would each have prevented #1.\nFull report: work/T001/analysis/failure_report_01.md"
   },
   "analyst_runs": 1
  },

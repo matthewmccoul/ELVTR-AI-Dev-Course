@@ -1975,9 +1975,18 @@ def maybe_watch(flow, st):
     label = prefix + "systems-analyst"
     ad = ROOT / "work" / tid / "analyst"
     ad.mkdir(parents=True, exist_ok=True)
-    brief, report = ad / f"brief_{n:02d}.md", ad / f"thoughts_{n:02d}.md"
+    # Every thoughts file is a new file in a folder that resets never move, named with the time, the task and the watch number, so no name is ever
+    # reused and no earlier record is overwritten or archived away.
+    rec = ROOT / "analyst_thoughts"
+    rec.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    report, k = rec / f"{stamp}_{tid}_watch{n:02d}.md", 1
+    while report.exists():
+        k += 1
+        report = rec / f"{stamp}_{tid}_watch{n:02d}_{k}.md"
+    brief = ad / f"brief_{n:02d}.md"
     j, md = failure_log.paths(tid)
-    earlier = sorted(rel(x) for x in ad.glob("thoughts_*.md") if x != report)
+    earlier = [x for x in (t.get("analyst_files") or []) if (ROOT / x).is_file()]
     L = [f"# Systems Analyst watch {n:02d} for task {tid}",
          f"Task ID: {tid}. Written by run_pipeline.py (a program) at {now()} for {sa['role']}. This brief is logistics only, because your role file requires a brief with a task ID, "
          "inputs, an output path and a stop limit. It is not an instruction about what to think, say, ask or leave out: your role file and your own judgment decide that, "
@@ -2021,6 +2030,7 @@ def maybe_watch(flow, st):
              evidence=[rel(log_path), rel(brief)], action="the user was asked without its thoughts")
         note("Systems Analyst: it did not finish this time: " + "; ".join(reasons))
         return
+    t.setdefault("analyst_files", []).append(rel(report))
     text = report.read_text(encoding="utf-8")
     m = re.search(r"^## Summary\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     note(f"Systems Analyst's thoughts (a .md file): {rel(report)}\nSummary:\n{(m.group(1).strip() if m else text[:1500].strip())}")

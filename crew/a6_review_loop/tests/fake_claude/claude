@@ -48,7 +48,7 @@ def reviewer_or_analyst():
     sys.exit(q.get("exit", 0))
 if agent == "development-development-systems-analyst" and "CONSULTED" not in prompt:   # the program-started watch: it writes its thoughts file
     _b = re.search(r"brief at (\S+\.md)", prompt).group(1)
-    _m = re.search(r"work/\S+?/analyst/thoughts_\d+\.md", pathlib.Path(_b).read_text())
+    _m = re.search(r"analyst_thoughts/\S+?\.md", pathlib.Path(_b).read_text().split("## Output path")[-1])
     open(os.environ["FAKE_LOG"], "a").write(f"ran {agent} watch {_m.group(0) if _m else None}\n")
     q = plan.get("watch", {})
     if _m and not q.get("no_report"):
