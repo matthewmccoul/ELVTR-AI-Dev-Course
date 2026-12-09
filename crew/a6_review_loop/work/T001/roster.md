@@ -5,7 +5,7 @@ Written by run_pipeline.py from the Producer's packet roster and the run ledger,
 
 ## In question (consulted), then tasked
 - Critic: Critic: CONSULTED, then TASKED in CR.
-- Asset Curator: Asset Curator: CONSULTED, then TASKED in C1 (replied DISAGREE on record-keeping; see Test evidence).
+- Asset Curator: Asset Curator: CONSULTED, then TASKED in C1.
 - Style Guide: Style Guide Agent: CONSULTED, then TASKED in CR.
 
 ## In question (consulted), then benched
@@ -15,7 +15,7 @@ Written by run_pipeline.py from the Producer's packet roster and the run ledger,
 - World Designer: World Designer: CONSULTED then BENCHED; no placement or layout work.
 - Narrative Designer: Narrative Designer: CONSULTED then BENCHED; no text or voice work.
 - UI/UX Designer: UI/UX Designer: CONSULTED then BENCHED; no interface work.
-- Software Engineer: Software Engineer: CONSULTED then BENCHED; no code or Unreal integration until you accept the model.
+- Software Engineer: Software Engineer: CONSULTED then BENCHED; no code or Unreal integration until you accept a model.
 - AI Integration Engineer: AI Integration Engineer: CONSULTED then BENCHED; no runtime assessment work.
 
 ## Consulted, no decision recorded

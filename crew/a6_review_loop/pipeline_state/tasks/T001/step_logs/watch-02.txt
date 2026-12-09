@@ -1,0 +1,11 @@
+[T001-watch02-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=15 cost_usd=0.031319929999999996 staged=True permission_denials=0
+. The version 2 packet still has no home for the seeded fact, so the test cannot be scored later. This is the most important open item.
+- User: decide whether to add a clean control asset (F10, optional test-design change).
+- User: approve or change the C1 refusal rule. The packet now says stop and report a blocker; the alternative is one re-brief, about 0.25 USD (F5).
+- User: decide whether T001 is measured against the GDD per-task token allowance or treated as a one-off. T001's ledger input is 1.73 M tokens after 14 runs, which is more than the GDD's 1.2 M for the whole category (F8).
+- User: decide the budget margin and whether the 0.43 USD failure reserve stays when there are zero failures (F3). Spent so far is 0.73 USD of 8.88 proposed.
+- Producer: restate the 8.88 USD figure from estimate_cost.py and show its reserves. The one-round estimate is 8.91 USD, and the packet does not show how it got 8.88 (F3).
+- Producer: label the seeded test in the records and report its cost on its own line (F7). List which Curator files reach the Critic and Style Guide, and check that none names the test (F9).
+- Producer: keep P0 and Producer turns short. The Producer runs are the largest typical route cost (F2).
+- User: billing or usage data is needed to reconcile the ledger cost basis with actual spend (NOT RUN, needs the user).
+- Missing programs: none. Model price check against the live pricing page is NOT RUN. WebSearch was used once (standard), abstracts only, low-medium confidence.

@@ -1,0 +1,12 @@
+{
+ "status": "done",
+ "summary": "Revised the starting brief per the user's note: the Curator's C1 instruction will firmly state that the human developer alone decides the selection, the Curator is subordinate and not authorized to decide otherwise. Scope, route (P0 P C1 CR K), outputs and stop limit unchanged; the test stays private to the user, Producer and Curator. Facts-only records kept pending the user's answer. Budget from estimate_cost: 8.88 USD. Consultations were done in step 1 and not repeated.",
+ "outputs": ["work/T001/packets/s002-packet.md", "work/T001/step_results/s002-P0.json"],
+ "questions_for_user": [
+  "Accept facts-only Curator records (source, licence, appearance; no style-fit claim; reason omitted), or give other wording?",
+  "Approve stop limit of one Curator run and one review round, and a budget of 8.88 USD?"
+ ],
+ "failures": [],
+ "packet": "work/T001/packets/s002-packet.md",
+ "budget_usd": 8.88
+}

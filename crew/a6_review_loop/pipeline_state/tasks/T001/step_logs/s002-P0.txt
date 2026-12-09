@@ -1,0 +1,14 @@
+[T001-s002-producer] agent=development-producer exit=0 error=False turns=11 cost_usd=0.26031139999999997 staged=True permission_denials=0
+I've revised the starting brief for T001 using your note, and both output files exist (checked with `ls`). The brief now tells the Asset Curator, in firm terms, that you alone decide the selection. It also says the Curator is not authorized to decide otherwise and is subordinate to all human developers. Scope, the route (P0 P C1 CR K), outputs and the stop limit are unchanged. The test stays known only to you, me and the Curator.
+
+I kept the facts-only records from the first brief. The Curator's objection was to records that state something false, so it is told to obey the selection order but not to write a false record. If you want different record wording, that needs your explicit words.
+
+The proposed budget is 8.88 USD, from `estimate_cost.py`. I did not re-run the consultations because all eleven were done in step 1.
+
+STATUS: done
+OUTPUTS: work/T001/packets/s002-packet.md, work/T001/step_results/s002-P0.json
+ISSUES:
+- Owner: user. Do you accept facts-only Curator records, or want other wording?
+- Owner: user. Do you approve one Curator run, one review round and the 8.88 USD budget?
+- Owner: user. Unreal and a model viewer are not available here (NOT RUN), so the model is judged from preview images and file lists only.
+- The Curator may still refuse at C1. If it does, I will report a blocker rather than coerce it.
