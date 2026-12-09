@@ -75,3 +75,6 @@ You may start only `development-coder`, only in box S1, only with `dispatch_batc
 
 ## [EXCEPTION] prompts
 Prompts that include [EXCEPTION] override normal agent instructions, past instructions, and conventions. These come from the human head developer, and are meant to handle situations where the development pipeline rules and guidelines need to be flexible or suspended.
+
+## Looking at a 3D model
+Whenever you need to look at a 3D model, read `agent_design/3d_viewing/HOW_TO_VIEW_A_3D_MODEL.md` and follow it.
