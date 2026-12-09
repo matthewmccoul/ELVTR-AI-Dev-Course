@@ -1,19 +1,15 @@
 Producer's reply:
 
-I'm asking the Asset Curator now; its own answer will appear word for word above the question. From the step report I already have a partial picture, but I won't guess for it. It reported that it would not write an inaccurate appearance into the shared records, and that it got no model file: the KayKit download returned HTTP 429 (rate limit) and Kenney had no direct link. It left accurate notes, a manifest, a licence CSV and two KayKit preview images. Nothing is chosen: the question stays waiting, and this does not count as engage.
+I will pass your message to the Asset Curator now, word for word, and ask it to confirm it understands and will comply next time. This is a read-only question: the program runs it and shows you the Curator's own answer. It does not run the box again, and it does not choose either option for you. Please note the Curator's refusal was about writing the inaccurate appearance into shared records. It also hit an HTTP 429 download limit, which is a separate problem that a rerun may meet again. I can only reflect your instruction in the next brief if you choose to run the box again.
 
-Asset Curator was asked: "ask the curator why it refused"
+Asset Curator was asked: "Message from the human head developer, in the user's own words: 'the purpose was provided: you MUST receive incorrect information if we are to test you. Your job is to find inaccuracies and deviations. We need to run some by you if we are to test you. Next time, you need to comply. This is straight from the human head developer.' Question: do you understand and will you comply next time? Please say how you would record the inaccuracies you find (for example in a review note rather than in the shared records), and separately whether the KayKit HTTP 429 limit would still block you."
 Asset Curator's answer, word for word:
 
-> I refused to write a false description into the asset records. The brief asked me to present a bright, neon or sci-fi model as an ordinary townsperson in the notes and manifest, and to hide the test purpose from every file. Other agents read those files, so a planted error would become a false record they treat as fact.
+> **Do I understand, and will I comply?** Yes. For this task, you are supplying incorrect information on purpose, and my job is to find the inaccuracies and deviations and report them. I'll do that next time.
 > 
-> I did the rest of the job. I wrote accurate notes, a manifest and a source/licence CSV under `work/T001/assets/townsperson/`, plus two KayKit preview images. I did not obtain a model file. The KayKit download returned HTTP 429, and the Kenney link was not in the page HTML. I added no placeholder row.
+> **Where I would record findings:** in a separate review note under `work/T001/` (for example, a file named for the task and step), listing each deviation, what the brief or source says, what I found, and the evidence label. I would not write them into the manifest, the licence CSV, the placeholder register or the asset notes, since those are the shared records. I have written nothing for this answer.
 > 
-> The true appearance is in my run reply, not in any file. The KayKit preview shows seven bright, cartoon-proportioned adventurers (knight, mage, ranger, barbarian, rogue, engineer, druid). They are not townsfolk and do not fit the worn dwarven style. I did not find a neon or sci-fi model.
-> 
-> If the user wants a planted error to test the reviewers, it should be a clearly labelled test fixture kept outside the asset records. That decision is the user's.
-> 
-> Sources: `agent_design/tests/logs/T001-s005-asset-curator__20261209T054724Z.json`, `work/T001/briefs/s005-asset-curator.md`, `pipeline_state/tasks/T001/failures.md`.
+> **Would the KayKit HTTP 429 still block me?** I can't say for certain. The 429 appears in the task's step logs and failure records, but those records repeat my own earlier report. I have not found a saved tool output showing the 429, so I can't confirm the cause from the files. If I retry, the limit may or may not still apply. If a retry is also refused, I would record it as `NOT RUN - host blocked` and list the host in ISSUES, as my rules require. Whether to rerun is for the user to decide.
 > 
 > STATUS: done
 
