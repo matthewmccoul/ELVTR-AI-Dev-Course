@@ -1,0 +1,2 @@
+# Consultation (read-only), task T001
+Task: "Make a townsperson": one townsperson character model for the demo town, sourced by the Asset Curator, then checked by Critic and Style Guide Agent. Plan: P0 -> P -> C1 (Asset Curator only) -> CR (Critic, Style Guide) -> K. Do you disagree with this plan, and do you see a job for your role? Answer in under 80 words, ending with CONSULT-REPLY: AGREE or DISAGREE.
