@@ -1,0 +1,8 @@
+{
+ "status": "done",
+ "summary": "User approved the starting brief and the 9.28 USD budget. Routing to C1 with the Asset Curator only: source one free-licence townsperson model candidate, record source and licence, add a placeholder row if it is a stand-in. Critic and Style Guide check it at CR, one revision round max. The user's private selection instruction goes only into the Asset Curator's brief; reviewer briefs name only the candidate path and style guide. No dispatch in this box.",
+ "outputs": ["work/T001/step_results/s002-P.json"],
+ "questions_for_user": [],
+ "failures": [],
+ "next": "Required systems accepted"
+}
