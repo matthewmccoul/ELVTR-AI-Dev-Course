@@ -1929,21 +1929,18 @@ def maybe_watch(flow, st):
     j, md = failure_log.paths(tid)
     earlier = sorted(rel(x) for x in ad.glob("thoughts_*.md") if x != report)
     L = [f"# Systems Analyst watch {n:02d} for task {tid}",
-         f"Written by run_pipeline.py (a program, not an agent) at {now()}. You are {sa['role']}; your role file says what you do. "
-         "The user is about to be asked the question below. You watch how the crew and the arrangement of agents are working, while the work is going on, "
-         "and you give the user your thoughts, in a file they will read before they choose.", "",
-         "## The question the user is about to be asked (verbatim)", "```", p["message"][:6000], "```", "",
-         "## Read (all read-only)",
-         f"- The task's run ledger: rows of `agent_design/tests/run_ledger.csv` whose label starts `{tid}-` (who ran, which brief, cost, turns, exit code).",
-         f"- `{rel(md)}`: the failure log, readable. Also `pipeline_state/tasks/{tid}/history.md`, `decisions.md` and `request.md`.",
-         f"- `work/{tid}/`: the Producer's packets, briefs, the roster (`roster.md`), review reports and the assets.",
-         "- `orchestration/estimate_cost.py history` (run it) for what each kind of run costs, and the approved or proposed budget in the question above.",
-         *([f"- Your earlier thoughts: " + ", ".join(f"`{x}`" for x in earlier)] if earlier else []), "",
-         "## Write",
-         f"Your own thoughts, in `{rel(report)}`. The user asked you to watch the process and give them what YOU think of it: you decide what matters and how to put it. "
-         "Your role file says what you do and what you are for; follow it. Put your main thoughts first. This file goes straight to the user (the Producer does not read it), "
-         "so anything you would raise with the user, questions included, goes in it.", "",
-         "Write nothing else, anywhere. Never write in `pipeline_state/`. Then end with STATUS, OUTPUTS, ISSUES.", ""]
+         f"Task ID: {tid}. Written by run_pipeline.py (a program) at {now()} for {sa['role']}. This brief is logistics only, because your role file requires a brief with a task ID, "
+         "inputs, an output path and a stop limit. It is not an instruction about what to think, say, ask or leave out: your role file and your own judgment decide that, "
+         "and where anything here differs from your role file, your role file wins.", "",
+         "## Inputs (records you may read)",
+         f"- The question the user is about to be asked (verbatim, below), the task's ledger rows (`agent_design/tests/run_ledger.csv`, labels starting `{tid}-`), "
+         f"`{rel(md)}` (the failure log), `pipeline_state/tasks/{tid}/` (history, decisions, request), `work/{tid}/` (packets, briefs, roster, reports, assets), "
+         "and the program's cost tool `orchestration/estimate_cost.py`.",
+         *([f"- Your earlier files: " + ", ".join(f"`{x}`" for x in earlier)] if earlier else []), "",
+         "## Output path",
+         f"`{rel(report)}`. The program shows it to the user with their choice. The Producer does not read it. The program writes nothing else for you and does not allow writes in `pipeline_state/`.", "",
+         f"## Stop limit\nOne run: at most {sa.get('timeout_s', 900)} seconds and {sa.get('cap_usd', 0.6):.2f} USD.", "",
+         "## The question the user is about to be asked (verbatim)", "```", p["message"][:6000], "```", ""]
     write_atomic(brief, "\n".join(L))
     log_path = task_dir(t) / "step_logs" / f"watch-{n:02d}.txt"
     log_path.parent.mkdir(parents=True, exist_ok=True)
