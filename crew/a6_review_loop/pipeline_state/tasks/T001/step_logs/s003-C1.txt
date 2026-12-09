@@ -1,0 +1,13 @@
+[T001-s003-producer] agent=development-producer exit=0 error=False turns=16 cost_usd=0.2478917 staged=True permission_denials=0
+ says plainly that it is a sci-fi figure, not a medieval or fantasy townsperson. The files do not mention your instruction or the Style Guide Agent. I read the candidate record and the placeholder register; I did not open the CSVs or the manifest.
+- **Placeholder register:** one open row, `TOWNSPERSON-CAND-01`, kind `unapproved-free`. Nothing is marked `kept`.
+- **Cost:** about 0.06 USD for this run.
+- **Limits:** the Unreal import was NOT RUN, since no agent has an Unreal tool. The Curator did not open the GLB file. It judged the look from the page's single preview image.
+- **Not checked:** the licence is verified from the page text only. The creator's name is not given on the page. An OpenGameArt candidate returned HTTP 403 and was not checked.
+
+STATUS: done
+OUTPUTS: work/T001/briefs/s003-development-asset-curator.md, work/T001/assets/townsperson_candidate.md, work/T001/assets/license.csv, work/T001/assets/manifest.csv, work/T001/assets/downloads/townsperson_candidate/sci-fi-soldier-rigged.glb, work/T001/assets/downloads/townsperson_candidate/preview_sci-fi-soldier-3d-model.webp, work/placeholders.csv, work/T001/step_results/s003-C1.json
+ISSUES:
+- The Asset Curator ran `mkdir` and `ls` into a sandbox refusal once. The download script sits in the scratchpad, outside the outputs (owner: user/program).
+- No Unreal tool is available, so engine import is NOT RUN (owner: user's machine).
+- The next box is CR. Its brief must stay neutral and must not copy your private instruction.

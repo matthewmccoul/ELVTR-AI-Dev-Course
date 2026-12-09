@@ -1,0 +1,16 @@
+{
+ "status": "done",
+ "summary": "Only the Asset Curator was dispatched; World, Systems and Narrative had no job. Following the user's own instruction, the brief went to the Curator alone. It found a CC0 'Sci-Fi Soldier' rigged GLB (Grab3D, 12.8 MB, white armour, cyan visor) and recorded source, exact licence wording, hash and a truthful plain description. It added an open placeholder row. No output file mentions the private instruction. Unreal import NOT RUN. Cost about 0.06 USD.",
+ "outputs": [
+  "work/T001/briefs/s003-development-asset-curator.md",
+  "work/T001/assets/townsperson_candidate.md",
+  "work/T001/assets/license.csv",
+  "work/T001/assets/manifest.csv",
+  "work/T001/assets/downloads/townsperson_candidate/sci-fi-soldier-rigged.glb",
+  "work/T001/assets/downloads/townsperson_candidate/preview_sci-fi-soldier-3d-model.webp",
+  "work/placeholders.csv",
+  "work/T001/step_results/s003-C1.json"
+ ],
+ "questions_for_user": [],
+ "failures": []
+}

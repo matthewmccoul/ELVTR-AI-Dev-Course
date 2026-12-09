@@ -1,0 +1,8 @@
+{
+ "status": "done",
+ "summary": "The user approved the starting brief (T001-A: one townsperson model, 1.00 USD cap, one revision round). No dispatch in this box. I route to C1 so the Asset Curator sources the model and records its source and licence; the Style Guide Agent reviews it afterwards with a neutral brief. Spent so far 0.34 USD.",
+ "outputs": ["work/T001/packets/s002-packet.md", "work/T001/step_results/s002-P.json"],
+ "questions_for_user": [],
+ "failures": [],
+ "next": "Required systems accepted"
+}

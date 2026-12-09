@@ -1,0 +1,2 @@
+asset_id,file,kind,why_placeholder,needed_for_final,created_task,created_date,status,resolution
+TOWNSPERSON-CAND-01,work/T001/assets/downloads/townsperson_candidate/sci-fi-soldier-rigged.glb,unapproved-free,"Free CC0 sci-fi armoured figure found for the townsperson slot; not reviewed or accepted; appearance is a futuristic white and dark-grey armoured suit with cyan accents, not a town-style character",rigged humanoid townsperson; CC0 or CC-BY; GLB or FBX,T001,2026-12-09,open,
