@@ -11,7 +11,7 @@
   },
   "_staged_default": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(ls:*) Bash(wc:*) Bash(orchestration/run_check.sh:*)",
   "_test_default": "Read Write Glob Grep",
-  "development-producer": "Read Write Edit Glob Grep WebSearch Bash(orchestration/invoke_agent.sh:*) Bash(orchestration/consult_batch.sh:*) Bash(ls:*) Bash(wc:*) Bash(sha256sum:*)",
+  "development-producer": "Read Write Edit Glob Grep WebSearch Bash(orchestration/invoke_agent.sh:*) Bash(orchestration/consult_batch.sh:*) Bash(orchestration/estimate_cost.py:*) Bash(ls:*) Bash(wc:*) Bash(sha256sum:*)",
   "development-systems-designer": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/run_check.sh:*) WebFetch",
   "development-narrative-designer": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(orchestration/run_check.sh:*)",
   "development-qa-tester": "Read Write Edit Glob Grep WebSearch Bash(python3:*) Bash(ls:*) Bash(wc:*) Bash(sha256sum:*) Bash(diff:*) Bash(orchestration/run_check.sh:*) Bash(g++:*) Bash(gcc:*) Bash(clang:*) Bash(clang++:*) Bash(cmake:*) Bash(make:*) Bash(ninja:*) Bash(ctest:*)",

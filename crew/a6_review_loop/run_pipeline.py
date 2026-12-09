@@ -1066,6 +1066,13 @@ def step_brief(flow, t, box, sid, prefix, result_path, packet_path):
         L += ["- Writing for a person: put the decision and the reason first, then the detail. Do not state how much has been spent so far: "
               "run_pipeline.py adds the exact figure from the ledger to the message, and two figures confuse the reader."]
     if box == c["budget_proposed_in_box"]:
+        L += ["- Estimating the budget: do NOT guess it. Run `orchestration/estimate_cost.py history` to see what each kind of run has really cost, then "
+              "`orchestration/estimate_cost.py route <boxes in the order you expect> [--rounds N]` for the route you propose (for example "
+              "`route P0 P C1:asset-curator CR K --rounds 1`; `C1:asset-curator` means only that role runs in C1). It counts the Producer's own run in every box "
+              "(a review box CR costs it two), the eleven consultations, each role's run, the failure analyst and each revision round. Propose the safe cap it prints, "
+              "not the typical figure, and copy its lines into the budget section of your packet. The program stops the task at the cap you propose and the user approves, "
+              "even before the Producer can report, so a cap below the safe cap is a cap you will hit."]
+    if box == c["budget_proposed_in_box"]:
         L += ["- Roster rule (the program checks your packet against the run ledger; contacting every agent is REQUIRED, not optional: if you skip it, or claim a consultation the ledger does not show, the packet is sent back automatically up to 3 times, and you need consult only the agents still missed): never drop an agent. The packet needs a `## Roster` section with one line for each of the "
               f"other {n_others(c)} agents: its name (for example 'Systems Designer'), then TASKED, CONSULTED or BENCHED, and a reason. If you see no job for an agent, consult it first (see "
               "Consultations), then decide to task it or bench it. BENCHED is allowed only after a consultation. The program records tasked / "

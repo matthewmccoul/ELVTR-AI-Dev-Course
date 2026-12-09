@@ -23,3 +23,5 @@ Tokens, 31 of those 37 runs (input = fresh + cache write + cache read): 8,900,66
 **Patterns.** QA was the single largest-cost agent in 8 of the 11 runs where per-agent cost is known. In four-agent crews QA took 27% to 47% of cost, and 59% to 94% when it ran on Opus. In ten-agent crews it averaged about 21%. An average run cost about 0.07 USD on Haiku and about 0.32 USD on Sonnet. Haiku 5.5 charges 5 times more per token once a prompt passes 100,000 tokens (see the prices above). Analyst runs are long and expensive on Sonnet.
 
 Live probes, 2026-11-11 (trivial briefs, so floors rather than typical costs): Haiku specialist 0.006 USD; Critic (Sonnet) 0.10; Analyst (Sonnet) 0.09; Haiku consultation 0.006; Producer (Sonnet) 0.09 to 0.13 for a four-turn brief.
+
+These are old test runs. For this pipeline's own measured costs, and a cost for a route through the diagram, run `orchestration/estimate_cost.py history` and `orchestration/estimate_cost.py route ...`.

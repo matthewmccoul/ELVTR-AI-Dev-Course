@@ -348,6 +348,8 @@ check("every role that can run python also has run_check.sh",
 
 # ---- what the Producer is told
 b = Box("brief"); b.run(); b.reply("a test request"); br = b.read("pipeline_state/tasks/T001/step_briefs/s001-P0.md")
+check("the Producer's starting brief tells it to estimate the budget with orchestration/estimate_cost.py and to propose the safe cap, not a guess",
+      "orchestration/estimate_cost.py route" in br and "Propose the safe cap it prints" in br, br[-600:])
 check("the Producer's brief carries the team, tools, build-tool advice, inputs, prices, measured cost history, consultation and roster rules",
       "## The team you coordinate" in br and "Build tools: the Software Engineer and QA may run g++" in br and "engine-neutral C++ core" in br
       and "run_check.sh <program>" in br and "## Data the user has supplied" in br and "Source: Anthropic pricing page" in br
