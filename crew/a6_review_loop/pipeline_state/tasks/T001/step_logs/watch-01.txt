@@ -1,0 +1,8 @@
+[T001-watch01-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=11 cost_usd=0.03228914 staged=True permission_denials=0
+th "no job now" cost 0.044 USD and about 393k input tokens. Keep all seven, or consult only roles with a foreseeable job? The Producer decides within its role.
+  3. Harness: may Producer runs use the 5-minute cache TTL? The 1-hour cache writes are the largest cost item (about 0.21 of the 0.33 Producer run, at stated multipliers). Also, is loading the full GDD into every run still intended, given the constraint row's "retrievable context files" response? The user decides.
+  4. Ledger: it has no cache-read, cache-write or uncached columns, so cost cannot be rebuilt from it. The Producer and program owners decide whether to add them.
+  5. Verification: the packet doesn't say how the Critic will check the Curator's output against the user's private instruction if the Critic cannot see it. The packet also doesn't say why one revision round is the right bound, since there is no test history yet.
+- **Key numbers (EXECUTED):** T001 spend to date is 0.3716 USD across 8 runs, with 789,996 tokens. Revisions are 0 and accepted is no. Cost per accepted result is not available, because no acceptance record exists.
+- **Evidence gaps:** My cache-cost reconstruction gives about 0.36 for the Producer run against the ledger's 0.3276. I could not resolve the gap, because the cache-read multiplier for this model is unconfirmed. The WebSearch results are snippets only; web page fetch is blocked, so the sources are medium confidence at best.
+- **Missing programs:** none. Python ran for all tallies.
