@@ -1,0 +1,10 @@
+[T001-watch02-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=16 cost_usd=0.025013160000000003 staged=True permission_denials=0
+. (2) Whether a review box checks the revision bound before routing back to C1. (3) Whether the Curator's tool turns can be capped in its brief. (4) Whether the GDD token basis counts cache reads.
+- **User:** The budget figure and token basis (F4). The revision bound and routing (F2). Any change to the review decision step (F1) or a Curator turn cap (F3). The choice under the question. The report gives measured costs for each choice but recommends none.
+- **Program owner:** A pre-check on the revision counter before a paid Producer run (F2). Deduplication of the failure log, since one box-check event is logged three times (F5). Cache columns in the ledger, which watch01 raised and which are still missing.
+- **Not run:**
+  - The cache split for runs other than the Producer P0. The log files are not single JSON objects, so my parse failed.
+  - The failure analyst's report. `work/T001/analysis/` had no `failure_report_01.md` when I read it.
+  - Web search this watch. The findings did not need it, and the watch01 caching search still stands.
+
+Key figures (EXECUTED, from the ledger): T001 has spent 3.59 USD over 24 runs and 7.91M tokens. That token total is about 99% of the GDD's 8.0M development allowance, which covers 280 planned tasks. The two review boxes cost about 0.9–1.0 USD each, against 0.3–0.4 for a creation box. The two Asset Curator runs used 3.55M input tokens, with 32 and 43 tool turns. Cost per accepted result is not available, because nothing has been accepted yet.
