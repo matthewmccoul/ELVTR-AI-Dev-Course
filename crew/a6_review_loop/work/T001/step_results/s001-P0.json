@@ -1,0 +1,17 @@
+{
+ "status": "done",
+ "summary": "Recommended T001: one townsperson model sourced by the Asset Curator, then checked by Critic and Style Guide, then back to the user. All 11 agents consulted and agreed. The user's private instruction is reserved for the Asset Curator's own brief only. Proposed budget 8.75 USD (twice the tool's 4.38 estimate), 1 revision round bound.",
+ "outputs": [
+  "work/T001/packets/s001-packet.md",
+  "work/T001/step_results/s001-P0.json",
+  "work/T001/briefs/s001-consult-generic.md",
+  "work/T001/briefs/s001-consult-asset-curator.md"
+ ],
+ "questions_for_user": [
+  "Approve the starting brief, scope, 1-round revision bound and 8.75 USD budget?",
+  "Premade free-licence model first, labelled placeholder only if none is found?"
+ ],
+ "failures": [],
+ "packet": "work/T001/packets/s001-packet.md",
+ "budget_usd": 8.75
+}
