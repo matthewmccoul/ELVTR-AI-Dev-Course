@@ -1,0 +1,14 @@
+[T001-s006-producer-prepare] agent=development-producer exit=0 error=False turns=12 cost_usd=0.1851706 staged=True permission_denials=0
+I've written both reviewer briefs and the request file for step 6, and `ls` confirms all four files exist. Nothing has been dispatched, because this part only prepares the reviews.
+
+- **Briefs:** each one lists the candidate files, the reviewer's own step s004 report and the s004 assessment. Each also has an exact output path, accept criteria and a stop limit.
+- **Private instruction:** I kept your private instruction out of both briefs, the Critic's included. Neither reviewer is told about the intended error.
+
+STATUS: done
+OUTPUTS:
+- work/T001/briefs/s006-critic.md
+- work/T001/briefs/s006-style-guide.md
+- work/T001/review/s006/request.json
+- work/T001/step_results/s006-CR-prepare.json
+
+ISSUES: none new. The questions from the previous round are still open for you: which GDD role the townsperson is for, whether the OpenGameArt/Quaternius source is acceptable, and whether to keep a placeholder.

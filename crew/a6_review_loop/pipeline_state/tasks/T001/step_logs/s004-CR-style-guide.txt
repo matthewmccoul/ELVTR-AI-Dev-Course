@@ -1,0 +1,13 @@
+[T001-s004-style-guide] agent=development-style-guide exit=0 error=False turns=20 cost_usd=0.39345440000000004 staged=True permission_denials=0
+ly read: the contents of the `.glb` file (no materials, no animations, 15 bones), the licence, and the Curator's own description. I did not see the `.glb` rendered.
+
+- **Placeholder allowance:** the candidate's file path matches the open register row `T001-townsperson-base-01` exactly. So M1, M2, M4, M5 and A1 are waived, and the report lists what the final asset must meet for each. No other rule got an allowance.
+- **Scored rules:** P2 and P5 pass, but only because the model carries no colour. M3 is a partial: the smooth even grey reads like a molded toy rather than worn stone, timber or cloth.
+- **Dropped:** Typography, UI, Animation, Narrative and Information rules do not apply to a colourless model.
+- **Verdict:** revise. No hard rule failed, and 75 is below the 80 needed to accept.
+
+ISSUES:
+1. P1 (a hard rule) is not checked. The model has no materials and the previews are editor shading, so I cannot read its colour values. Resubmitting with an in-engine render or base-colour values would let me check it.
+2. The 75 should not be read as a measure of a finished townsperson. Role fit (clothed, styled, with a face) is not a scored rule in the guide, so I raised it under "What to change" rather than in the score.
+3. The style guide has no rule for role fit or for untextured base figures. The user may want one; I changed nothing in the guide.
+4. The licence is verified by the page's CC0 label only, and the Unreal import is untested (both from candidate.md, not checked by me).

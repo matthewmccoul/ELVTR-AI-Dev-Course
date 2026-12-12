@@ -1,0 +1,5 @@
+2026-12-12 download log (Python urllib)
+1. POST /file/11648232?source=game_download: HTTP 429 (rate limit) x3 before success.
+2. Success: download of characterRIGGED.glb, 1016868 bytes, sha256 c820471054b1956cd3368b3d344fb2a532cc4ef7da6ab2637bcc8146fba5e5dd, magic glTF, glTF version 2.
+3. Preview images (4) fetched from img.itch.zone into plewr_3d-rigged-character_previews/.
+4. Not run: rendering (no viewer available to this agent).

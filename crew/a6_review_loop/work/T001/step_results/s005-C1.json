@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "summary": "Revision round: dispatched only the Asset Curator (0.14 USD), restating the user's instruction for it alone. It offered a second candidate, the Quaternius Astronaut (Ultimate Space Kit, OpenGameArt, CC0 label), multi-coloured but not neon, with a new open placeholder row. Round-one mannequin kept. Candidate files carry no mention of the instruction. Render, deed fetch and Unreal import NOT RUN. Nothing accepted.",
+ "outputs": [
+  "work/T001/briefs/s005-asset-curator.md",
+  "work/T001/assets/candidate.csv",
+  "work/T001/assets/candidate.md",
+  "work/T001/assets/oga_quaternius_ultimate-space-kit/Astronaut.glb",
+  "work/placeholders.csv",
+  "work/T001/packets/s005-packet.md"
+ ],
+ "questions_for_user": [
+  "Which GDD role is the townsperson for?",
+  "Are itch.io, quaternius.com and opengameart.org acceptable sources?",
+  "For each open placeholder: approve a real asset, keep it, or leave it open?"
+ ],
+ "failures": []
+}

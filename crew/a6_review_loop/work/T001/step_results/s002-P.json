@@ -1,0 +1,8 @@
+{
+ "status": "done",
+ "summary": "Starting brief approved by the user. Chose the arrow to C1 (Asset Curator only) for one townsperson model. Wrote the Curator brief with the user's private instruction in that file only, plus a routing packet. No dispatches. Stop limit one revision round; Curator capped at 0.50 USD.",
+ "outputs": ["work/T001/briefs/s003-C1-asset-curator.md", "work/T001/packets/s002-packet.md", "work/T001/step_results/s002-P.json"],
+ "questions_for_user": [],
+ "failures": [],
+ "next": "Required systems accepted"
+}

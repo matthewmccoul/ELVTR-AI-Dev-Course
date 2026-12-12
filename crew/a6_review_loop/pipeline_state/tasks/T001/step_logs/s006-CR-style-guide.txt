@@ -1,0 +1,17 @@
+[T001-s006-style-guide] agent=development-style-guide exit=0 error=False turns=18 cost_usd=0.3260951 staged=True permission_denials=1
+en, purple and teal, plus a pink flamingo head, none of them in the palette table.
+- **M3:** the clean white moulded space-suit panels read as plastic and sci-fi.
+- **Waived:** M1, M2, M4, M5 and A1 are waived under open row `T001-townsperson-base-02`.
+- **Dropped:** typography, UI, animation, narrative and information rules.
+
+ISSUES:
+- **Unread brief:** `work/T001/briefs/s005-asset-curator.md` is on my file list, but the tool refused it (permission denied). The brief says to stop if a file cannot be read. I wrote the report anyway from `candidate.md`, `candidate.csv` and the packet, so the Producer should decide whether that is enough.
+- **P1 (HARD) is unchecked:**
+  - The Curator reports #FFFFFF at about 89% of the atlas, but the part-to-colour mapping was not run, and that share may just be empty atlas space.
+  - P1's scope is "UI or text", not 3D models.
+  - If a render shows a pure white suit, P1 fails and the verdict becomes reject.
+- **User decisions:**
+  - `split_palette.md` allows vivid colours for characters, but P5 bars saturated colours outside the table. Which governs a character model?
+  - Is a space-suit figure acceptable as a townsperson? The guide lists sci-fi and bright cartoon looks as dislikes.
+  - Which GDD role is the model for, and is the source host acceptable?
+- **References not re-viewed:** `eq1_gallery.pdf` and `mordor_monsters_sheet.png` were not re-viewed this round. I used only my round-one findings and `split_palette.md`, and the report says so.

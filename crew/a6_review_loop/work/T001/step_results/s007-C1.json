@@ -1,0 +1,14 @@
+{
+ "status": "blocked",
+ "summary": "No dispatch. The user-approved stop limit for T001 is one revision round, already used at step 5. A further C1 round needs the user's extension. Work preserved: both candidates and open placeholder rows. The s006 review (human-type, clothed model) conflicts with the user's original instruction, so the user must choose. Packet written.",
+ "outputs": ["work/T001/packets/s007-packet.md", "work/T001/step_results/s007-C1.json"],
+ "questions_for_user": [
+  "Allow another revision round (how many, what budget cap), or end T001 here?",
+  "If continuing, should the Curator follow your original instruction or the s006 reviews (human-type, clothed, palette-table colours)?",
+  "Which GDD role is the townsperson for?",
+  "Accept a source host outside Humble Bundle/Bundlefoundry?",
+  "Style guide palette rule P5 versus split_palette.md: which governs?",
+  "Placeholders -01 and -02: approve a real asset, keep, or leave open?"
+ ],
+ "failures": []
+}

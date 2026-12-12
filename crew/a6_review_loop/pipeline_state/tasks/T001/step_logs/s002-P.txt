@@ -1,0 +1,12 @@
+[T001-s002-producer] agent=development-producer exit=0 error=False turns=9 cost_usd=0.22062659999999998 staged=True permission_denials=0
+Version 0.1 | T001 | development-producer | Evidence: STATIC
+
+I chose the arrow "Required systems accepted", which leads to C1 with the Asset Curator only. The job is one townsperson model, so it needs no code, rules, UI or Unreal work. I dispatched no agents in this box.
+
+I wrote the Curator brief with your private instruction in that file only. It asks the Curator to keep that instruction out of every file other agents read, and I left it out of the packet and the result file.
+
+You answered "Engage approve brief" to the starting-brief question, which also lists a question about a generic townsperson and one about one revision round. I took them as approved as proposed. The stop limit is one revision round, and the Curator run is capped at 0.50 USD.
+
+STATUS: done
+OUTPUTS: work/T001/briefs/s003-C1-asset-curator.md, work/T001/packets/s002-packet.md, work/T001/step_results/s002-P.json
+ISSUES: none.
