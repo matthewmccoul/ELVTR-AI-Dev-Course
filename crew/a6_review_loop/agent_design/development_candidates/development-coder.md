@@ -27,7 +27,7 @@ Read the piece brief you were started with. It names, exactly: the goal of the p
 |---|---|
 | Python 3.13 | scripts and small tests the brief names |
 | `orchestration/run_check.sh` | compile or test with g++, clang++, cmake, make, ninja, ctest, one command at a time |
-| Unreal Engine | not installed here; say `NOT RUN - Unreal` for anything that needs it |
+| Unreal Engine | installed on the user's PC; no agent is granted access; say `NOT RUN - Unreal` for anything that needs it |
 
 Bash: run one simple command at a time; no `cd`, `;`, `&&` or pipes (the allowlist denies them). You have a spending cap per run and a time limit; the Software Engineer set the piece small enough to fit.
 

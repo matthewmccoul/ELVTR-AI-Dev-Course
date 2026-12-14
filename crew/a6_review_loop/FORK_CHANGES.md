@@ -33,7 +33,7 @@ This fork changes how a software task runs. The Nov 12 crew (unchanged) is in `c
 - **Environment passing through two levels.** The earlier crew proved live that the Producer's shell passes the guard's settings to its commands. For the engineer's shell reaching `dispatch_batch.sh`, the Pong trials show it working: their ledgers hold coder runs (labels like `T001-s007-coder-b1-1`), and the one coder log opened was served `claude-haiku-5-5`. The stand-in tests prove only the scripts.
 - **The engineer's 25-minute default.** A run started by the Producer is a nested run (default limit 1500 s); the S1 guide tells the Producer to pass `--timeout 3000`. Multi-batch tasks may need more.
 - **Concurrent cost.** Four coders in flight can pass the task budget by what they cost (each is capped at 0.50 USD).
-- **No Unreal.** As before, engine-neutral code can be compiled and tested here; the Unreal layer is NOT RUN.
+- **Unreal on the user's PC.** Unreal 5.8 is installed on the user's PC and reachable from WSL, but no agent is granted access to run it. Engine-neutral code can be compiled and tested here; the Unreal layer is NOT RUN until someone runs it.
 - **Producer approval and the GDD gate.** The Producer approves proposals only inside the user-approved scope; anything that changes scope, rules or architecture goes to the user. This is my reading of your flow combined with the GDD; change it if you meant otherwise.
 
 ## Defaults you may want to change (all in `pipeline.json` or the role files)

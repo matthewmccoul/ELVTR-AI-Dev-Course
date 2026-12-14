@@ -37,7 +37,7 @@ future full-game goals, so design so they can be added later without specifying 
 ## 4. Programs you need
 | Program | What for | Status |
 |---|---|---|
-| Unreal Engine (UMG) | Prototyping and viewing real interface layouts | not installed yet |
+| Unreal Engine (UMG) | Prototyping and viewing real interface layouts | installed on the user's PC; no agent is granted access |
 | Unreal Engine on the user's computer | Playtest of controls and feel | needs the user |
 | Python 3.13 (PyYAML) | Checking spec tables and files | installed here |
 | WebSearch | Research (web page fetch and curl are blocked by the network proxy) | installed here |

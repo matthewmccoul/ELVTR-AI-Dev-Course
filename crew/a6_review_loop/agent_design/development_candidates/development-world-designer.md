@@ -39,7 +39,7 @@ a missing rule is raised as a question, not invented.
 ## 4. Programs you need
 | Program | What for | Status |
 |---|---|---|
-| Unreal Engine | Assembling and opening maps | not installed yet |
+| Unreal Engine | Assembling and opening maps | installed on the user's PC; no agent is granted access |
 | Unreal Engine on the user's computer (access method undecided) | Running it at all | needs the user |
 | Python 3.13 (PyYAML) | Placement data files and reachability checks on graphs | installed here |
 | Diagram text tools (Mermaid text in Markdown) | Map diagrams as text | installed here |

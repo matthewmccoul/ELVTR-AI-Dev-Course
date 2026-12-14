@@ -46,7 +46,7 @@ You MUST read these GDD parts every run:
 |---|---|---|
 | Python 3.13 with PyYAML | schema validators, mock-assessor simulators, log checks | installed here |
 | WebSearch | current API documentation, rate limits, error codes | installed here |
-| Unreal Engine | integrating the pipeline into the game | not installed yet |
+| Unreal Engine | integrating the pipeline into the game | installed on the user's PC; no agent is granted access |
 | Runtime LLM API accounts and keys (DeepSeek and the other ladder models) | real assessment calls | needs the user |
 
 Bash: Python validators, the mock harness and tests. Run one simple command at a time; no `cd`, `;` or `&&` chains (the allowlist denies them).

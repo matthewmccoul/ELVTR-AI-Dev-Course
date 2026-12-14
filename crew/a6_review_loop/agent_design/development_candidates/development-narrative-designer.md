@@ -48,7 +48,7 @@ You MUST read these GDD parts every run:
 | Python 3.13 with PyYAML | check JSON and CSV files parse; check blanks and keys | installed here |
 | WebSearch | tone and genre research | installed here |
 | Spreadsheet or text editor on the user's computer | reviewing string tables in bulk | needs the user |
-| Unreal Engine | seeing text in game | not installed yet |
+| Unreal Engine | seeing text in game | installed on the user's PC; no agent is granted access |
 
 **Bash (Python only).** Use Bash only to run `python3` for validating JSON profiles and CSV string tables; run one simple command at a time, with no `cd`, `;` or `&&` chains. Do not use Bash for anything else.
 

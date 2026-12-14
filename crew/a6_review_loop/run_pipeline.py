@@ -462,8 +462,8 @@ def team_lines(c):
             L.append(f"- No agent is granted {art} {what} tool. Plan work that needs {what} without assuming an agent can reach it.")
     if "g++" in tools_seen or "clang++" in tools_seen:
         L.append("- Build tools: the Software Engineer and QA may run g++, clang++, cmake, make, ninja and ctest here. Design for that: an "
-                 "engine-neutral C++ core (rules, timers, data loading) compiled and tested here, with a thin Unreal layer on top that only the "
-                 "user's machine can build and play. Label core results EXECUTED here and the Unreal layer NOT RUN until the user's machine runs it.")
+                 "engine-neutral C++ core (rules, timers, data loading) compiled and tested here, with a thin Unreal layer on top that the "
+                 "user's PC (Unreal 5.8 is installed there) can build and play. Label core results EXECUTED here and the Unreal layer NOT RUN until someone runs it on that PC.")
     if "run_check.sh" in tools_seen:
         L.append("- `orchestration/run_check.sh <program> [args]` runs one check and prints EXIT=<code>. Agents may not chain commands with ; && | or redirects.")
     subs = c.get("subagent_roles", [])

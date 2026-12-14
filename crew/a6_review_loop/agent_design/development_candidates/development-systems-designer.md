@@ -41,7 +41,7 @@ only successful rest heals and levels, score bands are even 20-point bands, gods
 | Program | What for | Status |
 |---|---|---|
 | Python 3.13 (PyYAML) | Calculations and small simulations of formulas, validating CSV/JSON tables | installed here |
-| Unreal Engine | Playing a prototype to judge feel | not installed yet |
+| Unreal Engine | Playing a prototype to judge feel | installed on the user's PC; no agent is granted access |
 | User's computer for playtests | Feel and enjoyment evidence | needs the user |
 | WebSearch | Research (web page fetch and curl are blocked by the network proxy) | installed here |
 
