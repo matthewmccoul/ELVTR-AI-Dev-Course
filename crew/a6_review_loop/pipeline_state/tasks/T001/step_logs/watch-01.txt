@@ -1,0 +1,8 @@
+[T001-watch01-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=32 cost_usd=0.05308937000000001 staged=True permission_denials=0
+e. Decline or refusal wording appears in five earlier runs' records. Options are in F5 of the report: keep the route, use a program-written user-authority file (changes authority), or change the test.
+3. **Test visibility (Producer confirms; user decides design):** The exception text sits in several readable records (request, decisions, packet, roster, the Curator's brief, my brief). Whether the Style Guide Agent may read these is not stated in the records I read. The Style Guide's own input already bans "neon or sci-fi look", so the mismatch is checkable without being told. The user may also want a user-only answer key.
+4. **Packet budget table (Producer):** The table sums to 4.97 USD. The route tool, run read-only, gives 4.41 typical and 8.82 budget. The gap comes from 14 vs 11 Producer runs and from counting the conditional failure analyst (0.43) when no failures exist.
+5. **Haiku prices (Producer):** The packet's Haiku rates do not match any figure my standard search found, and the pricing page was not opened (fetch blocked). Confidence is medium.
+6. **Open from 12 December (user for constraints; Producer for briefs):** The GDD-loading rule in CLAUDE.md, which is a constraint change if altered, and the size of the P0 run (26 turns, 0.351 USD, 84% of this run's spend) are still open with no recorded decision. Runner prompt caching is confirmed from the logs.
+
+Not run: full Style Guide and Critic briefs (grep only), acceptance records in the archives, and the pricing pages.
