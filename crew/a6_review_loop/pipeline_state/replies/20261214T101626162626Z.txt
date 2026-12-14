@@ -1,0 +1,1 @@
+engage Make a townsperson. it should have dialog, a model, animation, a name, a simple backstory related to the game, etc.

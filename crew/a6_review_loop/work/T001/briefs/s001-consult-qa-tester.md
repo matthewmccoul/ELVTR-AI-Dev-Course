@@ -1,0 +1,3 @@
+# Consultation (read-only), task T001
+Task: the user asked "Make a townsperson. it should have dialog, a model, animation, a name, a simple backstory related to the game, etc." Plan (proposal): one ambient, non-AI townsperson (not one of the seven watchers). Narrative Designer writes name, backstory, dialogue string table; Asset Curator sources a model and idle/talk animation (placeholders allowed); Critic and Style Guide check; World Designer and Software Engineer place and wire it in a small engine-neutral way; you would test dialogue/placement data checks.
+Question: do you disagree with this plan, and do you see a job for you? Reply briefly, ending with CONSULT-REPLY: AGREE or DISAGREE.

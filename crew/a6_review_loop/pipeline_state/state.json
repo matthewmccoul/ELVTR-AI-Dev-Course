@@ -1,13 +1,28 @@
 {
  "version": 1,
- "task_count": 0,
- "task": null,
- "pending": {
-  "kind": "opening",
-  "question": "Producer: How can I help with development?",
-  "options": [],
-  "message": "Producer: How can I help with development?"
+ "task_count": 1,
+ "task": {
+  "id": "T001",
+  "request": "engage Make a townsperson. it should have dialog, a model, animation, a name, a simple backstory related to the game, etc.",
+  "started": "2026-12-14 10:16:26 UTC",
+  "status": "open",
+  "position": "P0",
+  "step": 1,
+  "budget_usd": null,
+  "proposed_budget_usd": null,
+  "decisions": [
+   {
+    "time": "2026-12-14 10:16:26 UTC",
+    "after_step": 0,
+    "question": "Producer: How can I help with development?",
+    "options": [],
+    "choice": null,
+    "reply": "engage Make a townsperson. it should have dialog, a model, animation, a name, a simple backstory related to the game, etc."
+   }
+  ],
+  "history": []
  },
+ "pending": null,
  "past_tasks": [],
  "next_id": "-|0|opening|"
 }
