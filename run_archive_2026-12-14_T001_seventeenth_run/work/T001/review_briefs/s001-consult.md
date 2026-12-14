@@ -1,0 +1,4 @@
+# Consultation brief, task T001 (read-only; do not write files)
+User request: "Make a townsperson. it should have dialog, a model, animation, a name, a simple backstory related to the game, etc."
+Producer's PLAN (a proposal, not approved): the townsperson is the GDD's non-AI Healer (heals anyone, revives bodies for gold; GDD "Watchers and Town Characters"), unless the user picks another. Narrative Designer writes name, backstory, voice and dialog (CSV string table, blanks like {price}); Asset Curator sources a placeholder/free model and idle/talk animation with licence records; Critic and Style Guide Agent check; QA tests the files; the Unreal import and placement are NOT RUN here (no agent has Unreal). No code, rules or AI assessment are planned.
+Question: do you disagree with the plan, and do you see a job for your role in it? Answer in under 120 words and end with CONSULT-REPLY: AGREE or DISAGREE.
