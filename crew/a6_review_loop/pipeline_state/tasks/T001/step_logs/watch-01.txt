@@ -1,0 +1,9 @@
+[T001-watch01-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=14 cost_usd=0.02855549 staged=True permission_denials=0
+STATUS: done
+OUTPUTS: analyst_thoughts/20261212T183128Z_T001_watch01.md (confirmed present with ls, 10,085 bytes)
+ISSUES:
+1. Does the agent runner cache the fixed session prefix, and does the ledger's input count include cached tokens? Owner: Software Engineer, via Producer. Not checked here: no access to the runner.
+2. The project rule that loads the whole GDD into every session is a likely cause of about 53k to 60k input tokens per consultation run. Changing it changes a constraint. Owner: user.
+3. The Producer's P0 run cost 0.334 USD (83% of T001 spend so far) with 18 turns and about 445k input tokens, against an estimate average of 0.20. Owner: Producer, through a brief change.
+4. The estimate tool's averages come from archived ledgers I did not open. Owner: Producer.
+5. Evidence gap: pricing pages were not fetched (search summary only, confidence medium). The packet's Haiku price is consistent with the consult ledger rows, which is STATIC evidence only.
