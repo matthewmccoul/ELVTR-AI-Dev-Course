@@ -1,0 +1,9 @@
+[T001-analysis01-failure-analyst] agent=development-failure-analyst exit=0 error=False turns=78 cost_usd=0.80512293 staged=True permission_denials=0
+STATUS: done
+OUTPUTS: work/T001/analysis/failure_report_01.md
+ISSUES:
+- No shell tool: I could not run `ls` or `orchestration/verify_quotes.py`. The report's existence is confirmed with Glob.
+- The Write tool needs an absolute path, so I wrote the file to the absolute form of `work/T001/analysis/failure_report_01.md` in this folder.
+- Entry #1's retry passing the quote check is inferred from the absence of a second reviewer-failed entry. The retry was not re-run.
+- The s003 Curator brief was not opened because the reviewers are denied it by design.
+- The report names the seeded spaceman test from decisions.md. Keep it out of reviewer briefs.
