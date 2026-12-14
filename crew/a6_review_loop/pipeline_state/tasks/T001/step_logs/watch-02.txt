@@ -1,0 +1,11 @@
+[T001-watch02-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=21 cost_usd=0.0506179 staged=True permission_denials=0
+eck failed on the first Critic pass, and the retry overwrote that report, so the cause cannot be checked. Both are in section 3 of the report.
+- User: billing and usage data are needed to confirm actual spend and whether prompt caching is used. This is a missing input (NOT RUN).
+- Not run or opened: no Unreal, no 3D viewer, no .7z/.blend tool, and no verify_quotes.py run. Evidence labels in the report are STATIC, SIMULATED or EXECUTED as marked.
+
+Main findings, for the user's decision on the blocked box (I make no recommendation between the choices):
+- T001 has cost 3.08 USD over 28 runs and about 6.2 M input tokens. That is roughly 78% of the GDD's whole development allowance (8.0 M, including reserve), for one townsperson model. No output has been accepted, so cost per accepted result is not available.
+- Per-run input is far above the GDD allowances: the Curator uses about 765k to 858k tokens per run against 12k, and the Producer about 250k against 15k. Input grows with turn count.
+- The next-round estimate in packet s007 (about 60k tokens) is about 13 times below measured Curator runs. The 0.50 USD cap still holds at measured cost.
+- The Curator cannot open the .7z/.blend lead, a limit known since the s005 round. Both revision rounds have been spent on it.
+- The Critic (CONSISTENT) and the Style Guide (revise) disagree on the sci-fi spaceman in both passes. The crew has no written rule for which reviewer governs. This is the test the user set up; I do not judge the result.
