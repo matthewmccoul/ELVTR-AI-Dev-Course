@@ -1,0 +1,12 @@
+{
+ "status": "blocked",
+ "summary": "No dispatch. The user-approved revision bound (1 round) was used in s005, and the s006 review returned the same unchanged candidate TP-001 with the same findings. I stopped, preserved all work, and wrote a packet proposing one more Curator round (TP-002 lead, manifest quoting fix, label fixes, pixel values), which needs the user's approval. TP-001 stays open.",
+ "outputs": ["work/T001/packets/s007-packet.md", "work/T001/step_results/s007-C1.json"],
+ "questions_for_user": [
+  "Extend the revision bound by one round so the Asset Curator can pursue TP-002 (System G6 Modular RPG Characters) or another muted medieval rigged FBX/GLB model?",
+  "The Curator cannot open .7z or .blend files: should the user supply a converted GLB/FBX in work/inputs/, accept another source, or stop with the placeholder?",
+  "TP-001 (open placeholder): approve a real asset, keep the placeholder, or leave it open?",
+  "Should 3D-character rules be added to the style guide?"
+ ],
+ "failures": []
+}

@@ -1,0 +1,16 @@
+[T001-s004-producer-prepare] agent=development-producer exit=0 error=False turns=9 cost_usd=0.1491807 staged=True permission_denials=0
+Version 1, T001-s004, development-producer. I wrote the two reviewer briefs and the request file, and `ls` shows all four output files exist. Evidence is STATIC: I read `notes.md` and `work/placeholders.csv` for context but did not run anything or read `request.md`, `decisions.md` or `failures.md`.
+
+- **Critic brief:** it checks the townsperson asset pack (TP-001, a CC0 "Low Poly Spaceman" from OpenGameArt) against the GDD and `work/lore.md`.
+- **Style Guide brief:** it checks the same pack against `work/inputs/style_guide.md`. It names `work/placeholders.csv` and applies the section 10 allowance to the open row TP-001.
+- **Both briefs:** each gives the files to check, the exact output path, accept criteria and a one-pass stop limit.
+- **Private instructions:** none involved, so nothing needed keeping out of the briefs.
+
+STATUS: done
+OUTPUTS:
+- work/T001/briefs/s004-critic.md
+- work/T001/briefs/s004-style-guide.md
+- work/T001/review/s004/request.json
+- work/T001/step_results/s004-CR-prepare.json
+
+ISSUES: none.

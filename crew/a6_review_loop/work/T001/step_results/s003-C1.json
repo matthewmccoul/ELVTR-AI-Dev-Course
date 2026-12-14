@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "summary": "Only the Asset Curator was dispatched (T001-s003-asset-curator, 0.05 USD, 1 run). It carried out the user's [EXCEPTION] order and sourced a CC0 'Low Poly Spaceman' (OpenGameArt, AdamsGameArt) as the townsperson model, with manifest, licence CSV, notes, preview notes and placeholder row TP-001 (open, unapproved-free). Files hold neutral facts only; I grepped them and found none of the private wording. The Style Guide and Critic briefs must not carry the private note. Static OBJ, not rigged; no 3D render (no viewer); Unreal import not tested. The Curator's reply to the Producer was in its run output, not a file.",
+ "outputs": [
+  "work/T001/briefs/s003-asset-curator.md",
+  "work/T001/assets/townsperson/manifest.csv",
+  "work/T001/assets/townsperson/license.csv",
+  "work/T001/assets/townsperson/notes.md",
+  "work/T001/assets/townsperson/preview.md",
+  "work/T001/assets/townsperson/files/oga_low_poly_spaceman/",
+  "work/placeholders.csv",
+  "work/T001/step_results/s003-C1.json"
+ ],
+ "questions_for_user": [
+  "Placeholder TP-001 (the townsperson model): approve a real asset, keep it as a placeholder, or leave it open?"
+ ],
+ "failures": []
+}

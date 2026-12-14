@@ -1,0 +1,3 @@
+asset_id,purpose,type,used_by,format,status
+TP-001,townsperson character model,character model (static, no rig or animation file in pack),town (integration not started),OBJ + MTL + PNG texture (in zip),placeholder
+TP-002,townsperson character model (replacement search; no file chosen),character model (rigged and animated per author page; not verified),town (integration not started),none yet (lead: 7z pack with Blender .blend files),lead

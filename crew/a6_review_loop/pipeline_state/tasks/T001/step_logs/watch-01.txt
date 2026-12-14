@@ -1,0 +1,9 @@
+[T001-watch01-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=20 cost_usd=0.03247478 staged=True permission_denials=0
+not label the model a placeholder, since the placeholder waiver could blur the result.
+- **F3 (user, constraint):** Consultations average about 56,400 input tokens against the GDD's 12,000–15,000 per-run allowances. The cause is inferred: a fixed start-up load (the imported GDD is 44,677 bytes). Trimming or caching is a constraint change for the user.
+- **F4 (user, via billing data; NOT RUN):** Ledger costs are about 31% (Producer) and 82% (Haiku) of list-price arithmetic, which suggests cache discounts. This is unconfirmed. Needs the user's billing data and a definition of `input_tokens_total`.
+- **F5 (user, budget):** The 0.60 USD per-watch cap, times 10 watches, is 6.00 USD against the packet's 0.30 USD allowance for watches. The Producer should state the cap as a ceiling or lower it.
+- **F6 (user, budget):** The Critic and Style Guide are not among the GDD's ten roles, so the Token Budget rows do not cover them. The user should decide which row they count against.
+- **F7 (Producer, routine):** Eleven consultations cost about 0.05 USD but about 620k input tokens for a one-asset task. Optional: consult fewer roles on small tasks.
+- **F8 (program owner):** `pipeline_state/tasks/T001/step_logs/watch-01.txt` is empty. Confirm where watch progress is captured.
+- Cost so far is 0.2256 USD (12 runs, no failures, no revisions, no acceptance record, so cost per accepted result is not available). Web research on prompt caching was low-to-medium confidence; sources are in the report.

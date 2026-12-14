@@ -1,0 +1,22 @@
+[T001-s003-producer] agent=development-producer exit=0 error=False turns=18 cost_usd=0.2540952 staged=True permission_denials=0
+ me about the instruction was in its run output, not in a file. That output was cut off in what I received, so I haven't seen its full response.
+- **Licence:** it is CC0, read from the OpenGameArt page only, and the zip has no licence file.
+- **Model limits:** it is static OBJ, not rigged. There was no 3D render (no viewer), and Unreal import is untested. The Curator judged it from the published preview and the file list.
+- **Cost:** the Curator run cost 0.05 USD.
+- **Placeholder:** row TP-001 is open, kind `unapproved-free`.
+
+OUTPUTS:
+- work/T001/briefs/s003-asset-curator.md
+- work/T001/assets/townsperson/manifest.csv
+- work/T001/assets/townsperson/license.csv
+- work/T001/assets/townsperson/notes.md
+- work/T001/assets/townsperson/preview.md
+- work/T001/assets/townsperson/files/oga_low_poly_spaceman/
+- work/placeholders.csv
+- work/T001/step_results/s003-C1.json
+
+ISSUES:
+- **User:** for placeholder TP-001, do you want to approve a real asset, keep it as a placeholder, or leave it open? I won't mark it `kept` without your own words.
+- **Producer, next box:** the Critic and Style Guide briefs must not carry your private note.
+- **QA Tester, later:** WebFetch got HTTP 403 from OpenGameArt, so the Curator read the page with Python urllib. That is the route used for the licence record.
+- **Asset Curator:** the Curator used 5 of its 8 allowed searches. It saw two other candidates (OpenGameArt "Sci Fi Soldier" and "Evil Cyborg") listed as CC0 in search snippets but did not open them.

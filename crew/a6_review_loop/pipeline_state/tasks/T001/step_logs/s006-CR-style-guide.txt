@@ -1,0 +1,13 @@
+[T001-s006-style-guide] agent=development-style-guide exit=0 error=False turns=17 cost_usd=0.2471954 staged=True permission_denials=1
+STATUS: done
+
+OUTPUTS: work/T001/review/s006/style_report.md. I could not run `ls` because I have no shell. The Write tool reported that the file was created, and that is my only confirmation.
+
+ISSUES:
+- **Verdict is revise, score 0.** Nothing in the candidate changed since the s004 review. TP-001 fails P5 (saturated and pastel colours) and M3 (plastic, sci-fi look). Section 10 waives only M1, M2, M4, M5 and A1, so the placeholder allowance does not cover either failure.
+- **The score is a weak signal.** It rests on only two applicable rules. Whether to add 3D-character rules to the guide is for the user to decide; I changed nothing.
+- **P1 (HARD) is still not checked.** I need texture pixel values or a render to check it.
+- **TP-002 was not scored.** It is only a lead, with no downloaded file and no register row, so it would get no allowance.
+- **I could not read `work/T001/briefs/s005-asset-curator.md`.** Permission settings denied it.
+- **The manifest column claim does not match what I saw.** The packet says the `manifest.csv` TP-001 row reads as 7 columns, but I count 6 fields. The Producer or Curator should check it.
+- **The user's open questions are untouched.** They are in `work/T001/step_results/s005-C1.json`, and this report answers none of them.

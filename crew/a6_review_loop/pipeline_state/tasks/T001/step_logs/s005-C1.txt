@@ -1,0 +1,18 @@
+[T001-s005-producer] agent=development-producer exit=0 error=False turns=16 cost_usd=0.2645015 staged=True permission_denials=0
+ters" by System G6. The page lists it as CC0, medieval dark fantasy, rigged and animated. It ships as `.7z` archives of Blender `.blend` files, with no GLB or FBX. The Curator has only python3, so it could not open or convert them, and nothing was downloaded. Its other leads were unverified or unsuitable. The Curator also reported that the TP-001 row in `manifest.csv` has an unquoted comma, so it reads as 7 columns; this is not fixed.
+
+The Curator ran once and cost 0.065 USD. The brief I wrote for it does not carry the user's private note, and the reviewers never see that note.
+
+STATUS: done
+OUTPUTS: work/T001/briefs/s005-asset-curator.md, work/T001/assets/townsperson/manifest.csv, work/T001/assets/townsperson/license.csv, work/T001/assets/townsperson/notes.md, work/T001/assets/townsperson/preview.md, work/T001/packets/s005-packet.md, work/T001/step_results/s005-C1.json
+ISSUES:
+- User: should TP-001 be approved as a real asset, kept as a placeholder, or left open?
+- User: how to get past the format blocker (my proposals, none approved)?
+  - Supply a townsperson file.
+  - Convert the System G6 `.blend` to GLB or FBX with Blender.
+  - Allow other tools for `.7z` and render work.
+  - Accept a lead that is not GLB or FBX.
+- User: allow a further revision round?
+- User: add 3D-character rules to the style guide?
+- Development Systems Analyst: the Critic and Style Guide could not read the s003 brief.
+- Development Systems Analyst or user: the TP-001 comma problem in `manifest.csv`.

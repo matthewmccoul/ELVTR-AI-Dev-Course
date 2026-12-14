@@ -1,0 +1,18 @@
+[T001-s007-producer] agent=development-producer exit=0 error=False turns=11 cost_usd=0.2101105 staged=True permission_denials=0
+so there is no new townsperson model and TP-001 is unchanged. The user approved one revision round for this task, and the s005 pass already used it. The s006 review sent back the same candidate with the same findings. Running the Asset Curator again would go past that approved bound, so I stopped and kept all earlier work as it was.
+
+The packet proposes one more Curator round (cap 0.50 USD, Haiku). It would pursue the System G6 lead (TP-002) or another muted medieval rigged model. It would also fix the manifest row (quote the third field, which has an unquoted comma) and the evidence labels, and supply pixel values for the P1 check. The packet is static only: nothing new was produced or checked.
+
+The Curator cannot open .7z or .blend files, so the System G6 pack may be unreachable with its current tools. TP-001 stays open.
+
+Questions for the user (also in the result file):
+- Extend the revision bound by one round for the Curator?
+- If the .7z/.blend format stays a blocker, should the user supply a converted GLB/FBX in `work/inputs/`, accept another source, or stop with the placeholder?
+- TP-001: approve a real asset, keep the placeholder, or leave it open?
+- Should 3D-character rules be added to the style guide?
+
+STATUS: blocked
+OUTPUTS: work/T001/packets/s007-packet.md, work/T001/step_results/s007-C1.json
+ISSUES:
+- Revision bound reached; the user must extend it or stop.
+- The Curator's tooling cannot open .7z or .blend files. Owner: the user, for a tool or a converted file.

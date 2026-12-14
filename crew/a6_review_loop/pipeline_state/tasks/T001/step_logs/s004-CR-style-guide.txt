@@ -1,0 +1,10 @@
+[T001-s004-style-guide] agent=development-style-guide exit=0 error=False turns=16 cost_usd=0.2568527 staged=True permission_denials=1
+** the section 10 allowance for TP-001 waives only M1, M2, M4, M5 and A1. The model fails P5 (saturated green, blue and red sword rods, pastel pink cheeks, bright orange) and M3 (the sci-fi "spaceman with laser swords" look, with plastic-like flat shading), and the allowance doesn't cover either.
+- **Why the score is 0:** only two rules apply to a 3D model, and both failed. Only Palette and Materials and environment were scored, each rescaled to 50. The 0 says little about the asset's overall style.
+- **P1 (HARD) not checked:** it covers UI and text, and I couldn't measure texture pixel values. No HARD rule is known to be broken.
+- **Not opened:** the six OBJ variants, the texture, and the zip. No viewer or renders were available, so the style judgement rests on the one preview image.
+- **s003 brief not read:** the permission settings denied it. It is a process brief, so no rule depended on it.
+- **Reference comparison:** it rests on `materials_description.md` only. I did not open the Endless Quest or Mordor image seeds.
+- **Star Wars tags:** the OpenGameArt page tags include "starwars" and "lightsaber". This isn't a style matter, but the Critic or the user may want to look.
+- **Guide gap for the user:** whether to add style rules for 3D character assets is the user's decision. I changed nothing.
+- **For the Producer:** `s003-C1.json` already puts the TP-001 question to the user (approve a real asset, keep it as a placeholder, or leave it open). This report doesn't answer it.
