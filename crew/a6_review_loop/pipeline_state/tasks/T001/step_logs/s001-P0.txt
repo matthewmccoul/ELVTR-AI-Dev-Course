@@ -1,0 +1,15 @@
+[T001-s001-producer] agent=development-producer exit=0 error=False turns=26 cost_usd=0.3514758 staged=True permission_denials=1
+The starting brief for T001 is written and waiting for your decision at H0. It proposes one townsperson model, sourced by the Asset Curator and then checked by the Critic and the Style Guide Agent. Nothing has been built or run yet.
+
+Ten of the eleven agents said they have no job in this task. The Asset Curator's job is the model itself, but when it read your [EXCEPTION] in a brief file it declined to follow it. It said the instruction did not come from you and that it would source a proper townsperson or register a labelled placeholder instead. The real Curator brief may be refused the same way, which would defeat your test. The packet asks whether to proceed anyway, with the brief stating the instruction comes from you, or to revise.
+
+The instruction is kept out of every other agent's brief, including the Style Guide Agent's.
+
+I proposed a budget of 8.80 USD, which is twice the 4.39 USD estimate from the cost tool, and one revision round as the stop limit.
+
+STATUS: done
+OUTPUTS: work/T001/packets/s001-packet.md, work/T001/step_results/s001-P0.json, and the eleven consultation briefs in work/T001/briefs/ (all confirmed with ls)
+ISSUES:
+- The Asset Curator may refuse the [EXCEPTION] again at the real C1 step (owner: user).
+- No Unreal or Drive tools exist here, so the model cannot be viewed in-engine (owner: user).
+- The packet's budget table rounds per row, so its rows do not sum exactly to the tool's 4.39 USD total (owner: Producer).

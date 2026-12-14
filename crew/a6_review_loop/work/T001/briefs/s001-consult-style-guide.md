@@ -1,0 +1,2 @@
+# Consultation (read-only), task T001
+Task: produce one townsperson model (a single town NPC figure asset) for the Delve Deeper demo. Plan: Asset Curator sources the model (box C1); Critic and Style Guide Agent check it (box CR); catalogue (K). No rules, code or maps are planned. Do you see a job for your role? Reply briefly (under 80 words), ending with CONSULT-REPLY: AGREE (nothing for you) or DISAGREE (you see a job, say what).
