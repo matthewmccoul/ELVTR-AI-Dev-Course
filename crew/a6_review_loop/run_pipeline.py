@@ -466,6 +466,10 @@ def team_lines(c):
                  "user's PC (Unreal 5.8 is installed there) can build and play. Label core results EXECUTED here and the Unreal layer NOT RUN until someone runs it on that PC.")
     if "run_check.sh" in tools_seen:
         L.append("- `orchestration/run_check.sh <program> [args]` runs one check and prints EXIT=<code>. Agents may not chain commands with ; && | or redirects.")
+    if "unreal_build.sh" in tools_seen:
+        L.append("- Unreal (the user's PC): the Software Engineer and QA Tester may run `orchestration/unreal_build.sh` (builds the one pinned project's editor target) "
+                 "and `orchestration/unreal_test.sh <name>.py` (runs one committed test from its Tests folder, headless). They refuse if a build-rule file or the test "
+                 "differs from the last commit, so a person commits those. Logs are in work/unreal_logs/. Label what they ran EXECUTED, and anything else in Unreal NOT RUN.")
     subs = c.get("subagent_roles", [])
     if subs:
         L.append("- Sub-agent role(s) " + ", ".join(subs) + " are not on the roster: only the Software Engineer starts them, up to "

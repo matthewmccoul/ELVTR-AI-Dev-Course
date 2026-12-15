@@ -48,7 +48,7 @@ You MUST read these GDD parts every run:
 | Python 3.13 with PyYAML | check data files, schemas and logs; deterministic test scripts | installed here |
 | Node 22; git 2.43 | optional scripting; reproduce against a known version | installed here |
 | WebSearch | test practice, known engine behavior | installed here |
-| Unreal Engine and a packaged PC build | running and playing the game | installed on the user's PC; no agent is granted access |
+| Unreal Engine and a packaged PC build | running and playing the game | installed on the user's PC; you may build the pinned project and run committed headless tests with `orchestration/unreal_build.sh` and `orchestration/unreal_test.sh <name>.py`; playing the game needs the user |
 | The user's computer for playtests; runtime API keys | live play, performance checks, live assessment tests | needs the user |
 
 Bash: run Software Engineer and AI Integration Engineer tests and your checks; record command, exit code and log. Run one simple command at a time; no `cd`, `;` or `&&` chains (the allowlist denies them).

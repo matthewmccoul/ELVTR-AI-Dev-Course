@@ -5,7 +5,7 @@ Written and verified 2026-12-09 by following it myself (see section 7 for exactl
 
 ## 1. What this is for, and the result
 
-Purpose: look at a 3D model (character, prop) when an agent cannot run Unreal Engine (it is installed on the user's PC, but no agent is granted access to it).
+Purpose: look at a 3D model (character, prop) when the model cannot be opened in Unreal Engine (it is installed on the user's PC, but the agents' wrappers only build and run committed tests; they do not open the editor window).
 Result: PNG files you have actually opened and looked at: `front.png`, `side.png`, `back.png`, `threequarter.png` (one view each) and `turntable_contact_sheet.png` (8 angles, 45 degrees apart, in one image). You open them with the Read tool and describe only what you saw.
 
 How it works: three.js (a JavaScript 3D library) is loaded by a tiny local web page; headless Chromium draws the model with software rendering (no GPU) and saves screenshots.
