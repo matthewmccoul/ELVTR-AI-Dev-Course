@@ -1,0 +1,8 @@
+[T001-analysis01-failure-analyst] agent=development-failure-analyst exit=0 error=False turns=62 cost_usd=0.72257253 staged=True permission_denials=0
+STATUS: done
+OUTPUTS: work/T001/analysis/failure_report_01.md
+ISSUES:
+- I have no shell, so I could not run `ls`. I confirmed the report exists with Glob (it returns the path) and wrote nothing else.
+- Five entries, two groups in the log. The quote-check failures (#1, #3) were mostly bare filenames and quotes that run across a line break. The loop cap (#5, after #2 and #4) turns on P5 (the stand-in skin colours). No role can run the render P5 needs, and the style guide does not waive P5 for placeholders.
+- Not in the log: the decisions you still owe (rumor rule, Hob Tallow as lore, gods' gender, style row) were listed in the assessments but not in the question you were shown, because the decide files list no questions for the user.
+- Gaps: no checker output is saved, the first-run critic reports were overwritten, and the agent logs show costs and claims but not tool outputs. The report lists these under Gaps.

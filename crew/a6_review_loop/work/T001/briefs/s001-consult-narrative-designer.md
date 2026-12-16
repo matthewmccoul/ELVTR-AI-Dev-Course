@@ -1,0 +1,4 @@
+# Consultation (read-only), task T001
+Task: the user asked for one townsperson: name, simple backstory tied to the game, dialogue, a 3D model and an idle animation. If no acceptable model is found, the Asset Curator must generate one with the 3D tools (no placeholder).
+PROPOSAL (not approved): the Beggar (GDD: loosely Good, wheedling, passes rumors, asks for coin). You would write a name, 2-4 sentence backstory (surface premise only, no full-game dwarf secret), voice notes, and a CSV string table of authored lines: greeting, ask-for-coin, rumor, farewell, per five favor stages, with {blanks} per the style guide; plus a physical description for the Asset Curator.
+Your role here: Narrative Designer. Do you disagree with this scope, and what would you need? Reply in under 80 words. End with CONSULT-REPLY: AGREE or DISAGREE.

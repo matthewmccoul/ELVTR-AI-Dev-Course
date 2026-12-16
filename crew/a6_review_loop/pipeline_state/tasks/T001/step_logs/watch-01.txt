@@ -1,0 +1,11 @@
+[T001-watch01-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=11 cost_usd=0.028783730000000004 staged=True permission_denials=0
+indings, each with a PROPOSAL. Findings 1, 2 and 3 change GDD constraints or project context, so the user decides them.
+- **User:**
+  - Decide whether the GDD Token Budget per-run allowances should be re-based on measured data (finding 1). Every T001 run exceeds them: consultations use about 52k–60k input tokens against 12k–15k allowances.
+  - Decide whether the whole-GDD import in CLAUDE.md should be replaced with per-role extracts (finding 3).
+  - Confirm the 12.89 USD budget with the measured Producer cost in mind (finding 5). The P0 run cost 0.39 USD against the 0.21 planned.
+- **Producer / run_pipeline.py owner:** my brief copy is truncated mid-sentence at the roster. The full packet (work/T001/packets/s001-packet.md, 6,589 characters) is complete, and I used it. Check that the user-facing question is not cut the same way (finding 4).
+- **Producer:** verify the Haiku price tiers in the packet (finding 6). I could not confirm the 100,000-token tier. The prompt caching multipliers I found are medium-high confidence, but the dollar figures conflict, so check the live pricing page before any budget use.
+- **Missing programs:** none. Spend figures come from the ledger and run logs (EXECUTED). Plan and brief figures are STATIC, and causes marked "inferred" are SIMULATED.
+
+Spend so far is 0.452 USD across 12 ledger rows. The Producer's P0 run is 87% of that. No runs errored, the failure log is empty, and no acceptance record exists, so cost per accepted result is not available.

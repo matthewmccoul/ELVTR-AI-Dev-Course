@@ -1,0 +1,15 @@
+[T001-s007-producer] agent=development-producer exit=0 error=False turns=18 cost_usd=0.2902038 staged=True permission_denials=1
+nal, pending user approval". It is still not a placeholder.
+- It corrected the licence wording.
+- It added light weathering, then rebuilt `beggar.glb` and the previews, replacing the old GLB in place.
+- The burn scar isn't visible at preview size. Unreal import and the lit-scene look (Style M2, M5) are NOT RUN.
+
+STATUS: done
+OUTPUTS: work/T001/step_results/s007-C1.json, work/T001/briefs/s007-narrative-designer.md, work/T001/briefs/s007-asset-curator.md, work/T001/beggar/identity.md, work/T001/beggar/lines.csv, work/T001/beggar/narrative_notes.md, work/T001/beggar/beggar.glb, work/T001/beggar/beggar_texture.png, work/T001/beggar/make_beggar.py, work/T001/beggar/previews/ (front, side, back, threequarter, idle_frames), work/T001/beggar/manifest.csv, work/T001/beggar/licence.csv, work/T001/beggar/asset_notes.md, work/T001/beggar/run_make.log, work/T001/beggar/run_preview.log
+
+ISSUES:
+- User: how the Beggar learns of events is an open GDD item (NC-F3).
+- User: approve the name Hobb Teague, his backstory and the model's art direction. All are still PROPOSAL.
+- User: should the removed god-named friendly rumor come back as a 21st row?
+- QA / Software Engineer: run the CSV check on `lines.csv`, take an Unreal lit-scene screenshot, and import the GLB. All of these are NOT RUN.
+- Producer / user: the Asset Curator's two other model leads (Mudeater, Monk) still have unconfirmed licences, and Blender isn't installed. If the physical description changes, the model needs another revision.

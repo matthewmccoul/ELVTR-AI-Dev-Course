@@ -1,0 +1,17 @@
+[T001-s007-style-guide] agent=development-style-guide exit=0 error=False turns=20 cost_usd=0.37619779999999997 staged=True permission_denials=0
+peak too loudly in the street"):** fixed. It now reads "preachers who shout about the gods".
+
+**What I scored**
+- **Placeholders:** BEG-MDL-001 and BEG-ANM-001 are open rows, so M1, M2, M4, M5 and A1 are waived, and the report lists what the final assets need.
+- **Dropped categories:** typography, UI shape and animation effects, because the candidate has no text styling, panels or effects.
+- **Not viewed:** I did not view the model or any image this round. The M3 and P5 findings come from the round 1 preview. I also did not reopen the narrative reference files, so the reference comparison relies on the round 1 reading. The report says both.
+
+**Technical notes:** `notes.md` line 48 and `beggar_placement.md` line 103 still describe problems that are already fixed. They are listed as housekeeping and don't affect the score.
+
+STATUS: needs-revision
+OUTPUTS: work/T001/review/s007/style_report.md
+ISSUES:
+1. I4: the item-rumor rule is a proposal awaiting the user's approval (Owner: user, then Software Engineer to build it).
+2. P5: the stand-in model's skin is unconfirmed and the preview shows colours outside the palette. It needs a recolour, a replacement or a render (Owner: Asset Curator).
+3. The style guide doesn't say how the P rules apply to model textures. I suggest the user add a one-line scope note to section 1. I have not edited the guide.
+4. Two stale notes (`notes.md` line 48 and `beggar_placement.md` line 103) need updating (Owners: Narrative Designer and World Designer).

@@ -1,0 +1,21 @@
+string_id,speaker,context,text,status
+beggar_hostile_greeting,Beggar,"Hostile stage; greeting when the adventurer comes to the gate","Keep walking. I have nothing to say to you today.",proposed
+beggar_hostile_ask_for_coin,Beggar,"Hostile stage; asks for coin; {amount} is game-filled","Coin for the cup? Put {amount} in it and keep your hands where I can see them!",proposed
+beggar_hostile_rumor,Beggar,"Hostile stage; rumor; {rumor} is game-filled content, hedged","Fine then. They say {rumor}. Don't thank me, and don't come back for more.",proposed
+beggar_hostile_farewell,Beggar,"Hostile stage; farewell as the adventurer leaves","Go on. Mind the gate on your way out.",proposed
+beggar_threatening_greeting,Beggar,"Threatening stage; greeting when the adventurer comes to the gate","Oh. It's you. Mind where you stand.",proposed
+beggar_threatening_ask_for_coin,Beggar,"Threatening stage; asks for coin; {amount} is game-filled","The cup's been thin all week. {amount} would help, and I'd remember it.",proposed
+beggar_threatening_rumor,Beggar,"Threatening stage; rumor; {rumor} is game-filled content, hedged","Word is {rumor}. I'd check it before you bet your neck on it.",proposed
+beggar_threatening_farewell,Beggar,"Threatening stage; farewell as the adventurer leaves","Off with you. Mind your step, it's wet out.",proposed
+beggar_neutral_greeting,Beggar,"Neutral stage; greeting when the adventurer comes to the gate","Morning. The square's busy, and everything's dearer this week.",proposed
+beggar_neutral_ask_for_coin,Beggar,"Neutral stage; asks for coin; {amount} is game-filled","Spare {amount} for an old leg? Only if you can spare it.",proposed
+beggar_neutral_rumor,Beggar,"Neutral stage; rumor; {rumor} is game-filled content, hedged","They say {rumor}. That's what I heard at the well.",proposed
+beggar_neutral_farewell,Beggar,"Neutral stage; farewell as the adventurer leaves","Take care going down. Bring something back worth the trouble.",proposed
+beggar_friendly_greeting,Beggar,"Friendly stage; greeting when the adventurer comes to the gate","There you are. Sit a moment, I saved you the dry step.",proposed
+beggar_friendly_ask_for_coin,Beggar,"Friendly stage; asks for coin; {amount} is game-filled","Would you spare {amount} for the cup? I won't forget it.",proposed
+beggar_friendly_rumor,Beggar,"Friendly stage; rumor; {rumor} is game-filled content, hedged; no stage or score named","I'll tell you what I've heard: {rumor}. I can't swear to it, mind.",proposed
+beggar_friendly_farewell,Beggar,"Friendly stage; farewell as the adventurer leaves","Mind yourself below. You're the sort I like to see come back up.",proposed
+beggar_allied_greeting,Beggar,"Allied stage; greeting when the adventurer comes to the gate","My friend. Come out of the wind.",proposed
+beggar_allied_ask_for_coin,Beggar,"Allied stage; asks for coin; {amount} is game-filled","Only if you can spare {amount}, and I'd be ever so grateful. Keep the rest for the road.",proposed
+beggar_allied_rumor,Beggar,"Allied stage; rumor; {rumor} is game-filled content, hedged","Between us, {rumor}. Don't bet on it, and keep it to yourself.",proposed
+beggar_allied_farewell,Beggar,"Allied stage; farewell as the adventurer leaves","Go well. Come back and tell me what you found below.",proposed

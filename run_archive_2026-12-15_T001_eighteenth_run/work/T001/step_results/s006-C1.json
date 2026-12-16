@@ -1,0 +1,27 @@
+{
+ "status": "done",
+ "summary": "Revision round 1 after the s005 review. Dispatched Narrative (removed the rumor price, split long backstory sentences, neutral god wording), Systems Designer (PROPOSAL rule: item-rumor blanks only from known items and areas; rumors stay free), Asset Curator (manifest says idle clip unverified; skin still unconfirmed; both placeholder rows open) and World Designer (placement spec no longer sells rumors; gate is generic). Total about 0.08 USD. All outputs confirmed with ls. Next: Critic and Style Guide check.",
+ "outputs": [
+  "work/T001/briefs/s006-development-narrative-designer.md",
+  "work/T001/briefs/s006-development-systems-designer.md",
+  "work/T001/briefs/s006-development-asset-curator.md",
+  "work/T001/briefs/s006-development-world-designer.md",
+  "work/T001/content/beggar/identity.md",
+  "work/T001/content/beggar/beggar_profile.json",
+  "work/T001/content/beggar/beggar_strings.csv",
+  "work/T001/content/beggar/notes.md",
+  "work/T001/content/beggar/beggar_style_row_proposal.md",
+  "work/T001/content/beggar/rumor_rule_proposal.md",
+  "work/T001/assets/beggar/manifest.csv",
+  "work/T001/assets/beggar/notes.md",
+  "work/T001/world/beggar_placement.md",
+  "work/T001/world/beggar_placement.json"
+ ],
+ "questions_for_user": [
+  "May the Beggar charge coin for rumors? The GDD says only that he asks for coin and can be asked for rumors; the text now keeps rumors free.",
+  "Approve the item-rumor rule (blanks only from items and areas the player may already know)?",
+  "Gods' gender and number are TBD; the text is pronoun-neutral except the Evil god's 'his', which follows the GDD.",
+  "The stand-in model's skin is unconfirmed (pack preview shows red and cyan). Keep the placeholders open, approve a real asset, or keep them?"
+ ],
+ "failures": []
+}

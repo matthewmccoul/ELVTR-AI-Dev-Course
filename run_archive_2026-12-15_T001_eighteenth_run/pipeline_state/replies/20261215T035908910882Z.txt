@@ -1,0 +1,1 @@
+tell producer if the ui designer and software engineer are benched, who will be making things like the text display for dialog and hooking it up?

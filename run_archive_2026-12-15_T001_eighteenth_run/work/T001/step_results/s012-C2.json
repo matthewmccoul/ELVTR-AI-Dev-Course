@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "summary": "World Designer fixed stale placement lines and wrote an assembly note (World/Software split, Unreal NOT RUN). QA ran scripted static checks on the Beggar package: 21 rows, 16 PASS, 5 NOT RUN, 0 FAIL; two low defects (no hostile coin-ask line; five animation states lack asset IDs). Rumor random-choice and accuracy rules remain TBD. Software Engineer stayed benched. Both placeholders stay open. Cost about 0.28 USD.",
+ "outputs": [
+  "work/T001/briefs/s012-development-world-designer.md",
+  "work/T001/briefs/s012-development-qa-tester.md",
+  "work/T001/world/beggar_placement.md",
+  "work/T001/world/beggar_placement.json",
+  "work/T001/world/assembly_note.md",
+  "work/T001/qa/s012_results.csv",
+  "work/T001/qa/s012_report.md",
+  "work/T001/packets/s012-packet.md"
+ ],
+ "questions_for_user": [
+  "Placeholders BEG-MDL-001 and BEG-ANM-001: approve a real asset, keep, or leave open?",
+  "May any rumor cost coin?",
+  "Approve, change or defer the known-set rumor rule and Seer boundary?",
+  "Approve the Hob/Dell backstory and the gods' gender and number?"
+ ],
+ "failures": [],
+ "packet": "work/T001/packets/s012-packet.md"
+}

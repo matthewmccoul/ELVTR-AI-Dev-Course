@@ -1,0 +1,22 @@
+test_id,check,result,evidence,note
+S012-01,beggar_profile.json parses; required keys (id kind favor_stages placeholders voice allowed_knowledge forbidden_revelations open_questions) present,PASS,EXECUTED (python3 -I -c json.load; keys listed),id npc_beggar matches placement npc_id
+S012-02,beggar_placement.json parses; required keys (npc_id placement animation_states model dialogue rumor_links relations) present,PASS,EXECUTED (python3 -I -c json.load),
+S012-03,Referenced files exist: dialogue.table_ref strings csv; identity.md; beggar_placement.md,PASS,EXECUTED (os.path.exists all True),
+S012-04,Placement rumor_links string IDs (4) exist in strings csv,PASS,EXECUTED,
+S012-05,strings csv parses; 5 columns every row; 27 data rows; no empty IDs; unique IDs,PASS,EXECUTED (csv module),assembly note says 27 rows: matches
+S012-06,Every {blank} kind is in profile placeholders (9 kinds found); no unused profile placeholder,PASS,EXECUTED,
+S012-07,Stages hostile/threatening/neutral/friendly/allied each have lines (greet and farewell at all five); GDD bands 0-19/20-39/40-59/60-79/80-100 are not encoded in content,PASS,EXECUTED (id suffix check); bands STATIC,Bands are game-code; content only names the five stages. Hostile has no coin-ask line (placement json maps hostile coin_state to refuse): see D-01
+S012-08,Profile open_questions reference "rows 24 to 28" for god conditions,PASS,STATIC,Matches CSV file lines 24-28 (beggar_rumor_god_vague .. beggar_god_neutral); CSV line 1 is the header
+S012-09,Rumor gate in assembly note: only beggar_rumor_offer gates rumors; exists; rumor lines carry no price,PASS,EXECUTED (regex scan) + STATIC read,Rumor rows 19-28 have no price or cost text. coin_amount appears only in coin-ask and thanks rows (4 asks + thanks_large); those are coin requests not rumor prices
+S012-10,Rumor rule (vague vs plain; true or false; random choice) implemented or specified,NOT RUN,STATIC,TBD (Systems Designer); untestable per rules
+S012-11,Rumor lines are free: no rumor price field in profile or placement json,PASS,STATIC,rumor_cost 'not in GDD; no price field'; user decision still open
+S012-12,assets/beggar/manifest.csv rows BEG-MDL-001 and BEG-ANM-001: files exist; status placeholder,PASS,EXECUTED (ls -laR; Model/characterMedium.fbx 167212 B; Animations/idle.fbx 608188 B),Sizes match manifest/license rows. BEG-ANM-002/003 are 'none found/needed' by design
+S012-13,license.csv records licence for the files,PASS,STATIC,CC0 recorded with source URL and SHA-256 for zip; License.txt; FBX; idle. Attribution not required
+S012-14,work/placeholders.csv rows BEG-MDL-001 and BEG-ANM-001 present and status open,PASS,EXECUTED (python csv read),both status=open; file paths match existing files
+S012-15,Assets visually correct / animation plays / model in Unreal,NOT RUN,NOT RUN - no viewer or Unreal in this task,
+S012-16,Unreal placement and string-table load,NOT RUN,NOT RUN - Unreal,Later task
+S012-17,GDD coverage: asks for coin,PASS,STATIC,4 stage-specific asks + thanks + refuse; hostile ask absent (D-01)
+S012-18,GDD coverage: rumors chosen at random,NOT RUN,STATIC,Unspecified: random choice among rumor kinds not defined in any file (TBD Systems Designer)
+S012-19,GDD coverage: rumor accuracy grows with liking,NOT RUN,STATIC,Content has vague/plain pairs; the stage-to-form rule is TBD so untestable
+S012-20,GDD coverage: standing with gods via rumors,PASS,STATIC,5 god rows; conditions PROPOSAL with cut-offs TBD
+S012-21,GDD coverage: dialogue reflects relationship,PASS,STATIC,greet/farewell at 5 stages; coin asks at 4

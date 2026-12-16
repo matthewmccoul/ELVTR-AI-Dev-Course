@@ -1,0 +1,18 @@
+[T001-s009-producer] agent=development-producer exit=0 error=False turns=15 cost_usd=0.26797550000000003 staged=True permission_denials=0
+  - `lines.csv` has 20 rows, 5 stages × 4 contexts, and no empty cells.
+  - `beggar.glb` is valid glTF 2.0 with 13 joints and a 2.0 s idle animation. QA had no official glTF validator, so it checked the structure itself.
+  - No placeholder text or placeholder register row exists for the Beggar.
+  - `front.png`, `side.png` and `idle_frames.png` show a humanoid figure. QA didn't view `threequarter.png` or `back.png`.
+- **Defect D1:** `manifest.csv` has unquoted commas in two cells. The data row has 8 fields against 6 header columns. The Asset Curator should quote those two cells. I couldn't dispatch the Curator in this box, so the file is unchanged.
+- **Not run:** Unreal import and playback, which are out of scope.
+
+Decisions for you (also listed in the packet):
+- Accept the package, or request a content revision to fix D1.
+- Approve or reject the Beggar's identity, art direction and model.
+- Settle how the Beggar learns of events, which the GDD leaves open.
+- Decide whether to schedule an Unreal import task later.
+- Name any style references you want to keep.
+
+STATUS: done
+OUTPUTS: work/T001/packets/s009-packet.md; work/T001/step_results/s009-C2.json; work/T001/briefs/s009-qa-tester.md; work/T001/qa/s009_qa_report.md; work/T001/qa/s009_results.csv; work/T001/qa/s009_checks.py
+ISSUES: D1, `manifest.csv` column-count defect (owner: Asset Curator). Unreal playback is NOT RUN (the user decides whether to schedule it). The user has not approved the identity, art direction or model.

@@ -1,0 +1,7 @@
+check_id,description,result,evidence_label,evidence_path
+C1,lines.csv parses; 20 rows; 5 stages x 4; no empty cells; fields {amount} {rumor} declared in context,pass,EXECUTED,work/T001/qa/s009_checks.py (output in s009_qa_report.md)
+C2,beggar.glb glTF 2.0; 1 skin 13 joints; idle anim 2.0 s; embedded PNG; 162192 bytes,pass,EXECUTED,work/T001/qa/s009_checks.py
+C3,manifest.csv and licence.csv parse and files exist; licence consistent (no Meshy; generated),fail,EXECUTED,work/T001/qa/s009_checks.py + csv.reader row-length check (manifest data row has 8 fields vs 6-field header)
+C4,No placeholder row or placeholder wording for Beggar (work/placeholders.csv does not exist),pass,EXECUTED,grep -rin placeholder work/T001/beggar (no matches); find work -iname placeholder* (none)
+C5,Previews show humanoid figure; idle frames differ,pass,STATIC (images viewed),work/T001/beggar/previews/front.png; side.png; idle_frames.png
+C6,Unreal import and in-engine playback,not-run,NOT RUN (no Unreal run in scope),n/a

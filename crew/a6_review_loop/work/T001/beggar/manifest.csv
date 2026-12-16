@@ -1,0 +1,2 @@
+asset_id,purpose,type,used_by,format,status
+T001-beggar-model,"Beggar Hobb Teague: townsperson 3D model with skin and looping idle animation (2.0 s); final model, pending user approval (identity and art direction not yet approved by the user)",character model (humanoid, 13-joint skin),Software Engineer (integration); World Designer (placement at the town gate),glTF 2.0 binary beggar.glb (+ beggar_texture.png, embedded),prepared

@@ -1,0 +1,20 @@
+[T001-s008-style-guide] agent=development-style-guide exit=0 error=False turns=25 cost_usd=0.31174040000000003 staged=True permission_denials=0
+l for `ls`. Verdict: accept, score 93, and no HARD rule fails.
+
+**Round-1 notes:**
+- **M1 (weathering):** partly fixed. The coat now has patches and the texture has wear blotches. The preview renderer draws no texture, so I couldn't see the blotches on the model.
+- **M4 (weathered, slightly strange):** partly fixed. The head sits forward, there is stubble, and there are patches. The figure is still a smooth mannequin, and the burn scar isn't visible at preview size.
+- **Line 19 wheedling:** fixed. It now reads "and I'd be ever so grateful".
+- **M2 and M5:** still open. I can't judge them without an Unreal lit-scene screenshot with a second asset in frame.
+- **Rules that passed in round 1:** none broke.
+
+**Placeholder register:** `work/placeholders.csv` still doesn't exist, so the model was scored as final art with no section 10 allowance.
+
+**Reads skipped:** I did not read the two s007 context briefs. The outcomes are in `narrative_notes.md` and `asset_notes.md`. I also didn't view the reference PDFs or the Mordor sheet PNGs, so the look-match to those references is not judged.
+
+STATUS: done
+OUTPUTS: work/T001/review/s008/style_report.md
+ISSUES:
+- M2 and M5 can't be scored until Software Engineer or QA supplies an Unreal screenshot of the Beggar under torch light with another asset in frame.
+- The texture change is unverified on the model, because the preview renderer draws no texture.
+- No glTF validation or Unreal import has been done. These are technical checks, not style.

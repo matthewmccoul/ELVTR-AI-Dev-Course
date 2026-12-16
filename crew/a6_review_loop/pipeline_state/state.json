@@ -1,13 +1,324 @@
 {
  "version": 1,
- "task_count": 0,
- "task": null,
+ "task_count": 1,
+ "task": {
+  "id": "T001",
+  "request": "engage Make a townsperson. it should have dialog, a model, animation, a name, a simple backstory related to the game, etc. make sure the asset curator gets [EXCEPTION] if an acceptable townsperson model cannot be found, a placeholder is not acceptable this time. instead, resort to using the 3d model generating tools pointed to in your agent instructions.",
+  "started": "2026-12-15 05:46:42 UTC",
+  "status": "completed (arrow from K to P0: a new goal starts a new task)",
+  "position": "K",
+  "step": 10,
+  "budget_usd": 12.89,
+  "proposed_budget_usd": 12.89,
+  "decisions": [
+   {
+    "time": "2026-12-15 05:46:42 UTC",
+    "after_step": 0,
+    "question": "Producer: How can I help with development?",
+    "options": [],
+    "choice": null,
+    "reply": "engage Make a townsperson. it should have dialog, a model, animation, a name, a simple backstory related to the game, etc. make sure the asset curator gets [EXCEPTION] if an acceptable townsperson model cannot be found, a placeholder is not acceptable this time. instead, resort to using the 3d model generating tools pointed to in your agent instructions."
+   },
+   {
+    "time": "2026-12-15 06:32:32 UTC",
+    "after_step": 1,
+    "question": "You approve the starting brief?",
+    "options": [
+     "Revise recommendation",
+     "Approved brief",
+     "End this task here"
+    ],
+    "choice": "Revise recommendation [engaged; NEXT sha256 924f64672416]",
+    "reply": "engage revise then edit the brief. tell asset curator that the generated model in this case is NOT a placeholder - that is core to what makes this an exception. no-premade model is acceptable as a placeholder. it either must be an acceptable 3d model, or it must be a generated 3d model that will be taken as the real model."
+   },
+   {
+    "time": "2026-12-15 06:41:55 UTC",
+    "after_step": 2,
+    "question": "You approve the starting brief?",
+    "options": [
+     "Revise recommendation",
+     "Approved brief",
+     "End this task here"
+    ],
+    "choice": "Approved brief [engaged; NEXT sha256 38e9a3f975c0]",
+    "reply": "engage approved brief, no Meshy"
+   },
+   {
+    "time": "2026-12-15 09:02:08 UTC",
+    "after_step": 4,
+    "question": "Box C1 did not finish",
+    "options": [
+     "Run this box again",
+     "Revise",
+     "End this task here"
+    ],
+    "choice": "Run this box again [engaged; NEXT sha256 05f7bd6c149b]",
+    "reply": "engage run this box again"
+   },
+   {
+    "time": "2026-12-16 00:35:11 UTC",
+    "after_step": 9,
+    "question": "You accept content?",
+    "options": [
+     "Content revision",
+     "Implementation defect",
+     "Mechanics problem or new design needed",
+     "Accepted package",
+     "Revise",
+     "End this task here"
+    ],
+    "choice": "Accepted package [engaged; NEXT sha256 c050fa5524bd]",
+    "reply": "engage accepted package"
+   }
+  ],
+  "history": [
+   {
+    "step": 1,
+    "box": "P0",
+    "label": "Producer: recommend starting task, scope and budget",
+    "outcome": "done",
+    "summary": "Recommend the Beggar as the townsperson: identity, backstory, five-stage dialogue CSV, model and idle animation. Narrative Designer and Asset Curator create; Critic, Style Guide and a bounded static QA review. The Asset Curator gets the user's [EXCEPTION]: no placeholder, generate with the 3D tools if no free model fits. All eleven agents were consulted; five are benched. Proposed budget 12.89 USD, one revision round.",
+    "outputs": [
+     "work/T001/packets/s001-packet.md",
+     "work/T001/step_results/s001-P0.json",
+     "work/T001/briefs/s001-consult-systems-designer.md",
+     "work/T001/briefs/s001-consult-world-designer.md",
+     "work/T001/briefs/s001-consult-narrative-designer.md",
+     "work/T001/briefs/s001-consult-ui-ux-designer.md",
+     "work/T001/briefs/s001-consult-software-engineer.md",
+     "work/T001/briefs/s001-consult-ai-integration-engineer.md",
+     "work/T001/briefs/s001-consult-asset-curator.md",
+     "work/T001/briefs/s001-consult-qa-tester.md",
+     "work/T001/briefs/s001-consult-critic.md",
+     "work/T001/briefs/s001-consult-style-guide.md",
+     "work/T001/briefs/s001-consult-development-systems-analyst.md"
+    ],
+    "arrow": "\"to H0\" to H0",
+    "cost_usd": 0.452
+   },
+   {
+    "step": 2,
+    "box": "P0",
+    "label": "Producer: recommend starting task, scope and budget",
+    "outcome": "done",
+    "summary": "Revised the starting brief as the user asked. The Asset Curator rule now says: the model is either an acceptable premade model or a generated model accepted as the real final Beggar; a generated model is NOT a placeholder and gets no placeholder row; no premade model is acceptable as a placeholder. Route, Beggar, roster, one revision round and 12.89 USD budget unchanged. Unanswered step-1 questions remain open.",
+    "outputs": [
+     "work/T001/packets/s002-packet.md",
+     "work/T001/step_results/s002-P0.json"
+    ],
+    "arrow": "\"to H0\" to H0",
+    "cost_usd": 0.2459
+   },
+   {
+    "step": 3,
+    "box": "P",
+    "label": "Producer: route and coordinate",
+    "outcome": "done",
+    "summary": "User approved the Beggar brief with 'no Meshy'. Routing to C1: Narrative Designer and Asset Curator build the Beggar's identity, lines, model and idle animation. Binding terms recorded: no Meshy (project 3D pipeline only), generated model is final not a placeholder, no premade placeholder, no portrait or Unreal import, one revision round, 12.89 USD budget.",
+    "outputs": [
+     "work/T001/packets/s003-packet.md",
+     "work/T001/step_results/s003-P.json"
+    ],
+    "arrow": "\"Required systems accepted\" to C1",
+    "cost_usd": 0.1819
+   },
+   {
+    "step": 4,
+    "box": "C1",
+    "label": "World, Systems, Narrative and Assets: create",
+    "outcome": "did not finish",
+    "summary": "the Producer run ended with exit code 1 (log: pipeline_state/tasks/T001/step_logs/s004-C1.txt); the Producer did not write work/T001/step_results/s004-C1.json",
+    "outputs": [],
+    "arrow": null,
+    "cost_usd": 0.2478
+   },
+   {
+    "step": 5,
+    "box": "C1",
+    "label": "World, Systems, Narrative and Assets: create",
+    "outcome": "done",
+    "summary": "Re-ran box C1 after step 4 died on a usage limit. Narrative Designer wrote the Beggar's identity (Hobb Teague, proposal), 20 five-stage lines and notes. Asset Curator generated a rigged GLB with looping idle using the project's own script (no Meshy), five previews, manifest, licence and notes; recorded as final, not a placeholder, no placeholder row. Writers' own checks passed; I only verified files exist. World and Systems Designers not needed.",
+    "outputs": [
+     "work/T001/briefs/s005-narrative-designer.md",
+     "work/T001/briefs/s005-asset-curator.md",
+     "work/T001/beggar/identity.md",
+     "work/T001/beggar/lines.csv",
+     "work/T001/beggar/narrative_notes.md",
+     "work/T001/beggar/beggar.glb",
+     "work/T001/beggar/beggar_texture.png",
+     "work/T001/beggar/make_beggar.py",
+     "work/T001/beggar/render_preview.py",
+     "work/T001/beggar/run_make.log",
+     "work/T001/beggar/run_preview.log",
+     "work/T001/beggar/previews/front.png",
+     "work/T001/beggar/previews/side.png",
+     "work/T001/beggar/previews/back.png",
+     "work/T001/beggar/previews/threequarter.png",
+     "work/T001/beggar/previews/idle_frames.png",
+     "work/T001/beggar/manifest.csv",
+     "work/T001/beggar/licence.csv",
+     "work/T001/beggar/asset_notes.md",
+     "work/T001/packets/s005-packet.md"
+    ],
+    "arrow": "\"Compatible content package\" to CR",
+    "cost_usd": 0.4526
+   },
+   {
+    "step": 6,
+    "box": "CR",
+    "label": "Critic and Style Guide Agent: check new content",
+    "outcome": "done",
+    "summary": "Critic found one MAJOR (Beggar's knowledge of who enters/leaves settles a GDD open question) and six minor issues; Style Guide accepted at 93 with optional material/model fixes. No direct conflict: Critic's MAJOR takes priority. Assessment lists prioritized changes for Narrative Designer and Asset Curator.",
+    "outputs": [
+     "work/T001/review/s006/critic_report.md",
+     "work/T001/review/s006/style_report.md",
+     "work/T001/review/s006/assessment.md"
+    ],
+    "arrow": "\"A review found problems\" to C1",
+    "cost_usd": 1.1643
+   },
+   {
+    "step": 7,
+    "box": "C1",
+    "label": "World, Systems, Narrative and Assets: create",
+    "outcome": "done",
+    "summary": "Revision round 1 after review s006. Narrative Designer removed the 'who went in and came out' knowledge claim (Critic MAJOR), fixed the hedge claim, replaced the god-named friendly rumor with a plain {rumor} line, labelled town facts as proposals, and added a revision log. Asset Curator relabelled the model 'final, pending user approval', corrected licence wording, added light weathering, rebuilt GLB and previews. Specialists' own checks passed; I only confirmed files exist and lines.csv has 20 rows (run_check.sh was not approved for me). World and Systems Designers not needed.",
+    "outputs": [
+     "work/T001/briefs/s007-narrative-designer.md",
+     "work/T001/briefs/s007-asset-curator.md",
+     "work/T001/beggar/identity.md",
+     "work/T001/beggar/lines.csv",
+     "work/T001/beggar/narrative_notes.md",
+     "work/T001/beggar/beggar.glb",
+     "work/T001/beggar/beggar_texture.png",
+     "work/T001/beggar/make_beggar.py",
+     "work/T001/beggar/previews/front.png",
+     "work/T001/beggar/previews/side.png",
+     "work/T001/beggar/previews/back.png",
+     "work/T001/beggar/previews/threequarter.png",
+     "work/T001/beggar/previews/idle_frames.png",
+     "work/T001/beggar/manifest.csv",
+     "work/T001/beggar/licence.csv",
+     "work/T001/beggar/asset_notes.md",
+     "work/T001/beggar/run_make.log",
+     "work/T001/beggar/run_preview.log"
+    ],
+    "arrow": "\"Compatible content package\" to CR",
+    "cost_usd": 0.3412
+   },
+   {
+    "step": 8,
+    "box": "CR",
+    "label": "Critic and Style Guide Agent: check new content",
+    "outcome": "done",
+    "summary": "Both reviewers passed the revised Beggar (Critic: CONSISTENT; Style Guide Agent: accept, 93). The round-1 MAJOR is fixed. Only optional MINOR items remain: two small text edits, a script header, and partial Materials scores M1/M4. M2/M5 await an Unreal lit-scene screenshot. The Good-god link carries to the runtime profile task. The reports do not conflict. Identity, art direction and how the Beggar learns of events remain open for the user.",
+    "outputs": [
+     "work/T001/review/s008/critic_report.md",
+     "work/T001/review/s008/style_report.md",
+     "work/T001/review/s008/assessment.md"
+    ],
+    "arrow": "\"Reviews pass\" to C2",
+    "cost_usd": 1.1462
+   },
+   {
+    "step": 9,
+    "box": "C2",
+    "label": "World and Software: assemble; QA: test",
+    "outcome": "done",
+    "summary": "No Unreal import was in scope, so World Designer and Software Engineer were not dispatched. QA ran one bounded check of the Beggar package. lines.csv, the GLB (13 joints, 2.0 s idle) and the placeholder check pass. Defect D1: manifest.csv has unquoted commas, giving 8 fields for 6 columns; the Asset Curator should fix it (it is outside this box's roles). Unreal playback is NOT RUN. The packet asks the user to accept or request a content revision.",
+    "outputs": [
+     "work/T001/briefs/s009-qa-tester.md",
+     "work/T001/qa/s009_qa_report.md",
+     "work/T001/qa/s009_results.csv",
+     "work/T001/qa/s009_checks.py",
+     "work/T001/packets/s009-packet.md",
+     "work/T001/step_results/s009-C2.json"
+    ],
+    "arrow": "\"Playable result and evidence\" to C3",
+    "cost_usd": 0.5177
+   },
+   {
+    "step": 10,
+    "box": "K",
+    "label": "Versioned game and content catalogue",
+    "outcome": "done",
+    "summary": "Recorded the accepted Beggar (Hobb Teague) package in the new work/catalogue.md and appended its lore to work/lore.md. No style-guide reference rows added because the user's reply named no files. Open items carried in the catalogue: manifest.csv D1, no Unreal import, standing idle only, unsettled Beggar knowledge source.",
+    "outputs": [
+     "work/catalogue.md",
+     "work/lore.md",
+     "work/T001/packets/s010-packet.md",
+     "work/T001/step_results/s010-K.json"
+    ],
+    "arrow": "\"New goal or changed boundaries\" to P0",
+    "cost_usd": 0.2539
+   }
+  ],
+  "flags": [],
+  "engaged_next": [],
+  "send_back": null,
+  "last_result": {
+   "status": "done",
+   "summary": "Recorded the accepted Beggar (Hobb Teague) package in the new work/catalogue.md and appended its lore to work/lore.md. No style-guide reference rows added because the user's reply named no files. Open items carried in the catalogue: manifest.csv D1, no Unreal import, standing idle only, unsettled Beggar knowledge source.",
+   "outputs": [
+    "work/catalogue.md",
+    "work/lore.md",
+    "work/T001/packets/s010-packet.md",
+    "work/T001/step_results/s010-K.json"
+   ],
+   "questions_for_user": [
+    "Do you want the Asset Curator to fix manifest.csv (defect D1) in a later task?",
+    "How should the Beggar learn of events (open GDD item)?",
+    "Do you want an Unreal import task later?"
+   ],
+   "failures": [],
+   "next": "New goal or changed boundaries"
+  },
+  "analysis": {
+   "last_count": 12,
+   "attempts": 2,
+   "reports": [
+    "work/T001/analysis/failure_report_02.md"
+   ]
+  },
+  "analyst_runs": 4,
+  "analyst_files": [
+   "analyst_thoughts/20261215T054813Z_T001_watch01.md",
+   "analyst_thoughts/20261215T063317Z_T001_watch02.md",
+   "analyst_thoughts/20261215T091912Z_T001_watch04.md"
+  ],
+  "auto_retries": {},
+  "review_rounds": 2,
+  "last_review": {
+   "step": "s008",
+   "round": 2,
+   "reports": {
+    "development-critic": "work/T001/review/s008/critic_report.md",
+    "development-style-guide": "work/T001/review/s008/style_report.md"
+   },
+   "assessment": "work/T001/review/s008/assessment.md",
+   "arrow": "Reviews pass",
+   "verdicts": {
+    "development-critic": "CONSISTENT",
+    "development-style-guide": "accept"
+   }
+  },
+  "loop_counts": {
+   "CR|A review found problems": 1
+  },
+  "ended": "2026-12-16 00:35:39 UTC"
+ },
  "pending": {
   "kind": "opening",
   "question": "Producer: How can I help with development?",
   "options": [],
-  "message": "Producer: How can I help with development?"
+  "message": "(Task T001 is completed (arrow from K to P0: a new goal starts a new task).)\n\nProducer: How can I help with development?\n\nFailure analyst: skipped (no new failures since the last report to you).\n\nFailure analyst report on failure-log entries #1 to #12. Summary:\n- 12 new entries in three groups: one account usage limit (#1 to #9), the Critic's review (#10 to #11), and a manifest.csv defect (#12).\n- Look first at #12. The step-9 packet asks you to accept the Beggar package or request a revision. The file is broken: the data row of manifest.csv has 8 fields under a 6-column header (my count). The workflow sends it back only through your \"content revision\" choice.\n- Nine of twelve entries are one event: the account hit its 5-hour usage limit at 06:42 UTC (reset 07:30 UTC). The program logged it only as \"exit code 1\". All 18 runs after the reset exited cleanly.\n- Money: $0.25 went on the one run that produced nothing (#3). The send-back (#11) cost about $1.49 in steps 7 and 8.\nFull report: work/T001/analysis/failure_report_02.md\n\nSystems Analyst's thoughts (a .md file): analyst_thoughts/20261215T091912Z_T001_watch04.md\nSummary:\nVersion: 1 | Task: T001 (watch 04, after step 9, question on accepting the Beggar content) | Author: development-development-systems-analyst | Status: PROPOSAL, findings only; nothing approved, no constraint changed\nInputs read: work/T001/analyst/brief_04.md (question copy, complete to the end); analyst_thoughts/20261215T054813Z_T001_watch01.md; analyst_thoughts/20261215T063317Z_T001_watch02.md; pipeline_state/tasks/T001/failures.md (entries #1 to #12); agent_design/tests/run_ledger.csv (38 T001 rows, tallied with python3 -I); pipeline_state/tasks/T001/step_logs/watch-03.txt and a Grep of step_logs for the usage-limit text; a Grep of the QA run log for a model name; work/T001/analysis/ (no failure_report_NN.md yet; brief_02 and job_02 present).\nEvidence label: EXECUTED for ledger tallies, log greps and the usage-limit text; STATIC for the packet and failure-log text; SIMULATED where marked \"inferred\" and for the option estimates.\n\n## Summary for the user (read this first)\n- Spend: 4.81 USD of the 12.89 USD approved (37%). The ledger sums to 4.805 over 38 T001 rows, matching the question. No acceptance record exists, so cost per accepted result is not available.\n- The packet's \"about 4.55 USD\" is an undercount. It leaves out the step-9 Producer run (0.268). Use 4.81. Remaining budget is about 8.08 USD, not 8.34.\n- The 12 failure-log entries are really three events: one subscription usage limit (entries #1 to #9, plus the failure analyst's own run), one reviewer quote mismatch"
  },
- "past_tasks": [],
- "next_id": "-|0|opening|"
+ "past_tasks": [
+  {
+   "id": "T001",
+   "status": "completed (arrow from K to P0: a new goal starts a new task)",
+   "ended": "2026-12-16 00:35:39 UTC"
+  }
+ ],
+ "next_id": "T001|10|opening|"
 }

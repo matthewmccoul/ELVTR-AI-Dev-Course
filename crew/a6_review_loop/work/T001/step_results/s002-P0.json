@@ -1,0 +1,14 @@
+{
+ "status": "done",
+ "summary": "Revised the starting brief as the user asked. The Asset Curator rule now says: the model is either an acceptable premade model or a generated model accepted as the real final Beggar; a generated model is NOT a placeholder and gets no placeholder row; no premade model is acceptable as a placeholder. Route, Beggar, roster, one revision round and 12.89 USD budget unchanged. Unanswered step-1 questions remain open.",
+ "outputs": ["work/T001/packets/s002-packet.md", "work/T001/step_results/s002-P0.json"],
+ "questions_for_user": [
+  "Approve the Beggar as the townsperson, or name another (Shopkeeper, Seer, Healer)?",
+  "May the Asset Curator use your Meshy account and credits (generation now counts as final)?",
+  "Confirm one revision round and the 12.89 USD budget.",
+  "Portrait or Unreal import now (default no)?"
+ ],
+ "failures": [],
+ "packet": "work/T001/packets/s002-packet.md",
+ "budget_usd": 12.89
+}

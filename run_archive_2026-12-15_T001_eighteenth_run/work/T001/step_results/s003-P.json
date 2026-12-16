@@ -1,0 +1,8 @@
+{
+ "status": "done",
+ "summary": "Brief approved by the user (content only; UI/UX and Software Engineer stay benched). Routed to C1: Narrative Designer (name, backstory, profile JSON, stage dialogue CSV, proposed style row), Asset Curator (free-licence assets first, placeholder only if none), World Designer (placement spec). One revision round, 11.75 USD cap. No dispatch in this box.",
+ "outputs": ["work/T001/packets/s003-packet.md", "work/T001/step_results/s003-P.json"],
+ "questions_for_user": [],
+ "failures": [],
+ "next": "Required systems accepted"
+}

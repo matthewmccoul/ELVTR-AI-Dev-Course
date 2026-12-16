@@ -1,0 +1,5 @@
+asset_id,purpose,type,used_by,format,status
+BEG-MDL-001,"Beggar townsperson body; PLACEHOLDER stand-in: Kenney CC0 survivor-type rigged model (not a beggar, cartoon style); as shipped flat neutral grey, about #CCCCCC (FBX material skin, no texture, measured s010; P5 pass for this file); pack PNG skins not assigned and outside P5 (see notes.md section 12)",character model (rigged humanoid),World Designer (placement); Software Engineer (integration),FBX (files/kenney_animated_characters_1/Model/characterMedium.fbx),placeholder
+BEG-ANM-001,"Beggar idle; PLACEHOLDER: idle clip (unverified: not played); Kenney CC0 idle clip for the stand-in rig",animation (idle loop),Software Engineer,FBX (files/kenney_animated_characters_1/Animations/idle.fbx),placeholder
+BEG-ANM-002,"Beggar talk animation (speaking while asking for coin or giving rumors)",animation (talk),Software Engineer,none found,needed
+BEG-ANM-003,"Beggar begging stance (hand held out, slumped)",animation (pose or loop),Software Engineer,none found,needed

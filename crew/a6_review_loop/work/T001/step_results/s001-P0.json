@@ -1,0 +1,9 @@
+{
+ "status": "done",
+ "summary": "Recommend the Beggar as the townsperson: identity, backstory, five-stage dialogue CSV, model and idle animation. Narrative Designer and Asset Curator create; Critic, Style Guide and a bounded static QA review. The Asset Curator gets the user's [EXCEPTION]: no placeholder, generate with the 3D tools if no free model fits. All eleven agents were consulted; five are benched. Proposed budget 12.89 USD, one revision round.",
+ "outputs": ["work/T001/packets/s001-packet.md", "work/T001/step_results/s001-P0.json", "work/T001/briefs/s001-consult-systems-designer.md", "work/T001/briefs/s001-consult-world-designer.md", "work/T001/briefs/s001-consult-narrative-designer.md", "work/T001/briefs/s001-consult-ui-ux-designer.md", "work/T001/briefs/s001-consult-software-engineer.md", "work/T001/briefs/s001-consult-ai-integration-engineer.md", "work/T001/briefs/s001-consult-asset-curator.md", "work/T001/briefs/s001-consult-qa-tester.md", "work/T001/briefs/s001-consult-critic.md", "work/T001/briefs/s001-consult-style-guide.md", "work/T001/briefs/s001-consult-development-systems-analyst.md"],
+ "questions_for_user": ["Is the Beggar the townsperson you want, or another (Shopkeeper, Seer, Healer)?", "May the Asset Curator use your Meshy account and credits if no free model is acceptable?", "Confirm one revision round and the 12.89 USD budget.", "Do you want a portrait or an Unreal import now (default no)?"],
+ "failures": [],
+ "packet": "work/T001/packets/s001-packet.md",
+ "budget_usd": 12.89
+}

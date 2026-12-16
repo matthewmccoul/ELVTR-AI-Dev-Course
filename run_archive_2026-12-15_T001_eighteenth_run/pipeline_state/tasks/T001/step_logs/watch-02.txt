@@ -1,0 +1,12 @@
+[T001-watch02-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=10 cost_usd=0.030108650000000004 staged=True permission_denials=0
+ rows are per-task and cache-inclusive is a question for the user.
+- **Producer cost:** the Producer's input fell 46% (590k to 316k), but its cost only fell 6%. The packet's 0.21 USD per Producer run is below the measured 0.26 to 0.27. The ledger does not split cache reads from writes, so the cause is not measured.
+- **100k pricing tier:** a WebSearch (medium confidence, aggregators only) says the whole request is billed at about five times the rate above 100k input. The cost tool's treatment of this is not checked, and the Producer's per-turn prompt sizes are unknown.
+- **Budget basis:** the cap is still in USD only, with no GDD token row named.
+
+ISSUES:
+- Producer: report the cache read/write split and per-request prompt sizes; state how estimate_cost.py applies the 100k tier; use the measured Producer average or justify 0.21; show the rows behind 5.87 USD; name the GDD token row for each task.
+- User: decide the budget basis (USD, tokens or both) and whether the GDD token rows are per-task and cache-inclusive; approve or change the 11.75 USD cap and the one-round bound; decide whether the GDD import stays in every run.
+- Producer or program owner: verify Haiku 5.5 pricing on Anthropic's pricing page, since the search gave no direct copy.
+- Not available: user billing and actual spend data (the user supplies this), and cost per accepted result (no acceptance record yet).
+- Not run: no program was missing. estimate_cost.py was not re-run, so its tier treatment is unverified.

@@ -1,0 +1,27 @@
+{
+ "status": "done",
+ "summary": "Revision round 2 after the s007 review. Narrative Designer reworded item-rumor lines (no 'stashed'), dropped the toll location, added god-line conditions, fixed stale notes. Asset Curator extracted candidate skins and reconciled colour records; P5 stays partial (no render possible), both placeholder rows open. World Designer aligned the placement spec and JSON with the toll wording. Systems Designer not needed (rumor rule stays a PROPOSAL). About 0.07 USD for three runs. Files confirmed with ls. Next: Critic and Style Guide check.",
+ "outputs": [
+  "work/T001/briefs/s008-development-narrative-designer.md",
+  "work/T001/briefs/s008-development-asset-curator.md",
+  "work/T001/briefs/s008-development-world-designer.md",
+  "work/T001/content/beggar/identity.md",
+  "work/T001/content/beggar/beggar_profile.json",
+  "work/T001/content/beggar/beggar_strings.csv",
+  "work/T001/content/beggar/notes.md",
+  "work/T001/content/beggar/rumor_rule_proposal.md",
+  "work/T001/assets/beggar/notes.md",
+  "work/T001/assets/beggar/manifest.csv",
+  "work/T001/assets/beggar/files/kenney_animated_characters_1/skins_extracted/",
+  "work/T001/world/beggar_placement.md",
+  "work/T001/world/beggar_placement.json"
+ ],
+ "questions_for_user": [
+  "Approve or change the known-set item-rumor rule (rumor_rule_proposal.md)?",
+  "May rumors ever be priced? (Kept out of the text.)",
+  "Does the Hob Tallow backstory become lore?",
+  "Accept a recolour or replacement for the stand-in skin (P5), or keep the placeholder open? Kenney Animated Characters 3 is a name-your-price download: is a $0 download acceptable?",
+  "Note: this was a second revision round; the approved bound was one round."
+ ],
+ "failures": []
+}

@@ -1,0 +1,15 @@
+[T001-watch02-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=9 cost_usd=0.02691214 staged=True permission_denials=0
+- **Producer cost:** the step-2 run cost 0.246 USD over 9 turns, against 0.393 USD over 31 turns for step 1. The packet's 0.21 USD per-run plan is low; the two-run average is 0.32.
+- **Token allowances:** every run is still far over the GDD per-run allowances. Consultations use 52k–60k input tokens against 12k–15k. The Producer runs use 230k–560k against 15k. My own watch 01 run used 308k input over 11 turns. The fix is in my role: a watch run should read only the ledger, failure log and question.
+- **Haiku pricing:** secondary sources say Haiku 5.5 is $0.10/$0.50 per million tokens for prompts up to 100k and $0.50/$2.50 above that. I could not confirm this on the official pricing page, so it stays unverified. The planned Haiku runs are all under 100k, so the risk is small.
+
+**Decisions for the user (routed by the Producer):** re-basing the GDD token allowances, and whether to replace the GDD import in CLAUDE.md. Both change constraints, so only the user can decide them.
+
+STATUS: done
+OUTPUTS: analyst_thoughts/20261215T063317Z_T001_watch02.md
+ISSUES:
+- Producer / program owner: the verbatim question in brief_02 is cut at "| Sy" (recurring from watch 01).
+- Producer: verify the Haiku price tier on the official pricing page and record the date and figures.
+- Producer: update the Producer planning figure to about 0.32 per run and route the turn-cap proposal.
+- User: decide the Token Budget re-basing and the CLAUDE.md GDD import (both change constraints).
+- Missing program: none.

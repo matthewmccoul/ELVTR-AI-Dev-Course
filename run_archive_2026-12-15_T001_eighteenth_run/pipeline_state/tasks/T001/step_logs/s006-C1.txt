@@ -1,0 +1,17 @@
+[T001-s006-producer] agent=development-producer exit=0 error=False turns=21 cost_usd=0.33000270000000004 staged=True permission_denials=0
+h placeholder rows (`BEG-MDL-001`, `BEG-ANM-001`) stay open.
+- **World Designer:**
+  - The placement spec no longer says he sells rumors.
+  - The mine gate is now a generic name for a walkway, with no toll placed there.
+
+**Cost:** the four dispatches cost about 0.08 USD in total.
+
+STATUS: done
+OUTPUTS: work/T001/step_results/s006-C1.json, work/T001/briefs/s006-development-narrative-designer.md, work/T001/briefs/s006-development-systems-designer.md, work/T001/briefs/s006-development-asset-curator.md, work/T001/briefs/s006-development-world-designer.md, work/T001/content/beggar/identity.md, work/T001/content/beggar/beggar_profile.json, work/T001/content/beggar/beggar_strings.csv, work/T001/content/beggar/notes.md, work/T001/content/beggar/beggar_style_row_proposal.md, work/T001/content/beggar/rumor_rule_proposal.md, work/T001/assets/beggar/manifest.csv, work/T001/assets/beggar/notes.md, work/T001/world/beggar_placement.md, work/T001/world/beggar_placement.json
+ISSUES (all for the user):
+- May the Beggar charge coin for rumors? The text keeps them free for now.
+- Approve the item-rumor rule?
+- The gods' gender and number are still TBD. The text is pronoun-neutral except the Evil god's "his", which comes from the GDD.
+- The stand-in skin is unconfirmed. Keep the placeholders open, approve a real asset, or keep them?
+- No free talk or begging-stance animations were found. The stand-in has only the idle clip.
+- The backstory and name are still PROPOSAL until the user approves them.

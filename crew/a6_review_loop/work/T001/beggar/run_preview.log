@@ -1,0 +1,11 @@
+Run log (stdout copied verbatim from the run, EXECUTED). Revision 1 (task T001, step s007).
+command: orchestration/run_check.sh python3 work/T001/beggar/render_preview.py work/T001/beggar/beggar.glb work/T001/beggar/previews
+OK front.png (bind pose, t=0)
+OK side.png (bind pose, t=0)
+OK back.png (bind pose, t=0)
+OK threequarter.png (bind pose, t=0)
+OK idle_frames.png (t = 0.0, 0.5, 1.0, 1.5 s, three-quarter)
+model: 10 primitives, 13 joints, 13 skin joints
+animation: idle, 3 channels, sampler times 0.0..2.0 s
+max vertex displacement t=0 -> t=0.5: 0.0167 m; t=0 -> t=1.0: 0.0054 m; t=0 -> t=2.0 (loop): 0.000000 m
+EXIT=0

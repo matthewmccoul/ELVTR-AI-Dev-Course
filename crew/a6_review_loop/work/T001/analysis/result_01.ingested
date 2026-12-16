@@ -1,0 +1,1 @@
+{"att": 1, "ok": false, "last_count": 0, "report": null, "note": "Failure analyst: it was due (new failures #1 to #5) but did not finish: ended with exit code 1 (log: pipeline_state/tasks/T001/step_logs/analysis-01.txt). The failures are in pipeline_state/tasks/T001/failures.md."}

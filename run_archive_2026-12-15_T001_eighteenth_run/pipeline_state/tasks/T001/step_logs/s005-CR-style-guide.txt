@@ -1,0 +1,19 @@
+[T001-s005-style-guide] agent=development-style-guide exit=0 error=False turns=20 cost_usd=0.43405289999999996 staged=True permission_denials=0
+k and were dropped.
+- **Placeholders:** Both open rows, BEG-MDL-001 (model) and BEG-ANM-001 (idle), got the section 10 allowance (M1, M2, M4, M5 and A1 waived). The report lists what a real asset needs. I did not open the FBX files, as the brief said, and viewed only the pack's 2D preview image.
+- **Dialogue:**
+  - The 27 lines pass on tone, blanks and information rules.
+  - No line states a relationship stage or score.
+  - All lines stay within the length limits.
+- **N3 partial (backstory):** Three sentences in the backstory (`identity.md` line 11) run 24 to 28 words, over the roughly 20-word limit.
+- **I4 partial (item rumors):** The item rumors could point at loot the player has not found. That depends on which items the game feeds in, and the authors already raised it.
+- **P5 partial (model palette):** The pack preview shows a saturated red skin and cyan-blue shoes. I don't know which skin the model file actually uses.
+
+ISSUES:
+1. The I4 rumor question needs a decision from the Systems Designer or Producer.
+2. The Asset Curator needs to confirm which skin texture `characterMedium.fbx` uses.
+3. The style guide doesn't say whether the palette rules apply to a model's textures. The user could add a one-line note to section 1; I did not edit the guide.
+4. Section 8 doesn't allow the proposed Beggar reference row yet. A row needs a score of 90 or more with an accept verdict, or the user adding it as a seed.
+
+STATUS: needs-revision
+OUTPUTS: work/T001/review/s005/style_report.md

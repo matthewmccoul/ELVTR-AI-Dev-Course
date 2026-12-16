@@ -1,0 +1,20 @@
+[T001-s011-critic] agent=development-critic exit=0 error=False turns=24 cost_usd=0.5010936 staged=True permission_denials=3
+*Row 24 without a condition:** fixed. It now carries a PROPOSAL condition and names no Good-god standing.
+- **Stale "line 103" and line 107 records:** partly fixed. The "line 103" claim is gone from both files and the line 107 list is corrected. Other records are now stale (finding 2).
+
+**The five MINOR findings**
+1. The coin-ask line still says "before the crew makes you pay on the way in". It doesn't name a place, so it isn't a contradiction.
+2. `beggar_placement.md:108`, `content/beggar/notes.md:61` and `rumor_rule_proposal.md:30` describe finished work as still open.
+3. `beggar_placement.md:72` attributes "information rule I4" to the GDD, which has no such rule.
+4. The asset notes and manifest claim a P5 (palette) pass without a render. The s009 assessment said not to.
+5. `rumor_rule_proposal.md:6` says "items the party has seen", but the demo has one active adventurer.
+
+The user still has four open decisions: priced rumors, the rumor rule and its Seer boundary, the backstory as lore, and the gods' gender.
+
+STATUS: done
+OUTPUTS: work/T001/review/s011/critic_report.md
+ISSUES:
+- Quotes were copied by hand and `verify_quotes.py` was not run, so run it on the report.
+- Five MINOR items are listed for the Producer to route.
+- The four user decisions above remain open.
+- I did not open `beggar_profile.json`, `beggar_placement.json`, the four s010 role briefs or the skin PNGs. The brief didn't name the JSON files, and I took the role briefs' content from the files they produced.

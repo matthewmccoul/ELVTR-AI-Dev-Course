@@ -1,0 +1,17 @@
+[T001-s009-style-guide] agent=development-style-guide exit=0 error=False turns=22 cost_usd=0.40275320000000003 staged=True permission_denials=0
+gone. The rule that fills `{item_name}` from items the player has seen is still an unapproved proposal, so the guarantee in play depends on the user approving it.
+- **P5 (stand-in model colours):** Still open, so P5 stays partial. The FBX names no texture, so I can't confirm which skin the stand-in model uses, and no render exists. I viewed all four pack skins this round. Each one has colours outside the palette (saturated red, salmon, cyan or orange), so none is confirmed to be within it.
+- **Stale notes:** Partly fixed. These are still out of date:
+  - `beggar_placement.md` line 107 still says the item-rumor lines and god-line conditions are unchanged.
+  - `rumor_rule_proposal.md` line 30 refers to a note that has since been replaced.
+  - `assets/beggar/notes.md` lines 71 and 75 say the zombie skins weren't viewed.
+
+The Asset Curator needs to settle which skin the model uses, by a render, a recolour or a replacement. The user needs to decide on the known-set rumor rule.
+
+STATUS: needs-revision
+OUTPUTS: work/T001/review/s009/style_report.md
+ISSUES:
+1. P5: the model's skin is unconfirmed and there is no render (Asset Curator).
+2. I4: the known-set rumor rule awaits the user's approval, then the Software Engineer builds it.
+3. Stale records in the three files listed above (World Designer, Systems Designer and Asset Curator).
+4. The guide doesn't say whether P1 and P5 apply to model textures. I suggest the user add a one-line scope note to section 1. I haven't edited the guide.

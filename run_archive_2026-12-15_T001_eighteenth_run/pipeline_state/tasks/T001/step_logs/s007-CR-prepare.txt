@@ -1,0 +1,12 @@
+[T001-s007-producer-prepare] agent=development-producer exit=0 error=False turns=16 cost_usd=0.19411040000000002 staged=True permission_denials=0
+STATUS: done
+
+OUTPUTS:
+- work/T001/briefs/s007-critic.md
+- work/T001/briefs/s007-style-guide.md
+- work/T001/review/s007/request.json
+- work/T001/step_results/s007-CR-prepare.json
+
+I confirmed with `ls` that all four files exist.
+
+ISSUES: none. Nothing was run. This step only wrote briefs, and the reviewers run in part 2. The user decisions listed in the s005 assessment are still open: whether the Beggar may charge for rumors, the gods' gender and number, the style-guide note on model textures, and the section 8 style row.

@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "summary": "No Unreal import was in scope, so World Designer and Software Engineer were not dispatched. QA ran one bounded check of the Beggar package. lines.csv, the GLB (13 joints, 2.0 s idle) and the placeholder check pass. Defect D1: manifest.csv has unquoted commas, giving 8 fields for 6 columns; the Asset Curator should fix it (it is outside this box's roles). Unreal playback is NOT RUN. The packet asks the user to accept or request a content revision.",
+ "outputs": [
+  "work/T001/briefs/s009-qa-tester.md",
+  "work/T001/qa/s009_qa_report.md",
+  "work/T001/qa/s009_results.csv",
+  "work/T001/qa/s009_checks.py",
+  "work/T001/packets/s009-packet.md",
+  "work/T001/step_results/s009-C2.json"
+ ],
+ "questions_for_user": [
+  "Accept the package, or request a content revision to fix manifest.csv (D1) and optional polish?",
+  "Do you approve the Beggar's identity, art direction and model?",
+  "How should the Beggar learn of events (open GDD item)?",
+  "Do you want an Unreal import task later?"
+ ],
+ "failures": [
+  {"summary": "manifest.csv from the Asset Curator has unquoted commas, so the data row has 8 fields against a 6-column header.", "evidence": ["work/T001/qa/s009_qa_report.md", "work/T001/beggar/manifest.csv"]}
+ ],
+ "packet": "work/T001/packets/s009-packet.md"
+}

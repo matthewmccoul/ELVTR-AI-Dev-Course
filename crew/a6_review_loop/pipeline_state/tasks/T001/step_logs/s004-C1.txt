@@ -1,0 +1,2 @@
+[T001-s004-producer] agent=development-producer exit=1 error=True turns=16 cost_usd=0.24782569999999998 staged=True permission_denials=0
+You've hit your 5-hour limit · resets 2:30am (America/New_York) · out of usage credits

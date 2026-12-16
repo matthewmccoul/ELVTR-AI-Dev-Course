@@ -1,0 +1,14 @@
+[T001-s008-producer] agent=development-producer exit=0 error=False turns=19 cost_usd=0.2910482 staged=True permission_denials=0
+t open the strings file, so some of its listed issues are already fixed.
+
+STATUS: done
+OUTPUTS: work/T001/step_results/s008-C1.json, work/T001/briefs/s008-development-narrative-designer.md, work/T001/briefs/s008-development-asset-curator.md, work/T001/briefs/s008-development-world-designer.md, and the revised files under work/T001/content/beggar/, work/T001/assets/beggar/ and work/T001/world/ (full list in the result JSON).
+ISSUES:
+- **Revision bound (user):** this was a second revision round, and the approved bound was one round.
+- **Item-rumor rule (user):** approve or change the known-set rule in `rumor_rule_proposal.md`.
+- **Priced rumors (user):** whether rumors may ever be priced is still unresolved. It is kept out of the text.
+- **Backstory (user):** whether the Hob Tallow backstory becomes lore.
+- **Stand-in skin, P5 (user):** whether to accept a recolour or a replacement for the stand-in skin, or keep the placeholder open. Rendering the model needs `node` for the Asset Curator.
+- **Kenney Animated Characters 3 (user):** it is a name-your-price download. Is a $0 download acceptable?
+- **Residual wording (Narrative Designer):** `beggar_strings.csv` rows 3 and 7 still say "the crew makes you pay on the way in". This is consistent with the GDD's extortion wording and is likely fine, but the Critic may re-check it.
+- **Tolls and god-line stage rule (Systems Designer):** where the crew collects tolls outside the descent, and the stage rule for the god lines, are still TBD.

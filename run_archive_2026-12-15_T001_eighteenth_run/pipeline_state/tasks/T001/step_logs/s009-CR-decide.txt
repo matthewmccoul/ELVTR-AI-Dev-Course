@@ -1,0 +1,12 @@
+[T001-s009-producer-decide] agent=development-producer exit=0 error=False turns=7 cost_usd=0.1736364 staged=True permission_denials=0
+STATUS: done
+OUTPUTS: work/T001/review/s009/assessment.md, work/T001/step_results/s009-CR-decide.json (both confirmed with ls)
+ISSUES:
+- The Style Guide's P5 failure is open. The Asset Curator must render, recolour or replace the stand-in model, because its skin is still unconfirmed.
+- The Critic's three MINOR items go to the content team. They are the crew's location wording, the missing condition on row 24, and the stale records.
+- These decisions are still waiting for the user:
+  - whether the Beggar may charge for rumors
+  - whether to approve the known-set rumor rule
+  - whether the backstory becomes lore
+  - the gods' gender
+  - whether to add a P1/P5 scope note for model textures to the style guide

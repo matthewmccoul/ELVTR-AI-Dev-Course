@@ -1,0 +1,27 @@
+{
+ "status": "done",
+ "summary": "Round 3 content fixes, four dispatches (about 0.09 USD). Asset Curator: stand-in FBX parsed, effective flat colour neutral grey as shipped (P5 pass only for the file as shipped; no render, NOT RUN), notes fixed, license.csv comma fixed, both placeholder rows still open. Narrative: crew no longer placed at the mine mouth, row 24 got a PROPOSAL condition, stale note fixed (v0.4). World: stale lines 106-107 updated (v0.4). Systems: stale line 103 claim removed. User decisions untouched.",
+ "outputs": [
+  "work/T001/assets/beggar/notes.md",
+  "work/T001/assets/beggar/manifest.csv",
+  "work/T001/assets/beggar/license.csv",
+  "work/T001/content/beggar/identity.md",
+  "work/T001/content/beggar/beggar_strings.csv",
+  "work/T001/content/beggar/notes.md",
+  "work/T001/content/beggar/rumor_rule_proposal.md",
+  "work/T001/world/beggar_placement.md",
+  "work/T001/briefs/s010-development-asset-curator.md",
+  "work/T001/briefs/s010-development-narrative-designer.md",
+  "work/T001/briefs/s010-development-world-designer.md",
+  "work/T001/briefs/s010-development-systems-designer.md"
+ ],
+ "questions_for_user": [
+  "Priced rumors: may the Beggar charge for rumors (kept out of the text)?",
+  "Approve or change the known-set rumor rule and Seer boundary (rumor_rule_proposal.md)?",
+  "Is the Beggar backstory (Hob Tallow, brother Dell) to become lore?",
+  "Gods' gender and number (TBD).",
+  "Add a one-line scope note on P1/P5 for model textures to the style guide?",
+  "Placeholders BEG-MDL-001 and BEG-ANM-001 are open: approve a real asset, keep, or leave open?"
+ ],
+ "failures": []
+}

@@ -1,0 +1,29 @@
+[T001-s012-producer] agent=development-producer exit=0 error=False turns=17 cost_usd=0.2978778 staged=True permission_denials=0
+and string-table load were not run.
+- **Placeholders:** `BEG-MDL-001` and `BEG-ANM-001` are still open. The packet asks you whether to approve a real asset, keep them or leave them open.
+- **Cost:** about 0.28 USD for these two runs (World Designer 0.02, QA 0.26).
+
+STATUS: done
+
+OUTPUTS:
+- work/T001/briefs/s012-development-world-designer.md
+- work/T001/briefs/s012-development-qa-tester.md
+- work/T001/world/beggar_placement.md
+- work/T001/world/beggar_placement.json
+- work/T001/world/assembly_note.md
+- work/T001/qa/s012_results.csv
+- work/T001/qa/s012_report.md
+- work/T001/packets/s012-packet.md
+- work/T001/step_results/s012-C2.json
+
+ISSUES:
+- **User:**
+  - Placeholders `BEG-MDL-001` and `BEG-ANM-001`: approve a real asset, keep, or leave open?
+  - May any rumor cost coin?
+  - Approve, change or defer the known-set rumor rule and the Seer boundary?
+  - Approve the Hob/Dell backstory and the gods' gender and number?
+  - Do style rules P1, P5 and M3 apply to model textures?
+- **Narrative Designer and Systems Designer:** their housekeeping lines are still stale. These are `notes.md:61`, `rumor_rule_proposal.md:6` ("party") and the strings row 7 record. They can't be dispatched in this box.
+- **Systems Designer:** the rumor random-choice and accuracy rules, and what a hostile Beggar does.
+- **Asset Curator:** asset IDs for the five animation states, and a render so style rules P1 and M3 can be judged.
+- **Software Engineer, later task:** Unreal assembly and visual checks, not run.

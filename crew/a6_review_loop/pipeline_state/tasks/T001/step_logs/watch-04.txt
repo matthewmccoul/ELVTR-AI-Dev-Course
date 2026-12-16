@@ -1,0 +1,20 @@
+[T001-watch04-systems-analyst] agent=development-development-systems-analyst exit=0 error=False turns=15 cost_usd=0.0261473 staged=True permission_denials=0
+ I give cost estimates only. A Curator-only fix of D1 is about 0.03–0.08 USD. With a Producer routing run and a QA recheck, the total is about 0.3–0.6 USD. The choice is the user's.
+
+**Items for the user (through the Producer)**
+1. Should the subscription usage window be a planning constraint, and how should the crew wait for it? This changes a constraint.
+2. Should the Token Budget be re-based to measured USD? This changes a constraint.
+
+No WebSearch was run this run, so the Haiku pricing research from watch 02 remains unverified against the official page.
+
+STATUS: done
+OUTPUTS: analyst_thoughts/20261215T091912Z_T001_watch04.md
+ISSUES:
+- User: whether the subscription usage window is a constraint and how the crew waits for it (finding 1; constraint change).
+- User: whether to re-base the Token Budget to measured USD or keep tokens (finding 8; constraint change).
+- Producer / program owner: record one account-limit event once, not per run (finding 1).
+- Producer: correct the packet budget figure to 4.81 USD; update the planning figure to about 0.24 per Producer run (finding 2).
+- Producer: explain or drop the second style-guide run (finding 3).
+- Producer / program owner: add a CSV field-count check and a quote grep before reports; add model and cache columns to the ledger (findings 4, 6, 7).
+- Asset Curator: fix D1 in manifest.csv if the user chooses a content revision.
+- Missing programs: none for the tallies (Python 3.13 present). The official pricing page was not checked.

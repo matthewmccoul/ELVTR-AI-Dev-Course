@@ -1,0 +1,4 @@
+# Consultation (read-only), task T001
+Task: the user asked for one townsperson: name, simple backstory tied to the game, dialogue, a 3D model and an idle animation. [EXCEPTION] from the user: if an acceptable townsperson model cannot be found, a placeholder is NOT acceptable; instead use the 3D model generating tools named in your instructions.
+PROPOSAL (not approved): the Beggar (ragged, worn, dark pulp, dwarven-mine town palette). You would search free CC0/CC-BY humanoid rigged models first; if none is acceptable, generate one with the 3D character pipeline, with a looping idle animation, preview renders, source and licence CSV.
+Your role here: Asset Curator. Do you disagree, and which tools/accounts (e.g. Meshy credits) would you need from the user? Reply in under 100 words. End with CONSULT-REPLY: AGREE or DISAGREE.

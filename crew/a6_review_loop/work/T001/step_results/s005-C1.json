@@ -1,0 +1,33 @@
+{
+ "status": "done",
+ "summary": "Re-ran box C1 after step 4 died on a usage limit. Narrative Designer wrote the Beggar's identity (Hobb Teague, proposal), 20 five-stage lines and notes. Asset Curator generated a rigged GLB with looping idle using the project's own script (no Meshy), five previews, manifest, licence and notes; recorded as final, not a placeholder, no placeholder row. Writers' own checks passed; I only verified files exist. World and Systems Designers not needed.",
+ "outputs": [
+  "work/T001/briefs/s005-narrative-designer.md",
+  "work/T001/briefs/s005-asset-curator.md",
+  "work/T001/beggar/identity.md",
+  "work/T001/beggar/lines.csv",
+  "work/T001/beggar/narrative_notes.md",
+  "work/T001/beggar/beggar.glb",
+  "work/T001/beggar/beggar_texture.png",
+  "work/T001/beggar/make_beggar.py",
+  "work/T001/beggar/render_preview.py",
+  "work/T001/beggar/run_make.log",
+  "work/T001/beggar/run_preview.log",
+  "work/T001/beggar/previews/front.png",
+  "work/T001/beggar/previews/side.png",
+  "work/T001/beggar/previews/back.png",
+  "work/T001/beggar/previews/threequarter.png",
+  "work/T001/beggar/previews/idle_frames.png",
+  "work/T001/beggar/manifest.csv",
+  "work/T001/beggar/licence.csv",
+  "work/T001/beggar/asset_notes.md",
+  "work/T001/packets/s005-packet.md"
+ ],
+ "questions_for_user": [
+  "Approve or change the Beggar's name (Hobb Teague) and backstory?",
+  "Is the primitive mannequin look acceptable as the final Beggar model?",
+  "Is an idle loop enough, or should more animation (seated, crutch walk) be added?",
+  "Friendly stage uses the god-opinion rumour line instead of a plain rumour: keep or add one?"
+ ],
+ "failures": []
+}

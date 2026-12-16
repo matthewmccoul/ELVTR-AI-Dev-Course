@@ -1,0 +1,14 @@
+{
+  "reviews": [
+    {
+      "role": "development-critic",
+      "brief": "work/T001/briefs/s005-critic.md",
+      "output": "work/T001/review/s005/critic_report.md"
+    },
+    {
+      "role": "development-style-guide",
+      "brief": "work/T001/briefs/s005-style-guide.md",
+      "output": "work/T001/review/s005/style_report.md"
+    }
+  ]
+}

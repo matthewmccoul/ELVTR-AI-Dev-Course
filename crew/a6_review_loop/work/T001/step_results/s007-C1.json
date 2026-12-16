@@ -1,0 +1,30 @@
+{
+ "status": "done",
+ "summary": "Revision round 1 after review s006. Narrative Designer removed the 'who went in and came out' knowledge claim (Critic MAJOR), fixed the hedge claim, replaced the god-named friendly rumor with a plain {rumor} line, labelled town facts as proposals, and added a revision log. Asset Curator relabelled the model 'final, pending user approval', corrected licence wording, added light weathering, rebuilt GLB and previews. Specialists' own checks passed; I only confirmed files exist and lines.csv has 20 rows (run_check.sh was not approved for me). World and Systems Designers not needed.",
+ "outputs": [
+  "work/T001/briefs/s007-narrative-designer.md",
+  "work/T001/briefs/s007-asset-curator.md",
+  "work/T001/beggar/identity.md",
+  "work/T001/beggar/lines.csv",
+  "work/T001/beggar/narrative_notes.md",
+  "work/T001/beggar/beggar.glb",
+  "work/T001/beggar/beggar_texture.png",
+  "work/T001/beggar/make_beggar.py",
+  "work/T001/beggar/previews/front.png",
+  "work/T001/beggar/previews/side.png",
+  "work/T001/beggar/previews/back.png",
+  "work/T001/beggar/previews/threequarter.png",
+  "work/T001/beggar/previews/idle_frames.png",
+  "work/T001/beggar/manifest.csv",
+  "work/T001/beggar/licence.csv",
+  "work/T001/beggar/asset_notes.md",
+  "work/T001/beggar/run_make.log",
+  "work/T001/beggar/run_preview.log"
+ ],
+ "questions_for_user": [
+  "How does the Beggar learn of events? This is an open GDD item (NC-F3) and only you can settle it.",
+  "Approve the name Hobb Teague, his backstory and the model's art direction (all still PROPOSAL)?",
+  "Should the removed god-named friendly rumor return as a 21st row?"
+ ],
+ "failures": []
+}

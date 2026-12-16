@@ -1,0 +1,21 @@
+[T001-s006-style-guide] agent=development-style-guide exit=0 error=False turns=24 cost_usd=0.3346863 staged=True permission_denials=0
+ rule fails. I judged style only, not lore or GDD facts.
+
+**Scores by category** (Typography and UI were dropped as not applicable):
+
+| Category | Result |
+|---|---|
+| Palette | All checked rules pass. |
+| Materials | M1 and M4 are partial. M2 and M5 could not be checked. |
+| Animation | A1 passes. |
+| Narrative | N1 to N6 all pass. |
+| Information | I1 to I4 and I6 pass. |
+
+- **Materials:** The model looks like a smooth mannequin. It has no stoop, scar, patches or face, and the texture is plain grey grain.
+- **Optional fixes:** The report lists them: add weathering and the identity.md details, vary the texture, and add a little wheedling to one line in the Beggar's voice.
+
+**ISSUES:**
+- **References not viewed:** I did not view the reference PDFs (`eq1_gallery.pdf`, `typography_refs.pdf`, `ui_refs.pdf`) or the two Mordor sheet PNGs. That was a cost-rule choice. The look-match to the EQ1 paintings and Mordor sprites is therefore not judged. I compared only against `materials_description.md`.
+- **Rules not checked:** M2 needs an Unreal lit-scene screenshot. M5 needs a second asset in the same shot. The previews use a flat viewer with no texture drawn.
+- **Files not opened:** I did not open the GLB itself, only the previews. I also skipped `licence.csv`, the logs, `s005-packet.md` and the two s005 briefs, since they hold no style content.
+- **No placeholder allowance:** `work/placeholders.csv` does not exist, and the model is not a placeholder, so I scored it against all rules.

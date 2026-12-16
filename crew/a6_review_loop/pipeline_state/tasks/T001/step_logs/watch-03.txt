@@ -1,0 +1,2 @@
+[T001-watch03-systems-analyst] agent=development-development-systems-analyst exit=1 error=True turns=1 cost_usd=0 staged=True permission_denials=0
+You've hit your 5-hour limit · resets 2:30am (America/New_York) · out of usage credits

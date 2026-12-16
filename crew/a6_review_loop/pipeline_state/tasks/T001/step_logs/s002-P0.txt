@@ -1,0 +1,22 @@
+[T001-s002-producer] agent=development-producer exit=0 error=False turns=9 cost_usd=0.2458801 staged=True permission_denials=0
+ised the starting brief as you asked. Both output files exist (confirmed with `ls`).
+
+The Asset Curator's model rule now has two allowed outcomes:
+- **Acceptable premade model:** it is used only if it is good enough to be the final Beggar model.
+- **Generated model:** it is accepted as the real, final Beggar model.
+
+A generated model is not a placeholder. It gets no row in `work/placeholders.csv` and is not labelled a stand-in. No premade model may be used as a placeholder. This overrides the Curator's own rule that generated models are placeholders.
+
+The Beggar, the route, the roster, one revision round and the 12.89 USD budget are unchanged. The budget figures are carried over from step 1, and I did not re-run `estimate_cost.py`.
+
+The packet adds one new decision, asking you to confirm the revised model rule. The four questions from step 1 are still open, since your reply didn't answer them:
+- Is the Beggar the townsperson you want?
+- May the Asset Curator use your Meshy account and credits? This matters more now that generation counts as final.
+- Do you confirm one revision round and the 12.89 USD budget?
+- Do you want a portrait or an Unreal import now? The default is no.
+
+STATUS: done
+OUTPUTS: work/T001/packets/s002-packet.md, work/T001/step_results/s002-P0.json
+ISSUES:
+- You still need to answer the four open questions listed above.
+- If the Asset Curator opens a placeholder row anyway, I will report it for your decision. I won't mark anything `kept` without your words.

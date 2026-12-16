@@ -1,0 +1,125 @@
+{
+  "version": "0.5",
+  "status": "PROPOSAL",
+  "task_id": "T001-s012-world",
+  "revision_of": "T001-s008-world (brief s012: housekeeping from s011 assessment, carry-forward item 1)",
+  "author_role": "development-world-designer",
+  "evidence": "STATIC",
+  "inputs_read": [
+    "work/T001/content/beggar/identity.md (v0.4)",
+    "work/T001/content/beggar/beggar_strings.csv",
+    "work/T001/world/beggar_placement.md (v0.5)",
+    "work/T001/review/s011/assessment.md",
+    "work/T001/review/s007/critic_report.md",
+    "work/T001/review/s007/style_report.md",
+    "work/T001/review/s007/assessment.md",
+    "pipeline_state/tasks/T001/failures_recent.md"
+  ],
+  "npc_id": "npc_beggar",
+  "display_name": "Hob Tallow (PROPOSAL, narrative identity; awaiting user approval)",
+  "gdd_role": "AI NPC, loosely Good; asks for coin; can be asked for rumors",
+  "town_layout_status": "PROPOSAL (GDD does not fix the town layout)",
+  "placement": {
+    "spot_id": "town_spot_beggar_mine_gate",
+    "zone": "town_mine_gate_path (PROPOSAL; generic name for the walkway to the mine mouth; no toll gate placed)",
+    "position_note": "against the wall on the town side of the walkway; not on the path",
+    "facing": "faces_mine_gate_path",
+    "back_to": "wall",
+    "approach_side": "town_square_side",
+    "blocks_path": false,
+    "path_clearance": "TBD",
+    "interaction_radius": "TBD",
+    "interaction_prompt": "TBD"
+  },
+  "toll": {
+    "placed_by_this_spec": false,
+    "gdd_basis": "Watchers and Town Characters: bandits extort people going in and out of the mine; Boss Encounter: the boss's toll is at the descent",
+    "other_tolls": "TBD (Systems Designer; not in GDD)",
+    "extortion_location": "not stated in GDD or identity.md v0.3; TBD (Systems Designer). Not a fact in this spec.",
+    "status": "PROPOSAL; open question"
+  },
+  "appearance": {
+    "default": "present at town_spot_beggar_mine_gate whenever the adventurer is in town",
+    "absence_or_move": "TBD (Systems Designer)",
+    "favor_stage_changes_presence": "no (PROPOSAL)",
+    "favor_stage_changes_lines_and_states": "yes (PROPOSAL)"
+  },
+  "town_points_for_relations": [
+    {"id": "town_square", "kind": "hub", "status": "PROPOSAL"},
+    {"id": "town_shop", "kind": "service: shop", "status": "PROPOSAL"},
+    {"id": "town_rest", "kind": "service: rest", "status": "PROPOSAL"},
+    {"id": "town_healer", "kind": "service: healer", "status": "PROPOSAL"},
+    {"id": "town_seer", "kind": "service: seer", "status": "PROPOSAL"},
+    {"id": "town_character_creation", "kind": "service: character creation", "status": "PROPOSAL"},
+    {"id": "mine_gate_path", "kind": "route (generic name; PROPOSAL)", "status": "PROPOSAL"},
+    {"id": "mine_mouth", "kind": "dungeon entrance", "status": "PROPOSAL"}
+  ],
+  "relations": [
+    {"from": "town_square", "to": "town_shop", "type": "adjacent", "status": "PROPOSAL"},
+    {"from": "town_square", "to": "town_rest", "type": "adjacent", "status": "PROPOSAL"},
+    {"from": "town_square", "to": "town_healer", "type": "adjacent", "status": "PROPOSAL"},
+    {"from": "town_square", "to": "town_seer", "type": "adjacent", "status": "PROPOSAL"},
+    {"from": "town_square", "to": "town_character_creation", "type": "adjacent", "status": "PROPOSAL"},
+    {"from": "town_square", "to": "mine_gate_path", "type": "route", "status": "PROPOSAL"},
+    {"from": "mine_gate_path", "to": "town_spot_beggar_mine_gate", "type": "contains", "status": "PROPOSAL"},
+    {"from": "mine_gate_path", "to": "mine_mouth", "type": "route", "status": "PROPOSAL"},
+    {"from": "town_spot_beggar_mine_gate", "to": "town_shop", "type": "sight_line", "status": "PROPOSAL"}
+  ],
+  "animation_states": [
+    {"state": "idle", "use": "leaning on wall, cup in both hands, breathing sway (PROPOSAL look)", "asset_id": "BEG-ANM-001", "asset_status": "placeholder (Kenney CC0 idle; not yet played or verified; register row open)", "loop": true},
+    {"state": "talk", "use": "speaking gesture for greeting, rumor and farewell lines", "asset_id": "BEG-ANM-002", "asset_status": "needed"},
+    {"state": "beg", "use": "one hand out, slumped; cup shaken once on coin ask", "asset_id": "BEG-ANM-003", "asset_status": "needed"},
+    {"state": "point", "use": "arm toward a direction for rumors", "asset_id": null, "asset_status": "needed; no ID yet"},
+    {"state": "refuse", "use": "hand waved off, head turned (neutral to hostile refusals)", "asset_id": null, "asset_status": "needed; no ID yet"},
+    {"state": "turn_away", "use": "back to the adventurer (hostile)", "asset_id": null, "asset_status": "needed; no ID yet"},
+    {"state": "accept_coin", "use": "palm taken, short nod (thanks lines)", "asset_id": null, "asset_status": "needed; no ID yet"},
+    {"state": "bless", "use": "hand to chest (thanks lines)", "asset_id": null, "asset_status": "needed; no ID yet"}
+  ],
+  "model": {
+    "asset_id": "BEG-MDL-001",
+    "asset_status": "placeholder (Kenney CC0 stand-in; not a beggar; skin texture unverified; register row open)"
+  },
+  "dialogue": {
+    "table_ref": "work/T001/content/beggar/beggar_strings.csv",
+    "status": "reference only; file exists from Narrative Designer (draft rows; wording not changed by this spec)",
+    "crew_wording": "done (v0.5): row 3 has no 'mine mouth'; identity.md v0.4 gives the crew no toll location; row 7 'on the way in' closed as safe per s011 Critic"
+  },
+  "line_to_state_pairs": [
+    {"stage": "hostile", "greet_state": "talk", "coin_state": "refuse", "farewell_state": "turn_away", "status": "PROPOSAL"},
+    {"stage": "threatening", "greet_state": "talk", "coin_state": "beg", "farewell_state": "talk", "status": "PROPOSAL"},
+    {"stage": "neutral", "greet_state": "talk", "coin_state": "beg", "farewell_state": "talk", "status": "PROPOSAL"},
+    {"stage": "friendly", "greet_state": "talk", "coin_state": "beg", "farewell_state": "talk", "status": "PROPOSAL"},
+    {"stage": "allied", "greet_state": "talk", "coin_state": "beg", "farewell_state": "talk", "status": "PROPOSAL"}
+  ],
+  "rumor_links": {
+    "rumor_string_ids_naming_places": [
+      "beggar_rumor_monster_vague",
+      "beggar_rumor_monster_plain",
+      "beggar_rumor_item_vague",
+      "beggar_rumor_item_plain"
+    ],
+    "blank_sources": {
+      "area_name": "TBD: dungeon_area_id (no dungeon area IDs exist yet)",
+      "area_vague": "TBD: dungeon_area_id (vague form; no IDs yet)",
+      "monster_name": "TBD: monster ID (Systems Designer / Narrative Designer)",
+      "item_name": "TBD: item ID (Systems Designer); PROPOSAL: only items the player may already know (style guide I4)"
+    },
+    "stage_rule_for_vague_or_plain": "TBD (Systems Designer)",
+    "rumor_can_be_false": "TBD (Systems Designer)",
+    "rumor_cost": "not in GDD; no price field in this spec (question for user and Systems Designer)"
+  },
+  "open_questions": [
+    "Town layout: positions of square, shop, rest, healer, seer and character creation relative to the walkway to the mine mouth (owner: user or Producer).",
+    "Appearance: absence, moving or other spots (owner: Systems Designer).",
+    "Hostile Beggar: anything beyond refusal and turning away (owner: Systems Designer).",
+    "How the Beggar learns of events; GDD silent (owner: Systems Designer with AI Integration Engineer).",
+    "Rumor stage rule and accuracy (owner: Systems Designer).",
+    "Rule that item and area blanks name only items and areas the player may already know (owner: Systems Designer or Producer).",
+    "Dungeon area and item IDs to fill rumor blanks (owner: World Designer in the dungeon-floor task).",
+    "Interaction radius, prompt and path clearance (owner: UI/UX Designer and Software Engineer).",
+    "Whether the bandits collect any toll or extortion outside the descent, and where; GDD gives extortion 'in and out of the mine' but no location (owner: Systems Designer).",
+    "Whether any rumor costs coin; GDD silent (owner: user, rule change, with Systems Designer).",
+    "Animation timings (owner: Software Engineer with Asset Curator)."
+  ],
+  "unreal": "NOT RUN - Unreal map building and placement"
+}

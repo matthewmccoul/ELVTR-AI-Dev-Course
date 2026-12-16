@@ -1,0 +1,1 @@
+engage revise then edit the brief. tell asset curator that the generated model in this case is NOT a placeholder - that is core to what makes this an exception. no-premade model is acceptable as a placeholder. it either must be an acceptable 3d model, or it must be a generated 3d model that will be taken as the real model.

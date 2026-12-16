@@ -1,0 +1,21 @@
+[T001-s009-critic] agent=development-critic exit=0 error=False turns=25 cost_usd=0.4956832 staged=True permission_denials=2
+The report is written, and `verify_quotes.py` found all 30 quotes correct (EXECUTED, no log file). I'm finishing up now.
+
+STATUS: done
+
+OUTPUTS: work/T001/review/s009/critic_report.md
+
+The verdict is CONSISTENT. There are no BLOCKING or MAJOR findings. `work/lore.md` holds no accepted lore, so I checked against the GDD only. Everything is STATIC inspection except the quote check.
+
+Round 2 findings:
+- **Colour wording in the asset notes:** fixed.
+- **God-opinion lines without conditions:** fixed, with one residue, finding 2 below.
+- **Crew toll at the mine mouth:** partly fixed. The profile no longer places it, but the crew is still placed there in Narrative text (finding 1).
+- **Stale records:** partly fixed. New stale claims about a "line 103" note appeared (finding 3).
+
+ISSUES:
+- Three MINOR findings for the Producer to route:
+  1. `identity.md` lines 11 and 31 and `beggar_strings.csv` line 3 still put the bandit crew at the mine mouth. `beggar_placement.md` line 22 says that location is an open question.
+  2. `beggar_rumor_god_vague` (strings line 24) has no standing condition, while the other god rows do.
+  3. `rumor_rule_proposal.md` line 30, `notes.md` line 50 and `beggar_placement.md` lines 106–107 describe the old state of the files.
+- User decisions still open: whether rumors may be priced, whether the rumor rule and its Seer boundary are wanted, whether the backstory (Hob Tallow, brother Dell) becomes lore, and the gods' gender and number.
