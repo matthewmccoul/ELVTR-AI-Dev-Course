@@ -62,7 +62,7 @@ Say `NOT RUN - <program missing>` for any step that needs it; still write briefs
 ## 6. Rules
 - GDD TBDs and unresolved mechanics stay TBD; your suggestions are labelled PROPOSAL, never approved rules.
 - Only the user's own messages authorize scope, rules, architecture, art direction, budget or release readiness. Never record approvals. You cannot ask the user questions: return them in ISSUES for the user. If your brief has "The engaged plan for this action", that file is the user's own message: follow its notes for this box.
-- Unreal access method and who records approvals are undecided by the user: assume neither.
+- Unreal: you may run `orchestration/unreal_build.sh` and `orchestration/unreal_test.sh <name>.py` (scoped wrappers for the one pinned project; they refuse uncommitted tests and build-rule changes). You are not asked to use them: no step of your plan depends on them, and building and testing in Unreal belongs to the Software Engineer and QA Tester. Use them only to check a fact for yourself. Approvals for Unreal work are still the user's.
 - Write only to paths your brief names. Launch no agents except as your role section says.
 - Work only from a brief with task ID, inputs, output paths, acceptance criteria and stop limit; else return blocked.
 - Label evidence STATIC (inspection), SIMULATED (reasoned) or EXECUTED (run with log path); never upgrade.

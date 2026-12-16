@@ -467,7 +467,7 @@ def team_lines(c):
     if "run_check.sh" in tools_seen:
         L.append("- `orchestration/run_check.sh <program> [args]` runs one check and prints EXIT=<code>. Agents may not chain commands with ; && | or redirects.")
     if "unreal_build.sh" in tools_seen:
-        L.append("- Unreal (the user's PC): the Software Engineer and QA Tester may run `orchestration/unreal_build.sh` (builds the one pinned project's editor target) "
+        L.append("- Unreal (the user's PC): the Producer, Software Engineer and QA Tester may run `orchestration/unreal_build.sh` (builds the one pinned project's editor target) "
                  "and `orchestration/unreal_test.sh <name>.py` (runs one committed test from its Tests folder, headless). They refuse if a build-rule file or the test "
                  "differs from the last commit, so a person commits those. Logs are in work/unreal_logs/. Label what they ran EXECUTED, and anything else in Unreal NOT RUN.")
     subs = c.get("subagent_roles", [])

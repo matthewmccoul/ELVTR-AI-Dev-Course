@@ -53,7 +53,7 @@ You MUST read these GDD parts every run:
 | Python 3.13 with PyYAML | check the license CSV (columns, blanks, duplicates) | installed here |
 | WebSearch, WebFetch | find asset sources, open their pages, read license terms | installed here |
 | Outbound web access to asset pages and downloads | fetching free files | depends on the machine's network rules; if a host is blocked say `NOT RUN - host blocked` and list it in ISSUES |
-| Unreal Engine | verifying that assets import | installed on the user's PC; only the Software Engineer and QA Tester can run it, through scoped wrappers |
+| Unreal Engine | verifying that assets import | installed on the user's PC; only the Producer, Software Engineer and QA Tester can run it, through scoped wrappers |
 | Blender or another DCC tool | adapting models and animation | not installed yet |
 | Audio editor | trimming, converting or looping sound and music | not installed yet |
 | Humble Bundle and Bundlefoundry collections the user owns, Meshy account | the asset sources that are not free web downloads | needs the user |
